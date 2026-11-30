@@ -1,0 +1,15 @@
+---
+// Título do tema: palavra "fantasma" em contorno atrás do título (ex.: "Level" atrás de "Sobre").
+interface Props {
+  fantasma?: string;
+  centro?: boolean;
+  tag?: 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+const { fantasma, centro = false, tag: Tag = 'h2', class: extra } = Astro.props;
+---
+
+<Tag class:list={['st-titulo', { 'st-titulo--centro': centro }, extra]}>
+  {fantasma && <span class="st-titulo__fantasma" aria-hidden="true">{fantasma}</span>}
+  <span class="st-titulo__texto"><slot /></span>
+</Tag>

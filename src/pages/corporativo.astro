@@ -4,10 +4,10 @@
 import Base from '../layouts/Base.astro';
 import LeadFormLevel from '../components/LeadFormLevel.astro';
 import '../styles/level.css';
+import config from '../../config.json';
 
-// Mídias: hoje locais (public/media, fora do git). Para produção, trocar pelo CDN:
-// https://media.dmove.com.br/clients/level-eventos/...
-const M = '/media/corporativo';
+// Mídias no CDN (config.json > media.cdn_base). Cópia local, fora do git: _work/media/corporativo
+const M = `${config.media.cdn_base}/corporativo`;
 
 const tipos = [
   { titulo: 'Palestras', texto: 'Ambiente adequado para apresentações, treinamentos e encontros profissionais que exigem atenção, organização e boa experiência para os participantes.', foto: `${M}/palestras.avif`, alt: 'Palestra no Espaço Level com plateia e painel de LED' },
@@ -36,7 +36,6 @@ const icones: Record<string, string> = {
   title="Espaço para eventos corporativos em Nova Lima e BH | Level Eventos"
   description="Estrutura completa, tecnologia integrada e um espaço moderno para encontros profissionais em Belo Horizonte."
   whatsAppShowEmpresaField={true}
-  noIndex={true}
 >
   <main class="lv">
     <!-- 1. HERO -->

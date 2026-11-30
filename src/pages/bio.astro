@@ -1,0 +1,77 @@
+---
+// BIO: réplica da página de link da bio do Instagram (leveleventos.com.br/bio/): uma tela com o formulário.
+import Base from '../layouts/Base.astro';
+import LeadFormLevel from '../components/LeadFormLevel.astro';
+import { wp, logos } from '../data/site';
+import '../styles/level.css';
+
+const ano = new Date().getFullYear();
+---
+
+<Base
+  title="BIO - Level Eventos"
+  description="O espaço mais completo de Belo Horizonte para a sua celebração. Conheça nosso espaço e comece a planejar seu evento."
+  ogImage={wp('2026/03/MG_6918-1-scaled.avif')}
+>
+  <main class="lv bio" style={`background-image:url(${wp('2026/03/MG_6918-1-scaled.avif')})`}>
+    <div class="bio__conteudo">
+      <img class="bio__logo" src={logos.branco} alt="Level Eventos" width="216" height="73" />
+      <h1>O espaço mais completo de Belo Horizonte para a sua celebração.</h1>
+      <div class="bio__card">
+        <h2>Conheça nosso espaço<br />e comece a planejar seu evento</h2>
+        <hr />
+        <LeadFormLevel formId="lead-form-bio" preset="social" />
+      </div>
+    </div>
+  </main>
+
+  <footer class="bio-rodape">
+    <p>© {ano} – Level Eventos – Todos os direitos reservados.</p>
+    <img src={logos.branco} alt="Level Eventos" width="175" height="59" loading="lazy" />
+    <p class="bio-rodape__dmove">
+      Desenvolvido por:
+      <a href="https://dmove.com.br" target="_blank" rel="noopener"><img src={wp('2026/03/Versao-Principal-Negativo-scaled-e1750426923582-1.avif')} alt="Dmove" width="100" height="25" loading="lazy" /></a>
+    </p>
+  </footer>
+
+  <script>
+    import { initForms } from '../scripts/forms';
+    import flatpickr from 'flatpickr';
+    import { Portuguese } from 'flatpickr/dist/l10n/pt.js';
+    import 'flatpickr/dist/flatpickr.min.css';
+
+    document.querySelectorAll<HTMLInputElement>('[data-datepicker]').forEach((el) => {
+      flatpickr(el, { locale: Portuguese, dateFormat: 'd/m/Y', minDate: 'today', disableMobile: true, allowInput: false });
+    });
+    initForms();
+  </script>
+</Base>
+
+<style>
+  .bio { position: relative; isolation: isolate; min-height: 1158px; background-color: #d6d6d6; background-size: cover; background-position: 50% 0; padding: 60px 20px 80px; }
+  .bio::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #020000; opacity: 0.65; }
+  .bio__conteudo { display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff; }
+  .bio__logo { width: 216px; height: auto; }
+  .bio h1 { font: 500 35px/40px var(--font-display); letter-spacing: -0.02em; color: #fff; max-width: 662px; margin: 60px 0 40px; }
+  .bio__card { width: min(432px, 100%); background: #3d2c20; border-radius: 35px; padding: 25px 40px; --lf-btn: #61ce70; --lf-btn-hover: #4fb860; }
+  .bio__card h2 { font: 300 25px/31.25px var(--font-display); color: #fff; margin: 0; }
+  /* campos em NeueHaas Light 18px, como no formulário original da BIO */
+  .bio__card :global(input), .bio__card :global(select), .bio__card :global(textarea) { font-weight: 300; font-size: 18px; }
+  .bio__card hr { border: 0; border-top: 2px solid rgba(255, 255, 255, 0.75); margin: 10px 0; }
+  .bio__card :global(textarea) { min-height: 200px; }
+
+  .bio-rodape { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; background: #232323; padding: 25px max(20px, calc((100% - 1140px) / 2)); min-height: 110px; }
+  .bio-rodape p { font-size: 12px; line-height: 22.5px; color: #7a7a7a; margin: 0; }
+  .bio-rodape > img { width: 175px; height: auto; }
+  .bio-rodape__dmove { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+  .bio-rodape__dmove img { width: 100px; height: auto; display: block; }
+
+  @media (max-width: 767px) {
+    .bio { min-height: 0; padding: 40px 16px 60px; }
+    .bio h1 { font-size: 24px; line-height: 32px; margin: 40px 0 40px; }
+    .bio__card { padding: 25px 40px; border-radius: 35px; }
+    .bio__card h2 { font-size: 16px; line-height: 24px; }
+    .bio-rodape { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .bio-rodape__dmove { justify-content: center; }
+  }
+</style>

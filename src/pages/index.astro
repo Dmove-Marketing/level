@@ -1,18 +1,168 @@
 ---
-// Página placeholder do template. Substitua pelo conteúdo do projeto.
-// Fluxo completo: veja CLAUDE.md.
-import Base from '../layouts/Base.astro';
+// Home: réplica da página inicial do WordPress (leveleventos.com.br/).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Titulo from '../components/site/Titulo.astro';
+import SecaoContato from '../components/site/SecaoContato.astro';
+import icones from '../data/icones-wp.json';
+import CardPost from '../components/site/CardPost.astro';
+import { wp } from '../data/site';
+import { postsAntigos } from '../data/blog';
+
+// O bloco Notícias do WordPress mostra os 3 posts mais antigos
+const postsHome = await postsAntigos(3);
+
+const destaques = [
+  { titulo: 'Capacidade', texto: 'Capacidade máxima para até 400 pessoas' },
+  { titulo: 'Infraestrutura', texto: 'Som, iluminação e mobiliário' },
+  { titulo: 'Acessibilidade', texto: 'Espaço com total acessibilidade' },
+  { titulo: 'Estrutura', texto: 'Banheiros, camarim, sala de apoio, cozinha industrial' },
+];
+
+const servicos = [
+  { titulo: 'Eventos Corporativos', icone: icones.corporativo },
+  { titulo: 'Casamentos', icone: icones.casamentos },
+  { titulo: 'Formaturas', icone: icones.formaturas },
+  { titulo: 'Aniversários', icone: icones.aniversarios },
+];
+
+
+const descricao =
+  'O LEVEL é um espaço para eventos em Nova Lima, a poucos minutos de Belo Horizonte, concebido para receber projetos corporativos e sociais com estrutura, versatilidade e precisão na execução.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': 'https://leveleventos.com.br/#website', url: 'https://leveleventos.com.br/', name: 'Level Eventos', inLanguage: 'pt-BR', publisher: { '@id': 'https://leveleventos.com.br/#organization' } },
+    {
+      '@type': 'Organization',
+      '@id': 'https://leveleventos.com.br/#organization',
+      name: 'Level Eventos',
+      url: 'https://leveleventos.com.br/',
+      logo: { '@type': 'ImageObject', url: wp('2026/08/Level_logo-preta-scaled.avif'), width: 2560, height: 740, caption: 'Level Eventos' },
+      sameAs: ['https://www.facebook.com/100092428388596/about/', 'https://www.instagram.com/level.espaco/'],
+    },
+  ],
+};
 ---
 
-<Base title="Dmove — Template de Landing Page" noIndex={true}>
-  <main style="min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-family:system-ui,sans-serif;">
-    <div style="max-width:640px;">
-      <h1 style="font-size:2rem;margin-bottom:16px;">dmove-astro-template</h1>
-      <p style="opacity:.75;line-height:1.6;">
-        Clone deste modelo pronto. Para iniciar um projeto, siga o
-        <strong>CLAUDE.md</strong>: responda o onboarding, informe onde está o HTML
-        recebido do time (Claude Design) e a pasta de destino, e a implementação segue as Fases 1–7.
-      </p>
-    </div>
+<SiteLayout title="Home - Level Eventos" description={descricao} ogImage={wp('2026/03/Level-Eventos-2-2-1-1675x2048.avif')}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <main class="hm">
+    <!-- O tema não tem H1 visível na Home: título para buscadores e leitores de tela -->
+    <h1 class="sr-only">Level Eventos: espaço para eventos em Nova Lima, perto de Belo Horizonte</h1>
+    <!-- SOBRE -->
+    <section id="sobre" class="hm-sobre">
+      <div class="st-wrap hm-sobre__grid">
+        <img class="hm-sobre__foto" src={wp('2026/03/Level-Eventos-2-2-1-1675x2048.avif')} alt="Fachada do Espaço Level ao anoitecer" width="1675" height="2048" fetchpriority="high" />
+        <div>
+          <Titulo fantasma="Level">Sobre</Titulo>
+          <div class="hm-sobre__texto">
+            <p>O LEVEL é um espaço para eventos em Nova Lima, a poucos minutos de Belo Horizonte, concebido para receber projetos corporativos e sociais com estrutura, versatilidade e precisão na execução.</p>
+            <p>Com pé-direito duplo, ambiente climatizado, tratamento acústico e infraestrutura integrada de som, iluminação e painel de LED, o espaço foi projetado para facilitar a operação e ampliar as possibilidades de cada evento.</p>
+            <p>A configuração flexível permite diferentes formatos de montagem, atendendo desde reuniões e convenções até celebrações e experiências imersivas.</p>
+            <p>Mais do que um espaço, o LEVEL oferece um ambiente preparado para que cada evento aconteça com fluidez, conforto e qualidade técnica.</p>
+          </div>
+          <ul class="hm-destaques">
+            {destaques.map((d) => (
+              <li>
+                <span class="hm-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" /></svg></span>
+                <div>
+                  <h5>{d.titulo}</h5>
+                  <p>{d.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <a class="st-btn hm-sobre__btn" href="/#contato">Solicitar Orçamento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="hm-servicos">
+      <div class="st-wrap">
+        <Titulo fantasma="Serviços" centro>Serviços</Titulo>
+        <ul class="hm-servicos__cards">
+          {servicos.map((s) => (
+            <li>
+              <span class="hm-servicos__icone" set:html={s.icone} />
+              <h5>{s.titulo}</h5>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- NOTÍCIAS -->
+    <section class="hm-noticias">
+      <div class="st-wrap">
+        <Titulo fantasma="Notícias" centro>Notícias</Titulo>
+        <div class="hm-noticias__grid">
+          {postsHome.map((p) => <CardPost post={p} />)}
+        </div>
+        <div class="hm-noticias__acao"><a class="st-btn" href="/blog/">Mais notícias</a></div>
+      </div>
+    </section>
+
+    <!-- FALE CONOSCO -->
+    <SecaoContato formId="lead-form-home" />
   </main>
-</Base>
+
+</SiteLayout>
+
+<style>
+  /* Sobre */
+  .hm-sobre { padding: 100px 0 80px; }
+  .hm-sobre__grid { display: grid; grid-template-columns: 505px 540px; gap: 30px; align-items: start; padding-left: 50px; }
+  .hm-sobre__foto { width: 100%; height: auto; border-radius: 5px; display: block; margin-top: 10px; }
+  .hm-sobre__texto { margin-top: 20px; }
+  .hm-sobre__texto p { text-align: justify; margin: 0 0 30px; }
+  .hm-destaques { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; list-style: none; margin: 46px 0 0; padding: 0; }
+  .hm-destaques li { display: flex; gap: 26px; align-items: flex-start; padding-left: 10px; }
+  .hm-check {
+    flex: 0 0 36px; width: 36px; height: 36px; margin-top: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; color: var(--st-texto); box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+  .hm-check svg { width: 16px; height: 16px; }
+  .hm-destaques h5 { font: 700 16px/28px var(--st-inter); text-transform: uppercase; margin: 0 0 6px; }
+  .hm-destaques p { margin: 0; }
+  .hm-sobre__btn { margin-top: 46px; }
+
+  /* Serviços */
+  .hm-servicos { background: var(--st-claro); padding: 100px 0 140px; }
+  .hm-servicos__cards { display: grid; grid-template-columns: repeat(4, 255px); justify-content: center; gap: 30px; list-style: none; margin: 10px 0 0; padding: 0; }
+  .hm-servicos__cards li {
+    background: #fff; border-radius: 15px 15px 15px 0; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    padding: 54px 32px 44px; min-height: 248px; text-align: center;
+  }
+  .hm-servicos__icone { display: block; width: 56px; height: 56px; margin: 0 auto 26px; }
+  .hm-servicos__icone :global(svg) { width: 56px; height: 56px; display: block; }
+  .hm-servicos__cards h5 { font: 700 18px/32px var(--st-inter); text-transform: uppercase; margin: 0; }
+
+  /* Notícias */
+  .hm-noticias { padding: 18px 0 100px; }
+  .hm-noticias__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 30px; }
+  .hm-noticias__acao { text-align: center; margin-top: 30px; }
+
+  @media (max-width: 1200px) {
+    .hm-sobre__grid { grid-template-columns: 1fr 1.1fr; padding-left: 0; }
+  }
+  @media (max-width: 1024px) {
+    .hm-servicos__cards { grid-template-columns: repeat(2, 255px); }
+    .hm-noticias__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .hm-sobre { padding: 60px 0; }
+    .hm-sobre__grid { grid-template-columns: 1fr; gap: 100px; }
+    .hm-sobre__texto p { margin-bottom: 26px; }
+    .hm-destaques { grid-template-columns: 1fr; gap: 20px; }
+    .hm-servicos { padding: 90px 0 60px; }
+    .hm-servicos__cards { grid-template-columns: 1fr; gap: 30px; }
+    .hm-noticias { padding-top: 60px; }
+    .hm-noticias__grid { grid-template-columns: 1fr; }
+    .hm-noticias__acao { text-align: left; }
+    .hm-noticias .st-wrap { width: calc(100% - 48px); }
+  }
+</style>

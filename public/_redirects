@@ -1,0 +1,37 @@
+# Redirecionamentos da migração do WordPress (docs/migracao-wordpress.md).
+# Formato: origem destino código. A primeira regra que casar vence; as fixas vêm antes das com *.
+
+# Sitemaps do Yoast -> sitemap novo
+/sitemap_index.xml /sitemap-index.xml 301
+/post-sitemap.xml /sitemap-index.xml 301
+/page-sitemap.xml /sitemap-index.xml 301
+
+# Feeds do WordPress -> listagem do blog
+/feed/ /blog/ 301
+/comments/feed/ /blog/ 301
+
+# Listagens do conteúdo de demonstração do tema Technum (em inglês, indexado por engano) -> home
+/case-studies/ / 301
+/portfolio/ / 301
+/projects/ / 301
+/team/ / 301
+/careers/ / 301
+/services/ / 301
+
+# Arquivo do blog no WordPress: categorias, tags e autores -> listagem do blog
+/category/* /blog/ 301
+/tag/* /blog/ 301
+/author/* /blog/ 301
+
+# Itens e taxonomias do conteúdo de demonstração do tema -> home
+/case-studies/* / 301
+/portfolio/* / 301
+/projects/* / 301
+/team/* / 301
+/careers/* / 301
+/services/* / 301
+/technum_portfolio_category/* / 301
+/technum_project_category/* / 301
+/technum_careers_department/* / 301
+/technum_case_study_category/* / 301
+/technum_case_study_tag/* / 301

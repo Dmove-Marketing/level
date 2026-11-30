@@ -5,9 +5,10 @@ import Base from '../layouts/Base.astro';
 import LeadFormQualificacao from '../components/LeadFormQualificacao.astro';
 import '../styles/level.css';
 import '../styles/level-v2.css';
+import config from '../../config.json';
 
-// Mídias locais (public/media, fora do git). Produção: CDN media.dmove.com.br/clients/level-eventos
-const M = '/media/corporativo-v2n';
+// Mídias no CDN (config.json > media.cdn_base). Cópia local, fora do git: _work/media/corporativo-v2n
+const M = `${config.media.cdn_base}/corporativo-v2n`;
 
 const provas = [
   { n: '400', t: 'convidados de capacidade' },

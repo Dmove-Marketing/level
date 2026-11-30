@@ -5,7 +5,7 @@
   "client": "Level Eventos",
   "environment": "development",
   "tracking": {
-    "gtm_id": "",
+    "gtm_id": "GTM-W6V76RNH",
     "enabled": true
   },
   "whatsapp": {
@@ -20,12 +20,12 @@
       "preset": "corporativo",
       "redirect_on_success": "",
       "webhooks": [
-        "https://server3n8n.dmove.com.br/webhook/PENDENTE-level-eventos"
+        "https://server3n8n.dmove.com.br/webhook/level-eventos"
       ]
     }
   },
   "media": {
-    "cdn_base": "https://media.dmove.com.br/clients/level-eventos"
+    "cdn_base": "https://media.dmove.com.br/clients/level"
   },
   "deploy": {
     "user": "root",

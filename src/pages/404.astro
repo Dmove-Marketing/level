@@ -1,0 +1,25 @@
+---
+// Página 404 (o Worker serve este arquivo para URLs inexistentes: wrangler.jsonc > not_found_handling).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import TituloPagina from '../components/site/TituloPagina.astro';
+---
+
+<SiteLayout title="Página não encontrada - Level Eventos" noIndex>
+  <main>
+    <TituloPagina titulo="Página não encontrada" trilha={[{ label: 'Página não encontrada' }]} />
+    <section class="nf">
+      <p>O endereço que você acessou não existe ou mudou de lugar.</p>
+      <div class="nf__links">
+        <a class="st-btn" href="/">Ir para a Home</a>
+        <a class="st-btn" href="/blog/">Ver o Blog</a>
+        <a class="st-btn" href="/fale-conosco/">Fale Conosco</a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .nf { text-align: center; padding: 100px 20px 120px; }
+  .nf p { font-size: 18px; margin: 0 0 30px; }
+  .nf__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+</style>
