@@ -5,7 +5,7 @@ Site da Level Eventos (https://leveleventos.com.br) em Astro, criado a partir do
 - **Agora:** nova versão da página Corporativo (Tamires).
 - **Depois:** migração do site WordPress inteiro (Rodrigo).
 - **Páginas:** `/corporativo` (v1, réplica do site WordPress atual) e `/corporativo-v2` (nova LP corporativa, em revisão).
-- **Mídias:** ficam fora do git (`public/media/`, `midias-site-atual/`, `midias-natalia/`). Fotos originais no Drive do cliente. Para produção, vão para o CDN `media.dmove.com.br/clients/level-eventos/`.
+- **Mídias:** servidas pelo CDN `media.dmove.com.br/clients/level/` (`corporativo/` e `corporativo-v2n/`), base em `config.json > media.cdn_base`. Cópia local fora do git em `_work/media/` (não pode ficar em `public/`: entraria no build e o vídeo passa do limite de 25 MB por arquivo do Worker); originais da v2 no Drive (pasta da Natalia), baixados em `_work/drive/`.
 - **Anotações internas** (briefing, copy, formulário da cliente, decisões): no Cérebro da Dmove, em `Clientes/Level eventos/Criação/LP Corporativo/`.
 
 ---

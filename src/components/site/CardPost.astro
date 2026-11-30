@@ -1,0 +1,53 @@
+---
+// Card de post do tema: imagem, etiquetas de categoria, (data • autor), título e "Saiba mais".
+import type { PostResumo } from '../../data/blog';
+import { categoriaHref, dataBR } from '../../data/site';
+
+interface Props {
+  post: PostResumo;
+  /** mostra "data • By autor" (listagem do blog) */
+  meta?: boolean;
+}
+const { post, meta = false } = Astro.props;
+---
+
+<article class="cp">
+  <a class="cp__img" href={post.href} tabindex="-1" aria-hidden="true">
+    <img src={post.imagem} alt="" width="600" height="450" loading="lazy" decoding="async" />
+  </a>
+  <div class="cp__corpo">
+    <div class="cp__cats">
+      {post.categorias.map((c) => <a href={categoriaHref[c] ?? '/blog/'}>{c}</a>)}
+    </div>
+    {meta && (
+      <div class="cp__meta">
+        <time datetime={post.data}>{dataBR(post.data)}</time>
+        <span class="cp__ponto" aria-hidden="true" />
+        <span>By {post.autor}</span>
+      </div>
+    )}
+    <h4 class:list={{ 'cp__titulo--meta': meta }}><a href={post.href}>{post.titulo}</a></h4>
+    <a class="cp__mais" href={post.href}>Saiba mais</a>
+  </div>
+</article>
+
+<style>
+  .cp { background: #fff; box-shadow: 0 8px 50px rgba(0, 0, 0, 0.06); padding-bottom: 30px; }
+  .cp__img img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; display: block; }
+  .cp__corpo { position: relative; padding: 0 30px; }
+  .cp__cats { position: absolute; top: -12px; left: 30px; display: flex; gap: 5px; }
+  .cp__cats a {
+    display: inline-block; background: var(--st-marrom); color: #fff; border-radius: 3px;
+    padding: 3px 10px; font: 600 13px/19px var(--st-inter); text-transform: uppercase;
+  }
+  .cp__meta { display: flex; align-items: center; gap: 12px; padding-top: 30px; font: 500 14px/20px var(--st-inter); letter-spacing: -0.02em; color: #a9b5c9; }
+  .cp__ponto { width: 4px; height: 4px; border-radius: 50%; background: #7a7a7a; }
+  .cp h4 { font: 600 20px/30px var(--st-inter); letter-spacing: -0.02em; margin: 0; padding-top: 34px; }
+  .cp h4.cp__titulo--meta { padding-top: 12px; }
+  .cp h4 a { color: var(--st-escuro); }
+  .cp h4 a:hover { color: var(--st-marrom); }
+  .cp__mais {
+    display: inline-block; margin-top: 18px; font: 600 12px/20px var(--st-inter); text-transform: uppercase;
+    color: var(--st-texto); border-bottom: 1px solid currentColor;
+  }
+</style>

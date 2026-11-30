@@ -1,0 +1,33 @@
+---
+// Layout das páginas migradas do WordPress: barra do topo, cabeçalho, rodapé e fontes do tema.
+import Base from './Base.astro';
+import Cabecalho from '../components/site/Cabecalho.astro';
+import Rodape from '../components/site/Rodape.astro';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/500.css';
+import '@fontsource/roboto/900.css';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  noIndex?: boolean;
+}
+
+const { title, description, ogImage, canonical, noIndex } = Astro.props;
+---
+
+<Base title={title} description={description} ogImage={ogImage} canonical={canonical} noIndex={noIndex} theme="light">
+  <div class="st">
+    <Cabecalho />
+    <slot />
+    <Rodape />
+  </div>
+  <slot name="head" slot="head" />
+</Base>

@@ -34,3 +34,6 @@ docs/interno/
 
 # Publicação automática (deploy na VPS): fora do GitHub por enquanto; adicionar quando a página for ao ar
 .github/workflows/
+
+# Estado local do wrangler dev
+.wrangler/

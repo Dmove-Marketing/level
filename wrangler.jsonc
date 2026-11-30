@@ -1,0 +1,12 @@
+{
+  // Site estático (Astro): a Cloudflare serve o conteúdo de ./dist, sem código de Worker.
+  // O "name" é o nome do Worker na conta Cloudflare da Dmove.
+  "name": "level-eventos",
+  "compatibility_date": "2026-09-17",
+  "assets": {
+    "directory": "./dist",
+    // /aniversarios -> /aniversarios/ (mesmo formato de URL do WordPress)
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -13,11 +13,13 @@ interface Props {
   submitText?: string;
   /** versão mais baixa (campos menores, caixa de detalhes curta), para caber na primeira tela */
   compacto?: boolean;
+  /** preset de campos; padrão: config.json > forms.lead-form.preset */
+  preset?: 'social' | 'corporativo';
 }
 
-const { formId, idSuffix = '', submitText = 'Enviar solicitação', compacto = false } = Astro.props;
+const { formId, idSuffix = '', submitText = 'Enviar solicitação', compacto = false, preset } = Astro.props;
 const lead = config.forms['lead-form'];
-const fields = getPreset(lead.preset);
+const fields = getPreset(preset ?? lead.preset);
 
 // Textos no estilo da página atual (o rótulo fica dentro do campo)
 const placeholders: Record<string, string> = {
