@@ -1,0 +1,179 @@
+---
+// Formulário de lead no visual da Level (campos sublinhados sobre o card marrom).
+// O "motor" é o padrão Dmove: campos do preset (config.json > forms.lead-form.preset),
+// envio pelo forms.ts (data-*), honeypot, Flatpickr na data.
+import config from '../../config.json';
+import { getPreset, type PresetField } from '../scripts/form-presets';
+
+interface Props {
+  /** id único por formulário na página (o GTM lê a PII por form[data-form-id]) */
+  formId: string;
+  /** sufixo para os ids dos campos, quando há mais de um formulário na página */
+  idSuffix?: string;
+  submitText?: string;
+  /** versão mais baixa (campos menores, caixa de detalhes curta), para caber na primeira tela */
+  compacto?: boolean;
+}
+
+const { formId, idSuffix = '', submitText = 'Enviar solicitação', compacto = false } = Astro.props;
+const lead = config.forms['lead-form'];
+const fields = getPreset(lead.preset);
+
+// Textos no estilo da página atual (o rótulo fica dentro do campo)
+const placeholders: Record<string, string> = {
+  empresa: 'Nome da empresa',
+  nome: 'Nome',
+  telefone: 'WhatsApp',
+  email: 'E-mail',
+  data_evento: 'Data do evento',
+  convidados: 'Nº de pessoas',
+  detalhes_adicionais: 'Detalhes adicionais: (não obrigatório)',
+};
+
+// Pares que dividem a linha no desktop (como "WhatsApp | E-mail" no original)
+const half = new Set(['telefone', 'email', 'data_evento', 'convidados']);
+
+const fid = (f: PresetField) => `form-field-${f.name}${idSuffix}`;
+const gridId = `${formId}-grid`;
+const successId = `${formId}-success`;
+---
+
+<div class:list={["lf", { "lf--compacto": compacto }]}>
+  <form
+    class="lf-form"
+    id={gridId}
+    data-form-id={formId}
+    data-project={config.project_slug}
+    data-submit-url={lead.webhooks[0]}
+    data-redirect={lead.redirect_on_success || undefined}
+    data-grid-id={gridId}
+    data-success-id={successId}
+    novalidate
+  >
+    {fields.map((f) => (
+      <div class={`lf-field ${half.has(f.name) ? 'lf-half' : ''}`}>
+        <label class="sr-only" for={fid(f)}>{f.label}{f.hint ? ` (${f.hint})` : ''}</label>
+        {f.type === 'select' ? (
+          <select id={fid(f)} name={f.name} required={f.required}>
+            {f.options?.map((o, i) => (
+              <option value={o.value} disabled={o.disabled} selected={o.selected}>
+                {i === 0 && !o.value ? f.label : o.label}
+              </option>
+            ))}
+          </select>
+        ) : f.type === 'textarea' ? (
+          <textarea id={fid(f)} name={f.name} rows={compacto ? 3 : 5} required={f.required} placeholder={placeholders[f.name] ?? f.label} />
+        ) : (
+          <input
+            id={fid(f)}
+            name={f.name}
+            type={f.type}
+            required={f.required}
+            placeholder={placeholders[f.name] ?? f.label}
+            autocomplete={f.name === 'nome' ? 'name' : f.name === 'email' ? 'email' : f.name === 'telefone' ? 'tel' : 'off'}
+            inputmode={f.name === 'telefone' ? 'tel' : f.name === 'convidados' ? 'numeric' : undefined}
+            min={f.type === 'number' ? '1' : undefined}
+            data-datepicker={f.datepicker ? 'true' : undefined}
+          />
+        )}
+      </div>
+    ))}
+
+    <input type="text" name="website" class="lf-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <p class="lf-msg" id={`${formId}FormMsg`} role="alert"></p>
+
+    <slot name="antes-do-botao" />
+
+    <button type="submit" class="lf-submit form-submit">
+      <span class="btn-text">{submitText}</span>
+      <span class="btn-loading" style="display:none">Enviando...</span>
+    </button>
+  </form>
+
+  <div class="lf-success" id={successId} role="status">
+    <strong>Recebemos sua solicitação!</strong>
+    <p>Em breve nossa equipe entra em contato.</p>
+  </div>
+</div>
+
+<style>
+  .lf-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .lf-field { grid-column: 1 / -1; }
+  .lf-half { grid-column: span 1; }
+
+  .lf-field input,
+  .lf-field select,
+  .lf-field textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 0;
+    color: #fff;
+    font: 500 16px/1.3 var(--font-display);
+    letter-spacing: 0.02em;
+    padding: 22px 16px 20px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .lf-field textarea { resize: vertical; min-height: 190px; padding-top: 22px; }
+  .lf-field input::placeholder,
+  .lf-field textarea::placeholder { color: #fff; opacity: 1; }
+  .lf-field input:focus,
+  .lf-field select:focus,
+  .lf-field textarea:focus { border-bottom-color: #fff; }
+
+  .lf-field select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23fff' d='M0 0h12L6 8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
+  .lf-field select option { color: #181818; background: #fff; }
+
+  .lf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .lf-msg { grid-column: 1 / -1; display: none; color: #ffb4b4; font-size: 14px; margin-top: 12px; }
+
+  .lf-submit {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+    width: 100%;
+    background: var(--lf-btn, #5ecb6f);
+    color: var(--lf-btn-text, #fff);
+    border-radius: 40px;
+    padding: 15px 24px;
+    font: 500 18px/1.2 var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .lf-submit:hover { background: var(--lf-btn-hover, #4fb860); }
+  .lf-submit:disabled { opacity: 0.7; cursor: wait; }
+
+  .lf-success { display: none; text-align: center; color: #fff; padding: 48px 8px; }
+  .lf-success.active { display: block; }
+  .lf-success strong { display: block; font: 500 24px/1.2 var(--font-display); margin-bottom: 8px; }
+  .lf-success p { font-size: 16px; opacity: 0.85; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  .lf--compacto .lf-field input,
+  .lf--compacto .lf-field select,
+  .lf--compacto .lf-field textarea { padding: 16px 12px 14px; font-size: 15px; }
+  .lf--compacto .lf-field textarea { min-height: 84px; }
+  .lf--compacto .lf-submit { margin-top: 12px; padding: 14px 20px; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    .lf-half { grid-column: 1 / -1; }
+  }
+</style>

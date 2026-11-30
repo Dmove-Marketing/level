@@ -1,0 +1,40 @@
+{
+  "project_name": "Level Eventos",
+  "project_slug": "level-eventos",
+  "domain": "leveleventos.com.br",
+  "client": "Level Eventos",
+  "environment": "development",
+  "tracking": {
+    "gtm_id": "",
+    "enabled": true
+  },
+  "whatsapp": {
+    "phone": "5531972567159",
+    "display_name": "Level Eventos",
+    "avatar": "/images/whatsapp-avatar.jpg",
+    "enabled": true
+  },
+  "forms": {
+    "lead-form": {
+      "id": "lead-form",
+      "preset": "corporativo",
+      "redirect_on_success": "",
+      "webhooks": [
+        "https://server3n8n.dmove.com.br/webhook/PENDENTE-level-eventos"
+      ]
+    }
+  },
+  "media": {
+    "cdn_base": "https://media.dmove.com.br/clients/level-eventos"
+  },
+  "deploy": {
+    "user": "root",
+    "server": "157.173.197.116",
+    "remote_path": "/var/www/leveleventos.com.br"
+  },
+  "meta": {
+    "created_at": "2026-11-27",
+    "last_updated": "2026-11-27",
+    "owner": "Dmove"
+  }
+}

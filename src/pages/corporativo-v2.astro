@@ -1,0 +1,474 @@
+---
+// LP Corporativo v2. Copy, briefing e pendências: Cérebro da Dmove,
+// Clientes/Level eventos/Criação/LP Corporativo/
+import Base from '../layouts/Base.astro';
+import LeadFormQualificacao from '../components/LeadFormQualificacao.astro';
+import '../styles/level.css';
+import '../styles/level-v2.css';
+
+// Mídias locais (public/media, fora do git). Produção: CDN media.dmove.com.br/clients/level-eventos
+const M = '/media/corporativo-v2n';
+
+const provas = [
+  { n: '400', t: 'convidados de capacidade' },
+  { n: '10 min', t: 'do BH Shopping, pela BR-040' },
+  { n: 'Incluso', t: 'som, luz e painel de LED' },
+];
+
+const logos = [
+  { src: `${M}/logo-konica.png`, alt: 'Konica Minolta' },
+  { src: `${M}/logo-sicoob.png`, alt: 'Sicoob' },
+  { src: `${M}/logo-santander.png`, alt: 'Santander' },
+  { src: `${M}/logo-duratex.png`, alt: 'Duratex' },
+  { src: `${M}/logo-agv.png`, alt: 'AGV' },
+  { src: `${M}/logo-logo-6.png`, alt: 'Cliente Level' },
+];
+
+const tipos = [
+  { titulo: 'Treinamentos e capacitações', texto: 'Compartilhe conhecimento e promova aprendizado entre equipes', foto: `${M}/tipo-treinamentos.avif`, alt: 'Treinamento corporativo no salão do Level, com plateia em mesas' },
+  { titulo: 'Workshops e reuniões empresariais', texto: 'Crie apresentações, reuniões e atividades colaborativas', foto: `${M}/tipo-workshops.avif`, alt: 'Workshop com participantes em mesas no Level' },
+  { titulo: 'Convenções e confraternizações', texto: 'Reúna colaboradores e parceiros em momentos de integração', foto: `${M}/tipo-convencoes.avif`, alt: 'Salão do Level montado para confraternização, com palco iluminado' },
+  { titulo: 'Planejamentos estratégicos', texto: 'Reúna lideranças, discuta metas e desenvolva estratégias', foto: `${M}/tipo-planejamento.avif`, alt: 'Apresentação estratégica no palco do Level' },
+];
+
+const infra = [
+  { icone: 'led', titulo: 'Painel de LED integrado' },
+  { icone: 'sofa', titulo: 'Mobiliário versátil' },
+  { icone: 'layout', titulo: 'Ambientes adaptáveis' },
+  { icone: 'camarim', titulo: 'Camarim' },
+];
+const infraFotos = [
+  { src: `${M}/infra-salao-led.avif`, alt: 'Salão do Level com painel de LED e mezanino' },
+  { src: `${M}/infra-auditorio.avif`, alt: 'Auditório montado com painel de LED aceso' },
+  { src: `${M}/infra-camarim.avif`, alt: 'Camarim com espelho, bancada e sofá' },
+  { src: `${M}/infra-lounge-jardim.avif`, alt: 'Lounge com jardim vertical iluminado' },
+  { src: `${M}/infra-bar.avif`, alt: 'Área de bar com mesas altas e parede de tijolos' },
+];
+
+const icones: Record<string, string> = {
+  led: 'M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z',
+  sofa: 'M21 10c-1.1 0-2 .9-2 2v3H5v-3c0-1.1-.9-2-2-2s-2 .9-2 2v5c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2v-5c0-1.1-.9-2-2-2zm-3-5H6c-1.1 0-2 .9-2 2v2.15c1.16.41 2 1.51 2 2.82V14h12v-2.03c0-1.3.84-2.4 2-2.82V7c0-1.1-.9-2-2-2z',
+  layout: 'M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm13 0h2v3h3v2h-3v3h-2v-3h-3v-2h3v-3z',
+  camarim: 'M12 2a7 7 0 0 0-7 7c0 3.87 3.13 7 7 7s7-3.13 7-7-3.13-7-7-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zM11 17h2v3h4v2H7v-2h4v-3z',
+};
+
+const ambientes = [
+  { foto: `${M}/galeria-01.avif`, nome: 'Salão principal', alt: 'Salão principal com painel de LED e plateia' },
+  { foto: `${M}/infra-mezanino.avif`, nome: 'Mezanino', alt: 'Vista do mezanino para o salão principal' },
+  { foto: `${M}/infra-varanda.avif`, nome: 'Varanda', alt: 'Varanda com jardim vertical e mesas altas' },
+  { foto: `${M}/galeria-02.avif`, nome: 'Lounge e bar', alt: 'Lounge com bar e parede de tijolos' },
+];
+
+const feedbacks = [
+  { texto: 'Espaço aconchegante e com uma estrutura excepcional. Super indico!', autor: 'Carem Aline' },
+  { texto: 'Espaço sensacional e acabamento de muito bom gosto. Tudo muito lindo. Com toda certeza é uma excelente opção para fazer o seu evento.', autor: 'Henrique' },
+  { texto: 'Lugar sensacional! Um dos melhores espaço de evento que já fui', autor: 'Farinha Farias' },
+];
+
+const faq = [
+  { p: 'Qual é a capacidade máxima do Level?', r: 'O espaço comporta até 400 convidados, dependendo do formato e da configuração do evento.' },
+  { p: 'Quais tipos de eventos corporativos podem ser realizados?', r: 'O Level recebe treinamentos, capacitações, workshops, reuniões empresariais, convenções, planejamentos estratégicos e outros encontros profissionais.' },
+  { p: 'O espaço oferece equipamentos de som e iluminação?', r: 'Sim. O Level conta com equipamentos de som e iluminação integrados à sua infraestrutura.' },
+  { p: 'O painel de LED está incluso na locação?', r: 'Sim. O espaço dispõe de painel de LED para apresentações, conteúdos institucionais e outras aplicações audiovisuais.' },
+  { p: 'É possível personalizar a disposição do espaço?', r: 'Sim. O Level permite diferentes configurações de layout, de acordo com o número de participantes e as necessidades de cada evento.' },
+  { p: 'O Level oferece buffet e serviços de alimentação?', r: 'Não. A locação contempla o espaço e sua infraestrutura. Serviços de gastronomia, bebidas e outros fornecedores podem ser contratados separadamente pela empresa organizadora.' },
+  { p: 'Onde fica o Level?', r: 'O espaço está localizado no Jardim Canadá, em Nova Lima, com acesso para empresas de Belo Horizonte e região.' },
+];
+
+const galeria = Array.from({ length: 16 }, (_, i) => `${M}/galeria-${String(i + 1).padStart(2, '0')}.avif`);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EventVenue',
+      name: 'Level Eventos',
+      description: 'Espaço para eventos corporativos em Nova Lima, perto de Belo Horizonte, para até 400 convidados, com painel de LED, som e iluminação.',
+      telephone: '+55 31 97256-7159',
+      email: 'contato@leveleventos.com.br',
+      maximumAttendeeCapacity: 400,
+      address: { '@type': 'PostalAddress', streetAddress: 'R. Vancouver, 100', addressLocality: 'Nova Lima', addressRegion: 'MG', addressCountry: 'BR' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+    },
+  ],
+};
+---
+
+<Base
+  title="Espaço para eventos corporativos em Nova Lima | Level"
+  description="Estrutura, tecnologia e versatilidade para receber o seu encontro empresarial em Nova Lima, perto de BH. Até 400 convidados. Solicite um orçamento."
+  ogImage={`${M}/hero.avif`}
+  whatsAppShowEmpresaField={true}
+  noIndex={true}
+  jsonLd={jsonLd}
+>
+  <link slot="head" rel="preload" as="image" type="image/avif"
+    href={`${M}/hero.avif`}
+    imagesrcset={`${M}/hero-mobile.avif 900w, ${M}/hero.avif 1536w`}
+    imagesizes="100vw" fetchpriority="high" />
+
+  <main class="lv lv2">
+    <!-- TOPO -->
+    <header class="v2-top">
+      <div class="lv-wrap v2-top__in">
+        <img src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="120" height="41" />
+        <a href="#orcamento" class="v2-top__cta">Solicite um orçamento</a>
+      </div>
+    </header>
+
+    <!-- 1. HERO -->
+    <section class="v2-hero">
+      <picture>
+        <source media="(max-width: 700px)" srcset={`${M}/hero-mobile.avif`} />
+        <img class="v2-hero__bg" src={`${M}/hero.avif`} alt="Salão do Level montado para evento corporativo, com painel de LED" width="1536" height="1024" fetchpriority="high" decoding="async" />
+      </picture>
+      <div class="lv-wrap v2-hero__grid">
+        <div class="v2-hero__txt">
+          <h1>Espaço para<br /> eventos corporativos<br /> em Nova Lima</h1>
+          <p class="v2-hero__sub">Estrutura, tecnologia e versatilidade<br class="v2-br-d" /> para receber o seu encontro empresarial</p>
+          <a href="#orcamento" class="v2-btn">Solicite um orçamento</a>
+        </div>
+        <div class="v2-formcard" id="orcamento">
+          <p class="v2-formcard__title">Solicite um orçamento</p>
+          <p class="v2-formcard__sub">Conte-nos um pouco sobre seu evento para<br class="v2-br-d" /> que nossa equipe prepare uma proposta personalizada.</p>
+          <LeadFormQualificacao formId="lead-form-hero" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NÚMEROS -->
+    <section class="v2-nums" aria-label="Destaques do espaço">
+      <div class="lv-wrap v2-nums__grid v2-nums__grid--3" data-contador>
+        {provas.map((p) => (
+          <div><strong>{p.n}</strong><span>{p.t}</span></div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. SOBRE -->
+    <section class="v2-sec v2-claro">
+      <div class="lv-wrap v2-sobre">
+        <div>
+          <h2 class="v2-h2">Feito para receber<br /> a sua empresa</h2>
+          <p class="v2-intro">Localizado no Jardim Canadá, em Nova Lima, o Level reúne arquitetura contemporânea, tecnologia e infraestrutura para diferentes formatos corporativos.</p>
+          <p class="v2-intro">Criado para facilitar a organização de eventos empresariais, o espaço também conta com fornecedores parceiros que ajudam a tornar cada etapa mais prática e eficiente.</p>
+        </div>
+        <video class="v2-sobre__video" src={`${M}/sobre.mp4`} poster={`${M}/sobre-capa.avif`} controls preload="none" playsinline muted aria-label="Vídeo do Espaço Level"></video>
+      </div>
+    </section>
+
+    <!-- 4. CLIENTES -->
+    <section class="v2-sec v2-sec--compacta v2-clientes">
+      <div class="lv-wrap v2-center">
+        <h2 class="v2-h2 v2-h2--centro">Empresas que escolhem<br /> o Level para seus eventos</h2>
+        <p class="v2-intro v2-intro--centro">Conheça algumas marcas e parceiros que confiam em nossa expertise</p>
+      </div>
+      <div class="v2-marquee" aria-label="Logos de empresas clientes">
+        <ul class="v2-marquee__trilho">
+          {[...logos, ...logos].map((l, i) => (
+            <li aria-hidden={i >= logos.length ? 'true' : undefined}><img src={l.src} alt={i >= logos.length ? '' : l.alt} loading="lazy" decoding="async" /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. TIPOS DE EVENTOS -->
+    <section class="v2-sec v2-claro">
+      <div class="lv-wrap">
+        <div class="v2-center">
+          <h2 class="v2-h2 v2-h2--centro">Um espaço para diferentes formatos</h2>
+          <p class="v2-intro v2-intro--centro">Encontre o ambiente adequado para cada objetivo</p>
+        </div>
+        <div class="v2-tipos">
+          {tipos.map((t) => (
+            <article class="v2-tipo">
+              <img src={t.foto} alt={t.alt} width="1200" height="800" loading="lazy" decoding="async" />
+              <div class="v2-tipo__txt">
+                <h3>{t.titulo}</h3>
+                <p>{t.texto}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INFRAESTRUTURA -->
+    <section class="v2-sec v2-escuro">
+      <div class="lv-wrap">
+        <div class="v2-infra__topo">
+          <div>
+            <h2 class="v2-h2 v2-h2--light">Toda a tecnologia que<br /> o seu evento precisa</h2>
+            <p class="v2-intro v2-intro--light">Recursos integrados para atender às necessidades de cada encontro</p>
+          </div>
+          <ul class="v2-infra__itens">
+            {infra.map((e) => (
+              <li>
+                <span class="v2-infra__icone"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d={icones[e.icone]} /></svg></span>
+                <strong>{e.titulo}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="v2-carrossel" data-carrossel>
+          <div class="v2-carrossel__trilho" data-trilho>
+            {infraFotos.map((f) => (
+              <img src={f.src} alt={f.alt} width="1400" height="933" loading="lazy" decoding="async" />
+            ))}
+          </div>
+          <div class="v2-carrossel__setas v2-carrossel__setas--centro">
+            <button type="button" class="v2-seta" data-anterior aria-label="Foto anterior">←</button>
+            <button type="button" class="v2-seta" data-proxima aria-label="Próxima foto">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. AMBIENTES -->
+    <section class="v2-sec v2-claro">
+      <div class="lv-wrap">
+        <h2 class="v2-h2 v2-h2--centro v2-center">Conheça os espaços do Level</h2>
+        <div class="v2-ambientes" data-ambientes>
+          {ambientes.map((a, i) => (
+            <button type="button" class:list={['v2-amb', { 'is-ativo': i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ampliar foto: ${a.nome}`}>
+              <img src={a.foto} alt={a.alt} width="1400" height="934" loading="lazy" decoding="async" />
+              <span class="v2-amb__nome">{a.nome}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FEEDBACKS -->
+    <section class="v2-sec v2-escuro">
+      <div class="lv-wrap">
+        <h2 class="v2-h2 v2-h2--light v2-h2--centro v2-center">O que dizem sobre o Level</h2>
+        <div class="v2-depos v2-depos--3">
+          {feedbacks.map((f) => (
+            <figure>
+              <blockquote>"{f.texto}"</blockquote>
+              <figcaption><strong>{f.autor}</strong></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PARALAX -->
+    <div class="v2-paralax" style={`background-image:url(${M}/paralax.avif)`} role="img" aria-label="Plateia em evento no salão do Level, com painel de LED"></div>
+
+    <!-- 10. LOCALIZAÇÃO -->
+    <section class="v2-sec v2-claro">
+      <div class="lv-wrap v2-local">
+        <div>
+          <h2 class="v2-h2">No Jardim Canadá,<br /> em Nova Lima, com<br /> acesso rápido a BH</h2>
+          <ul class="v2-local__lista">
+            <li><strong>Endereço</strong>R. Vancouver, 100, Jardim Canadá, Nova Lima (MG)</li>
+            <li><strong>Acesso</strong>Pela BR-040, a cerca de 10 minutos do BH Shopping</li>
+          </ul>
+        </div>
+        <div class="v2-mapa">
+          <iframe
+            title="Mapa: Level Eventos, R. Vancouver, 100, Jardim Canadá, Nova Lima (MG)"
+            src="https://www.google.com/maps?q=R.+Vancouver,+100+-+Jardim+Canad%C3%A1,+Nova+Lima+-+MG&z=15&hl=pt-BR&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section class="v2-sec">
+      <div class="lv-wrap v2-faq">
+        <div>
+          <h2 class="v2-h2">Ainda restou alguma<br /> dúvida? Conte com<br /> o Level para ajudar!</h2>
+          <img class="v2-faq__foto" src={`${M}/faq.avif`} alt="Show no palco do Level com painel de LED" width="1200" height="801" loading="lazy" decoding="async" />
+        </div>
+        <div class="v2-faq__lista">
+          {faq.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.p}</summary>
+              <p>{f.r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. GALERIA -->
+    <section class="v2-sec v2-claro">
+      <div class="lv-wrap">
+        <div class="v2-center">
+          <h2 class="v2-h2 v2-h2--centro">Conheça o cenário do seu próximo encontro corporativo</h2>
+          <p class="v2-intro v2-intro--centro">Veja os ambientes, a tecnologia e os detalhes da infraestrutura disponíveis</p>
+        </div>
+        <div class="v2-mosaico" data-galeria>
+          {galeria.map((src, i) => (
+            <button type="button" class="v2-mosaico__item" data-indice={i} aria-label={`Ampliar foto ${i + 1} da galeria`}>
+              <img src={src} alt={`Evento no Espaço Level, foto ${i + 1}`} loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+        <dialog class="v2-lightbox" data-lightbox aria-label="Foto ampliada">
+          <img data-lightbox-img src="" alt="" />
+          <button type="button" class="v2-lightbox__fechar" data-fechar aria-label="Fechar">×</button>
+          <button type="button" class="v2-lightbox__seta v2-lightbox__seta--ant" data-ant aria-label="Foto anterior">←</button>
+          <button type="button" class="v2-lightbox__seta v2-lightbox__seta--prox" data-prox aria-label="Próxima foto">→</button>
+          <p class="v2-lightbox__contador" data-contador-foto></p>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- 13. CONTATO -->
+    <section class="v2-final" id="contato">
+      <img class="v2-final__bg" src={`${M}/contato.avif`} alt="" width="1920" height="1280" loading="lazy" decoding="async" />
+      <div class="lv-wrap v2-hero__grid">
+        <div class="v2-hero__txt">
+          <h2 class="v2-h2 v2-h2--light v2-h2--big">Seu próximo evento começa aqui!</h2>
+          <p class="v2-hero__sub">Conte-nos um pouco sobre seu evento para<br class="v2-br-d" /> que nossa equipe prepare uma proposta personalizada.</p>
+        </div>
+        <div class="v2-formcard">
+          <p class="v2-formcard__title">Solicite uma proposta</p>
+          <LeadFormQualificacao formId="lead-form-contato" idSuffix="-contato" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="lv-footer v2-footer">
+    <div class="lv-wrap v2-footer__grid">
+      <img src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="130" height="44" loading="lazy" />
+      <div>
+        <p>Copyright © 2026 Level Eventos - Todos os direitos reservados</p>
+        <p>R. Vancouver, 100, Jardim Canadá, Nova Lima (MG) · (31) 97256-7159 · contato@leveleventos.com.br</p>
+      </div>
+      <a href="https://dmove.com.br" target="_blank" rel="noopener" class="v2-footer__dmove">Desenvolvido por <img src={`${M}/logo-dmove.avif`} alt="Dmove" width="90" height="23" loading="lazy" /></a>
+    </div>
+  </footer>
+
+  <script>
+    import { initForms } from '../scripts/forms';
+    import flatpickr from 'flatpickr';
+    import { Portuguese } from 'flatpickr/dist/l10n/pt.js';
+    import 'flatpickr/dist/flatpickr.min.css';
+
+    document.querySelectorAll<HTMLInputElement>('[data-datepicker]').forEach((el) => {
+      flatpickr(el, { locale: Portuguese, dateFormat: 'd/m/Y', minDate: 'today', disableMobile: true });
+    });
+    initForms();
+
+    // Topo fixo ganha fundo depois que a pessoa rola
+    const top = document.querySelector<HTMLElement>('.v2-top');
+    const onScroll = () => top?.classList.toggle('is-solid', window.scrollY > 60);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ===== Animações =====
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!semMovimento && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-anim');
+      const alvos = [
+        '.v2-sec .v2-eyebrow', '.v2-sec .v2-h2', '.v2-sec .v2-intro', '.v2-sobre__video',
+        '.v2-marquee', '.v2-tipo', '.v2-infra__itens li', '.v2-carrossel', '.v2-amb',
+        '.v2-depos figure', '.v2-local__lista li', '.v2-link', '.v2-mapa', '.v2-faq__foto',
+        '.v2-faq details', '.v2-mosaico__item', '.v2-final .v2-hero__txt > *', '.v2-final .v2-formcard',
+        '.v2-nums__grid > div',
+      ].join(',');
+      const els = Array.from(document.querySelectorAll<HTMLElement>(alvos));
+      els.forEach((el) => {
+        el.classList.add('rv');
+        // atraso em cascata entre irmãos (cards, logos, perguntas)
+        const irmaos = Array.from(el.parentElement?.children || []).filter((c) => c.matches(alvos));
+        const i = irmaos.indexOf(el);
+        el.style.transitionDelay = `${Math.min(Math.max(i, 0), 8) * 80}ms`;
+      });
+      const io = new IntersectionObserver((entradas) => {
+        entradas.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      els.forEach((el) => io.observe(el));
+
+      // Números contando de 0 até o valor
+      const nums = document.querySelector('[data-contador]');
+      if (nums) {
+        const ioNum = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return;
+          ioNum.disconnect();
+          nums.querySelectorAll('strong').forEach((s) => {
+            const m = (s.textContent || '').match(/^(\d+)(.*)$/);
+            if (!m) return;
+            const alvo = Number(m[1]); const resto = m[2]; const ini = performance.now(); const dur = 1400;
+            const passo = (t: number) => {
+              const p = Math.min((t - ini) / dur, 1); const ease = 1 - Math.pow(1 - p, 3);
+              s.textContent = Math.round(alvo * ease) + resto;
+              if (p < 1) requestAnimationFrame(passo);
+            };
+            requestAnimationFrame(passo);
+          });
+        }, { threshold: 0.5 });
+        ioNum.observe(nums);
+      }
+    }
+
+    // Carrossel da infraestrutura
+    // (passa sozinho a cada 3,5 s, volta ao início no fim, pausa com o mouse em cima)
+    document.querySelectorAll<HTMLElement>('[data-carrossel]').forEach((c) => {
+      const trilho = c.querySelector<HTMLElement>('[data-trilho]')!;
+      const passo = () => (trilho.firstElementChild as HTMLElement)?.offsetWidth + 16 || 400;
+      const noFim = () => trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 8;
+      const avancar = () => (noFim() ? trilho.scrollTo({ left: 0, behavior: 'smooth' }) : trilho.scrollBy({ left: passo(), behavior: 'smooth' }));
+      const voltar = () => (trilho.scrollLeft <= 8 ? trilho.scrollTo({ left: trilho.scrollWidth, behavior: 'smooth' }) : trilho.scrollBy({ left: -passo(), behavior: 'smooth' }));
+      let timer = 0;
+      const tocar = () => { if (!semMovimento) { clearInterval(timer); timer = window.setInterval(avancar, 3500); } };
+      const pausar = () => clearInterval(timer);
+      c.querySelector('[data-anterior]')?.addEventListener('click', () => { voltar(); tocar(); });
+      c.querySelector('[data-proxima]')?.addEventListener('click', () => { avancar(); tocar(); });
+      c.addEventListener('mouseenter', pausar);
+      c.addEventListener('mouseleave', tocar);
+      trilho.addEventListener('touchstart', pausar, { passive: true });
+      trilho.addEventListener('touchend', tocar);
+      tocar();
+    });
+
+    // Galeria: clicar abre a foto grande (setas, Esc e clique fora fecham)
+    const lb = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+    const fotos = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-galeria] .v2-mosaico__item'));
+    if (lb && fotos.length) {
+      const img = lb.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+      const cont = lb.querySelector<HTMLElement>('[data-contador-foto]')!;
+      let atual = 0;
+      const mostrar = (i: number) => {
+        atual = (i + fotos.length) % fotos.length;
+        const f = fotos[atual].querySelector('img')!;
+        img.src = f.currentSrc || f.src; img.alt = f.alt;
+        cont.textContent = `${atual + 1} / ${fotos.length}`;
+      };
+      fotos.forEach((b, i) => b.addEventListener('click', () => { mostrar(i); lb.showModal(); }));
+      lb.querySelector('[data-fechar]')?.addEventListener('click', () => lb.close());
+      lb.querySelector('[data-ant]')?.addEventListener('click', () => mostrar(atual - 1));
+      lb.querySelector('[data-prox]')?.addEventListener('click', () => mostrar(atual + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+      lb.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') mostrar(atual - 1);
+        if (e.key === 'ArrowRight') mostrar(atual + 1);
+      });
+    }
+
+    // Ambientes: clicar amplia a foto e diminui as outras
+    document.querySelectorAll<HTMLElement>('[data-ambientes]').forEach((g) => {
+      const itens = Array.from(g.querySelectorAll<HTMLButtonElement>('.v2-amb'));
+      itens.forEach((b) => b.addEventListener('click', () => {
+        itens.forEach((x) => { x.classList.toggle('is-ativo', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      }));
+    });
+  </script>
+</Base>

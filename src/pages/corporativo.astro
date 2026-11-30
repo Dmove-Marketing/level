@@ -1,0 +1,152 @@
+---
+// v1: réplica fiel da página atual do WordPress (leveleventos.com.br/corporativo/).
+// Base de comparação para a v2 (corporativo-v2.astro).
+import Base from '../layouts/Base.astro';
+import LeadFormLevel from '../components/LeadFormLevel.astro';
+import '../styles/level.css';
+
+// Mídias: hoje locais (public/media, fora do git). Para produção, trocar pelo CDN:
+// https://media.dmove.com.br/clients/level-eventos/...
+const M = '/media/corporativo';
+
+const tipos = [
+  { titulo: 'Palestras', texto: 'Ambiente adequado para apresentações, treinamentos e encontros profissionais que exigem atenção, organização e boa experiência para os participantes.', foto: `${M}/palestras.avif`, alt: 'Palestra no Espaço Level com plateia e painel de LED' },
+  { titulo: 'Confraternizações', texto: 'Um cenário ideal para integrar equipes, celebrar conquistas e fortalecer conexões em um ambiente descontraído e bem planejado.', foto: `${M}/confraternizacoes.avif`, alt: 'Confraternização com palco iluminado no Espaço Level' },
+  { titulo: 'Jantares e Happy Hour', texto: 'Perfeito para receber convidados, parceiros e lideranças em encontros mais reservados, valorizando relacionamento e experiência.', foto: `${M}/jantares.avif`, alt: 'Buffet de jantar corporativo no Espaço Level' },
+];
+
+const diferenciais = [
+  { icone: 'som', titulo: 'Som e Iluminação', texto: 'Ambientes equipados e suporte técnico completo.' },
+  { icone: 'tv', titulo: 'Painel de LED integrado', texto: 'Solução visual ideal para exibição de apresentações institucionais.' },
+  { icone: 'sofa', titulo: 'Mobiliário versátil', texto: 'Configurações adaptáveis que acompanham diferentes dinâmicas corporativas.' },
+  { icone: 'coracao', titulo: 'Conforto e ambientação', texto: 'Ambientes preparados para receber convidados com bem-estar durante toda a permanência.' },
+  { icone: 'pessoas', titulo: 'Suporte técnico especializado', texto: 'Acompanhamento operacional para garantir que cada detalhe funcione conforme o planejado.' },
+];
+
+const icones: Record<string, string> = {
+  som: 'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
+  tv: 'M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z',
+  sofa: 'M21 10c-1.1 0-2 .9-2 2v3H5v-3c0-1.1-.9-2-2-2s-2 .9-2 2v5c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2v-5c0-1.1-.9-2-2-2zm-3-5H6c-1.1 0-2 .9-2 2v2.15c1.16.41 2 1.51 2 2.82V14h12v-2.03c0-1.3.84-2.4 2-2.82V7c0-1.1-.9-2-2-2z',
+  coracao: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+  pessoas: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+};
+---
+
+<Base
+  title="Espaço para eventos corporativos em Nova Lima e BH | Level Eventos"
+  description="Estrutura completa, tecnologia integrada e um espaço moderno para encontros profissionais em Belo Horizonte."
+  whatsAppShowEmpresaField={true}
+  noIndex={true}
+>
+  <main class="lv">
+    <!-- 1. HERO -->
+    <section class="lv-hero" style={`background-image:url(${M}/hero.avif)`}>
+      <div class="lv-wrap lv-hero__grid">
+        <div class="lv-hero__txt">
+          <img class="lv-hero__logo" src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="180" height="61" fetchpriority="high" />
+          <h1>Um espaço completo para receber seu evento corporativo</h1>
+          <p class="lv-lead">Estrutura completa, tecnologia integrada e um espaço moderno para encontros profissionais em Belo Horizonte.</p>
+          <a href="#contato" class="lv-btn-light">Solicite um orçamento</a>
+        </div>
+        <div class="lv-card">
+          <LeadFormLevel formId="lead-form-hero" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE -->
+    <section class="lv-sobre" style={`background-image:url(${M}/fundo-marrom.avif)`}>
+      <div class="lv-wrap lv-sobre__grid">
+        <div>
+          <h2 class="lv-h2 lv-h2--light">Um novo olhar para experiências corporativas</h2>
+          <p class="lv-body">O Level foi criada para receber empresas que buscam praticidade, organização e versatilidade em cada detalhe. Com infraestrutura preparada e ambientes adaptáveis, oferecemos o suporte necessário para diferentes formatos de encontros empresariais.</p>
+        </div>
+        <video class="lv-sobre__video" src={`${M}/sobre.mp4`} controls preload="metadata" playsinline></video>
+      </div>
+    </section>
+
+    <!-- 3. FAIXA FIXA -->
+    <div class="lv-faixa" style={`background-image:url(${M}/faixa-fixa.avif)`} role="img" aria-label="Palco do Espaço Level com painel de LED"></div>
+
+    <!-- 4. OCASIÕES -->
+    <section class="lv-claro lv-center">
+      <div class="lv-wrap">
+        <h2 class="lv-h2 lv-h2--narrow">Um espaço completo para todas as ocasiões</h2>
+        <p class="lv-body">Seja para palestras, comemorações internas ou reuniões especiais,<br class="lv-br-d" /> o Level se adapta às necessidades específicas da sua empresa.</p>
+      </div>
+    </section>
+
+    <section class="lv-tipos">
+      {tipos.map((t) => (
+        <div class="lv-tipo">
+          <div class="lv-tipo__txt" style={`background-image:url(${M}/fundo-textura.avif)`}>
+            <h3>{t.titulo}</h3>
+            <p class="lv-body">{t.texto}</p>
+          </div>
+          <img class="lv-tipo__foto" src={t.foto} alt={t.alt} loading="lazy" decoding="async" />
+        </div>
+      ))}
+    </section>
+
+    <!-- 5. DIFERENCIAIS -->
+    <section class="lv-claro lv-center">
+      <div class="lv-wrap">
+        <h2 class="lv-h2 lv-h2--narrow">Exclusividades que tornam seu evento ainda melhor</h2>
+        <p class="lv-body">Ambientes equipados e suporte técnico completo.</p>
+        <ul class="lv-difs">
+          {diferenciais.map((d) => (
+            <li>
+              <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d={icones[d.icone]} /></svg>
+              <strong>{d.titulo}</strong>
+              <span>{d.texto}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. DEPOIMENTO -->
+    <section class="lv-depo lv-center" style={`background-image:url(${M}/fundo-marrom.avif)`}>
+      <div class="lv-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#fff" d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" /></svg>
+        <blockquote>"A experiência proporcionada aos funcionários foi muito satisfatória. O espaço permitiu conduzir o evento de forma fluida e positiva, contribuindo para o engajamento dos participantes. Agradeço pela parceria e pela receptividade. O espaço contribuiu para o sucesso do evento e certamente indicaria para outras experiências corporativas."</blockquote>
+        <cite>Produtor de Eventos, Sicoob Credipel</cite>
+      </div>
+    </section>
+
+    <!-- 7. CONTATO -->
+    <section id="contato" class="lv-contato" style={`background-image:url(${M}/contato.avif)`}>
+      <div class="lv-wrap lv-hero__grid">
+        <div>
+          <h2 class="lv-h2 lv-h2--light lv-h2--big">Comece a planejar seu evento hoje!</h2>
+          <p class="lv-body lv-body--light">Preencha o formulário para receber<br class="lv-br-d" /> nosso contato</p>
+        </div>
+        <div class="lv-card">
+          <LeadFormLevel formId="lead-form-contato" idSuffix="-contato" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. RODAPÉ -->
+  <footer class="lv-footer">
+    <div class="lv-wrap lv-footer__grid">
+      <span>© 2026 – Level Eventos – Todos os direitos reservados.</span>
+      <img src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="150" height="51" loading="lazy" />
+      <span>Desenvolvido por:</span>
+      <a href="https://dmove.com.br" target="_blank" rel="noopener"><img src={`${M}/logo-dmove.avif`} alt="Dmove" width="120" height="30" loading="lazy" /></a>
+    </div>
+  </footer>
+
+  <script>
+    import { initForms } from '../scripts/forms';
+    import flatpickr from 'flatpickr';
+    import { Portuguese } from 'flatpickr/dist/l10n/pt.js';
+    import 'flatpickr/dist/flatpickr.min.css';
+
+    document.querySelectorAll<HTMLInputElement>('[data-datepicker]').forEach((el) => {
+      flatpickr(el, { locale: Portuguese, dateFormat: 'd/m/Y', minDate: 'today', disableMobile: true, allowInput: false });
+    });
+    initForms();
+  </script>
+</Base>

@@ -1,0 +1,302 @@
+---
+// Formulário de qualificação pedido pelo cliente, em duas etapas.
+// Perguntas: Cérebro da Dmove, Clientes/Level eventos/Criação/LP Corporativo/
+// O envio usa o motor padrão (forms.ts): data-form-id, webhook, honeypot, GTM.
+// Os nomes nome/telefone/email/empresa/tipo_evento/data_evento/convidados/detalhes_adicionais
+// são os canônicos da Dmove. Os demais (investimento, fase_planejamento etc.) são novos:
+// o time de Performance precisa mapear no n8n/CRM antes de ir ao ar.
+import config from '../../config.json';
+
+interface Props {
+  formId: string;
+  idSuffix?: string;
+}
+const { formId, idSuffix = '' } = Astro.props;
+const lead = config.forms['lead-form'];
+const id = (n: string) => `form-field-${n}${idSuffix}`;
+const gridId = `${formId}-grid`;
+const successId = `${formId}-success`;
+
+const tipos = ['Convenção ou kickoff', 'Congresso, palestra ou seminário', 'Treinamento ou workshop', 'Confraternização empresarial', 'Premiação ou celebração', 'Lançamento de produto', 'Outro'];
+const participantes = ['Até 50 pessoas', '51 a 100 pessoas', '101 a 200 pessoas', '201 a 300 pessoas', '301 a 400 pessoas', 'Acima de 400 pessoas'];
+const montagens = ['Auditório', 'Auditório com mesas (formato escolar)', 'Coquetel', 'Formato misto', 'Ainda não definido'];
+const investimentos = ['Até R$ 10.000', 'De R$ 10.000 a R$ 15.000', 'De R$ 15.000 a R$ 20.000', 'De R$ 20.000 a R$ 30.000', 'Acima de R$ 30.000', 'Ainda não tenho um orçamento definido'];
+const fases = ['Estamos pesquisando espaços', 'Estamos comparando propostas', 'O evento já está aprovado e buscamos o local', 'Precisamos fechar o espaço com urgência'];
+const perfis = ['Empresa contratante', 'Agência de eventos', 'Organizador ou produtor independente'];
+---
+
+<div class="lfq">
+  <form
+    class="lfq-form"
+    id={gridId}
+    data-form-id={formId}
+    data-project={config.project_slug}
+    data-submit-url={lead.webhooks[0]}
+    data-redirect={lead.redirect_on_success || undefined}
+    data-grid-id={gridId}
+    data-success-id={successId}
+    data-fonte="Landing page/corporativo"
+    novalidate
+  >
+    <div class="lfq-passos" aria-hidden="true">
+      <span class="lfq-passo is-ativo" data-passo-indicador="1">1. Sobre o evento</span>
+      <span class="lfq-passo" data-passo-indicador="2">2. Dados para contato</span>
+    </div>
+
+    <!-- ETAPA 1 -->
+    <fieldset class="lfq-etapa" data-etapa="1">
+      <legend class="sr-only">Sobre o evento</legend>
+      <div class="lfq-campo lfq-full">
+        <label for={id('tipo_evento')}>Tipo de evento</label>
+        <select id={id('tipo_evento')} name="tipo_evento" required>
+          <option value="" disabled selected>Selecione</option>
+          {tipos.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </div>
+      <div class="lfq-campo">
+        <label for={id('convidados')}>Participantes</label>
+        <select id={id('convidados')} name="convidados" required>
+          <option value="" disabled selected>Selecione</option>
+          {participantes.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </div>
+      <div class="lfq-campo">
+        <label for={id('data_evento')}>Data prevista</label>
+        <input id={id('data_evento')} name="data_evento" type="text" placeholder="dd/mm/aaaa" required data-datepicker="true" autocomplete="off" />
+      </div>
+      <div class="lfq-campo">
+        <label for={id('flexibilidade_data')}>Tem flexibilidade de data?</label>
+        <select id={id('flexibilidade_data')} name="flexibilidade_data" required>
+          <option value="" disabled selected>Selecione</option>
+          <option value="Sim">Sim</option>
+          <option value="Não">Não</option>
+        </select>
+      </div>
+      <div class="lfq-campo">
+        <label for={id('formato_montagem')}>Formato de montagem</label>
+        <select id={id('formato_montagem')} name="formato_montagem" required>
+          <option value="" disabled selected>Selecione</option>
+          {montagens.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </div>
+      <div class="lfq-campo">
+        <label for={id('horario_inicio')}>Início <small>(se souber)</small></label>
+        <input id={id('horario_inicio')} name="horario_inicio" type="time" />
+      </div>
+      <div class="lfq-campo">
+        <label for={id('horario_termino')}>Término <small>(se souber)</small></label>
+        <input id={id('horario_termino')} name="horario_termino" type="time" />
+      </div>
+      <div class="lfq-campo lfq-full">
+        <label for={id('investimento')}>Investimento previsto na locação <small>(só o espaço, sem buffet e serviços)</small></label>
+        <select id={id('investimento')} name="investimento" required>
+          <option value="" disabled selected>Selecione</option>
+          {investimentos.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </div>
+      <div class="lfq-campo lfq-full">
+        <label for={id('fase_planejamento')}>Fase do planejamento</label>
+        <select id={id('fase_planejamento')} name="fase_planejamento" required>
+          <option value="" disabled selected>Selecione</option>
+          {fases.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </div>
+      <a href="#" role="button" class="lfq-avancar" data-avancar>Continuar</a>
+    </fieldset>
+
+    <!-- ETAPA 2 -->
+    <fieldset class="lfq-etapa" data-etapa="2" hidden>
+      <legend class="sr-only">Dados para contato</legend>
+      <div class="lfq-campo lfq-full">
+        <label for={id('nome')}>Nome completo</label>
+        <input id={id('nome')} name="nome" type="text" required autocomplete="name" />
+      </div>
+      <div class="lfq-campo">
+        <label for={id('empresa')}>Empresa ou agência</label>
+        <input id={id('empresa')} name="empresa" type="text" required autocomplete="organization" />
+      </div>
+      <div class="lfq-campo">
+        <label for={id('perfil_organizador')}>Você organiza como</label>
+        <select id={id('perfil_organizador')} name="perfil_organizador" required>
+          <option value="" disabled selected>Selecione</option>
+          {perfis.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </div>
+      <div class="lfq-campo">
+        <label for={id('telefone')}>WhatsApp com DDD</label>
+        <input id={id('telefone')} name="telefone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(31) 99999-9999" />
+      </div>
+      <div class="lfq-campo">
+        <label for={id('email')}>E-mail corporativo</label>
+        <input id={id('email')} name="email" type="email" required autocomplete="email" />
+      </div>
+      <div class="lfq-campo lfq-full">
+        <label for={id('detalhes_adicionais')}>Algo mais sobre o evento? <small>(não obrigatório)</small></label>
+        <textarea id={id('detalhes_adicionais')} name="detalhes_adicionais" rows="2"></textarea>
+      </div>
+      <label class="lfq-aceite lfq-full">
+        <input type="checkbox" name="consentimento_lgpd" value="Sim" required />
+        <span>Li e concordo com o tratamento dos meus dados para atendimento à solicitação, conforme a Política de Privacidade do Level.</span>
+      </label>
+
+      <input type="text" name="website" class="lfq-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="lfq-msg lfq-full" id={`${formId}FormMsg`} role="alert"></p>
+
+      <div class="lfq-acoes lfq-full">
+        <a href="#" role="button" class="lfq-voltar" data-voltar>← Voltar</a>
+        <button type="submit" class="lfq-enviar form-submit">
+          <span class="btn-text">Solicitar proposta personalizada</span>
+          <span class="btn-loading" style="display:none">Enviando...</span>
+        </button>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="lfq-sucesso" id={successId} role="status">
+    <strong>Recebemos sua solicitação!</strong>
+    <p>Nossa equipe vai preparar uma proposta personalizada e entra em contato em breve.</p>
+  </div>
+</div>
+
+<script>
+  // Navegação entre as etapas. Fica fora do forms.ts para não mexer no motor padrão.
+  document.querySelectorAll<HTMLFormElement>('.lfq-form').forEach((form) => {
+    const etapa = (n: number) => form.querySelector<HTMLElement>(`[data-etapa="${n}"]`)!;
+    const marcar = (n: number) =>
+      form.querySelectorAll<HTMLElement>('[data-passo-indicador]').forEach((el) =>
+        el.classList.toggle('is-ativo', Number(el.dataset.passoIndicador) <= n));
+
+    const validarEtapa1 = () => {
+      let primeiro: HTMLElement | null = null;
+      etapa(1).querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]').forEach((el) => {
+        const vazio = !el.value;
+        el.classList.toggle('is-erro', vazio);
+        if (vazio && !primeiro) primeiro = el;
+        el.addEventListener('change', () => el.classList.remove('is-erro'), { once: true });
+        el.addEventListener('input', () => el.classList.remove('is-erro'), { once: true });
+      });
+      if (primeiro) (primeiro as HTMLElement).focus();
+      return !primeiro;
+    };
+
+    const irPara = (n: number) => {
+      etapa(1).hidden = n !== 1;
+      etapa(2).hidden = n !== 2;
+      marcar(n);
+      const alvo = etapa(n).querySelector<HTMLElement>('input, select');
+      alvo?.focus({ preventScroll: true });
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    form.querySelector('[data-avancar]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (validarEtapa1()) irPara(2);
+    });
+    form.querySelector('[data-voltar]')?.addEventListener('click', (e) => { e.preventDefault(); irPara(1); });
+
+    // Enter na etapa 1 avança, em vez de tentar enviar
+    etapa(1).addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (validarEtapa1()) irPara(2);
+      }
+    });
+  });
+</script>
+
+<style>
+  .lfq-form { color: #fff; }
+  .lfq-passos { display: flex; gap: 8px; margin: 18px 0 6px; }
+  .lfq-passo {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    padding-top: 10px;
+    border-top: 3px solid rgba(255, 255, 255, 0.18);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .lfq-passo.is-ativo { color: #fff; border-top-color: var(--lf-btn, #d9a66b); }
+
+  .lfq-etapa { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .lfq-etapa[hidden] { display: none; }
+  .lfq-campo { display: flex; flex-direction: column; padding-top: 14px; }
+  .lfq-full { grid-column: 1 / -1; }
+
+  .lfq-campo label { font-size: 13px; font-weight: 500; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.72); margin-bottom: 2px; }
+  .lfq-campo label small { font-weight: 300; font-size: 12px; color: rgba(255, 255, 255, 0.5); }
+
+  .lfq-campo input,
+  .lfq-campo select,
+  .lfq-campo textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 0;
+    color: #fff;
+    font: 500 15px/1.3 var(--font-display);
+    padding: 8px 2px 9px;
+    outline: none;
+    color-scheme: dark;
+    transition: border-color 0.2s;
+  }
+  .lfq-campo textarea { resize: vertical; min-height: 52px; }
+  .lfq-campo input::placeholder { color: rgba(255, 255, 255, 0.4); }
+  .lfq-campo input:focus, .lfq-campo select:focus, .lfq-campo textarea:focus { border-bottom-color: #fff; }
+  .lfq-campo select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 22px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23fff' d='M0 0h10L5 6z'/%3E%3C/svg%3E") no-repeat right 4px center;
+  }
+  .lfq-campo select:invalid { color: rgba(255, 255, 255, 0.45); }
+  .lfq-campo select option { color: #181818; background: #fff; }
+  .lfq-form .is-erro { border-bottom-color: #ff8a80 !important; box-shadow: 0 1px 0 #ff8a80; }
+
+  .lfq-aceite { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 12px; line-height: 1.45; color: rgba(255, 255, 255, 0.65); cursor: pointer; }
+  .lfq-aceite input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--lf-btn, #d9a66b); flex: none; }
+
+  .lfq-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .lfq-msg { display: none; color: #ffb4b4; font-size: 14px; margin-top: 10px; }
+
+  .lfq-avancar,
+  .lfq-enviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    border-radius: 8px;
+    background: var(--lf-btn, #d9a66b);
+    color: var(--lf-btn-text, #241a13);
+    font: 500 16px/1.2 var(--font-display);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 12px 22px;
+    transition: background 0.2s;
+  }
+  .lfq-avancar { grid-column: 1 / -1; margin-top: 22px; }
+  .lfq-avancar:hover, .lfq-enviar:hover { background: var(--lf-btn-hover, #c8935a); }
+  .lfq-enviar:disabled { opacity: 0.7; cursor: wait; }
+  .lfq-acoes { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+  .lfq-enviar { flex: 1; }
+  .lfq-voltar { font-size: 14px; color: rgba(255, 255, 255, 0.7); white-space: nowrap; }
+  .lfq-voltar:hover { color: #fff; }
+
+  .lfq-sucesso { display: none; text-align: center; color: #fff; padding: 48px 8px; }
+  .lfq-sucesso.active { display: block; }
+  .lfq-sucesso strong { display: block; font: 500 24px/1.2 var(--font-display); margin-bottom: 8px; }
+  .lfq-sucesso p { font-size: 16px; color: rgba(255, 255, 255, 0.8); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  @media (max-width: 600px) {
+    .lfq-etapa { grid-template-columns: 1fr; }
+    .lfq-acoes { flex-direction: column-reverse; align-items: stretch; }
+    .lfq-voltar { text-align: center; }
+  }
+</style>
