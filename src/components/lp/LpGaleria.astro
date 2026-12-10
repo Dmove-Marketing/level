@@ -1,18 +1,24 @@
 ---
 // Galeria em grade (Elementor gallery: 4:3, espaço de 5px) com ampliação em tela cheia ao clicar.
+import { foto, url } from '../../data/imagens';
+
 interface Props {
+  /** chaves em src/assets/images */
   imagens: string[];
   colunas?: number;
   /** no celular: 'lista' (1 coluna, como o Elementor) ou 'rolagem' (fotos lado a lado, como o carrossel mobile) */
   mobile?: 'lista' | 'rolagem';
 }
 const { imagens, colunas = 3, mobile = 'lista' } = Astro.props;
+const tamanhos = `(max-width: 767px) 90vw, ${Math.ceil(100 / colunas)}vw`;
+// miniatura responsiva na grade; versão de até 1920px só quando a foto é ampliada
+const fotos = await Promise.all(imagens.map(async (n) => ({ mini: await foto(n, [400, 640, 900], tamanhos), grande: await url(n, 1920) })));
 ---
 
 <div class:list={['lpg', `lpg--${mobile}`]} style={`--lpg-colunas:${colunas}`} data-lp-galeria>
-  {imagens.map((src, i) => (
+  {fotos.map((f, i) => (
     <button type="button" class="lpg__item" data-indice={i} aria-label={`Ampliar foto ${i + 1}`}>
-      <img src={src} alt="" width="800" height="600" loading="lazy" decoding="async" />
+      <img {...f.mini} data-grande={f.grande} alt="" width="800" height="600" loading="lazy" decoding="async" />
     </button>
   ))}
 </div>
@@ -28,7 +34,7 @@ const { imagens, colunas = 3, mobile = 'lista' } = Astro.props;
   document.querySelectorAll<HTMLElement>('[data-lp-galeria]').forEach((galeria) => {
     const dialogo = galeria.nextElementSibling as HTMLDialogElement;
     const img = dialogo.querySelector<HTMLImageElement>('[data-lp-dialogo-img]')!;
-    const fotos = [...galeria.querySelectorAll('img')].map((i) => i.currentSrc || i.src);
+    const fotos = [...galeria.querySelectorAll('img')].map((i) => i.dataset.grande || i.currentSrc || i.src);
     let atual = 0;
     const mostra = (i: number) => { atual = (i + fotos.length) % fotos.length; img.src = fotos[atual]; };
     galeria.querySelectorAll<HTMLButtonElement>('[data-indice]').forEach((b) =>

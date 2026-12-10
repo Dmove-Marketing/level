@@ -1,19 +1,23 @@
 ---
 // Faixa de fotos em rolagem contínua (o "image carousel" do Elementor com autoplay rápido).
 // A lista é duplicada para o loop não ter emenda; pausa ao passar o mouse; respeita "reduzir movimento".
+import { foto } from '../../data/imagens';
+
 interface Props {
+  /** chaves em src/assets/images */
   imagens: string[];
   /** segundos para percorrer a lista inteira */
   duracao?: number;
 }
 const { imagens, duracao = imagens.length * 6 } = Astro.props;
-const loop = [...imagens, ...imagens];
+const fotos = await Promise.all(imagens.map((n) => foto(n, [440, 660, 880], '(max-width: 767px) 80vw, 439px')));
+const loop = [...fotos, ...fotos];
 ---
 
 <section class="lpc" aria-label="Fotos do Espaço Level">
   <div class="lpc__trilho" style={`--lpc-duracao:${duracao}s`}>
-    {loop.map((src, i) => (
-      <img src={src} alt="" width="439" height="329" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" aria-hidden={i >= imagens.length ? 'true' : undefined} />
+    {loop.map((f, i) => (
+      <img {...f} alt="" width="439" height="329" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" aria-hidden={i >= imagens.length ? 'true' : undefined} />
     ))}
   </div>
 </section>

@@ -8,7 +8,7 @@ Plano e checklist da migração de leveleventos.com.br do WordPress (Elementor, 
 - **/corporativo/:** a v1 (réplica) fica no endereço oficial; a v2 segue em `/corporativo-v2/` até ser aprovada.
 - **DNS:** a zona vai para a Cloudflare da Dmove. Os registros (incluindo MX/e-mail) são copiados antes; a troca de nameservers na GoDaddy só acontece na virada, depois de aprovar o site no `*.workers.dev`.
 - **Formulários:** webhook n8n já existente (URL a informar) em `config.json > forms.lead-form.webhooks`.
-- **Mídias:** CDN `media.dmove.com.br/clients/level/` (`config.json > media.cdn_base`).
+- **Mídias:** no próprio projeto, servidas pela Cloudflare junto com o site (ver "Mídias no projeto").
 
 ## Inventário do WordPress
 
@@ -40,8 +40,8 @@ Rastreamento atual: GTM `GTM-W6V76RNH` em todas as páginas. SEO: Yoast (título
 
 ### 2. Mídias
 - [x] Mídias usadas pelas páginas e posts espelhadas no CDN no mesmo caminho do WordPress: `clients/level/wp-content/uploads/AAAA/MM/…` (já vêm em AVIF/JPG/PNG otimizados do WordPress).
-- [x] Originais da biblioteca e variantes citadas nas páginas espelhados no CDN (880 arquivos, 08/12/2026) e `/wp-content/uploads/*` redirecionado com 301. As demais miniaturas geradas pelo tema e os `.txt`/`.wav` não foram copiados. Se subirem mídias novas no WordPress antes da virada, rodar o espelho de novo.
-- [ ] Otimização: as galerias das landing pages usam as fotos grandes (`-scaled`, até 2560 px), como no Elementor; gerar versões menores para a grade.
+- [x] Originais da biblioteca copiados no servidor da Dmove (880 arquivos, 08/12/2026). Servem só de reserva para links antigos de arquivos que o site novo não usa.
+- [x] Otimização (10/12/2026): imagens trazidas para o projeto, com versões responsivas geradas no build; vídeos com menos de 10 MB.
 
 ### 3. Páginas (réplica)
 - [x] Home · [x] Aniversários · [x] Debutantes · [x] BIO · [x] Fale Conosco · [x] Blog · [x] 404
@@ -49,12 +49,12 @@ Rastreamento atual: GTM `GTM-W6V76RNH` em todas as páginas. SEO: Yoast (título
 - [x] Cada página comparada lado a lado com o WordPress em desktop (1440) e mobile (390).
 
 ### 4. Blog
-- [x] 9 posts em `src/content/blog/*.md` (`node tools/import-wp-posts.mjs`): corpo em HTML limpo, data, categorias, tags, imagens e SEO do Yoast.
+- [x] 9 posts em `src/content/blog/*.md` (importados do WordPress na migração): corpo em HTML limpo, data, categorias, tags, imagens e SEO do Yoast.
 - [x] Template do post (`src/pages/[slug].astro`, mesma URL na raiz) e listagem em `/blog/`. Home (Notícias) e rodapé (Últimas) leem da coleção.
 
 ### 5. Formulários e rastreamento
 - [x] Webhook n8n no `config.json` (`webhook/level-eventos`). [ ] Testar envio real de cada formulário.
-- [x] GTM `GTM-W6V76RNH` no `config.json` (desligado no `astro dev`). [ ] Importar o container modelo Astro (`docs/gtm/LEIA-ME.md`) antes da virada: o atual é do WordPress e não lê os eventos de formulário do site novo. [ ] `npm run test:gtm`.
+- [x] GTM `GTM-W6V76RNH` no `config.json` (desligado no `astro dev`). [x] Container modelo Astro v2 com os IDs da Level importado e publicado (versão 4); os 9 formulários e o popup do WhatsApp testados no site no ar. [x] `npm run test:gtm`.
 
 ### 6. SEO
 - [x] Títulos e descrições do Yoast nas páginas e posts; canonical e og:url em todas as páginas.
@@ -103,11 +103,10 @@ Voltar atrás: na Fase B, recriar `A @ 160.153.0.61` (DNS only) e publicar a ver
 
 ## Ferramentas
 
-- `node tools/import-wp-posts.mjs` reimporta os posts do WordPress (sobrescreve `src/content/blog/`); depois `node tools/mirror-wp-media.mjs --lista _work/posts-midias.txt`.
 - `node tools/elementor-inventario.mjs <slug>` lista seções, textos, imagens, galerias e fundos de uma página Elementor já capturada.
 
 - `node tools/capture-wp.mjs /caminho/` captura a página do WordPress (prints desktop e mobile, DOM, textos, mídias e SVGs) em `_work/wp/`. Com `WP_BASE=http://localhost:4321 OUT=_work/local` captura a réplica local para comparar. No Git Bash, prefixe `MSYS_NO_PATHCONV=1` (senão `/` vira caminho do Windows).
-- `node tools/mirror-wp-media.mjs AAAA/MM/arquivo.ext ...` espelha arquivos da biblioteca do WordPress no CDN no mesmo caminho; nas páginas, use `wp('AAAA/MM/arquivo.ext')` de `src/data/site.ts`.
+- Imagem nova numa página: salve em `src/assets/images/<pasta>/` e use `url(...)` ou `foto(...)` de `src/data/imagens.ts`. Imagem de post do blog: `public/images/blog/`.
 - `wrangler deploy --dry-run` antes de publicar: nenhum arquivo do `dist/` pode passar de 25 MB.
 
 ## Diferenças intencionais em relação ao WordPress
@@ -125,3 +124,13 @@ Voltar atrás: na Fase B, recriar `A @ 160.153.0.61` (DNS only) e publicar a ver
 - Lista de "Tipo de evento": segue a padrão Dmove. Os formulários antigos tinham opções que não existem nela ("Shows e Festivais" em Corporativo e BIO; "Formatura" e "Happy Hour" na BIO).
 - Ícones "Painel de LED" e "Mobiliário" redesenhados (versão contornada, parecida com a do Elementor).
 - O bloco "Recent Posts / Read more" de dois posts virou "Posts recentes / Saiba mais".
+
+## Mídias no projeto (10/12/2026)
+
+O site não depende mais do `media.dmove.com.br`.
+
+- Páginas: `src/assets/images/{espaco,debutantes,aniversarios,corporativo,corporativo-v2,marca,fundos}`; o build gera AVIF nos tamanhos de cada uso (`src/data/imagens.ts`). O build completo, sem cache, leva cerca de 2 minutos.
+- Blog: `public/images/blog/` (o corpo dos posts tem HTML puro, que o Astro não processa).
+- Vídeos: `public/videos/`, todos abaixo de 10 MB (o limite do Worker é 25 MB por arquivo). O da v2 saiu do original de 239 MB (960x540).
+- 301 das mídias antigas: `tools/midias-antigas.json` + `tools/redirects-midia.mjs`, que roda no fim do `npm run build` e escreve cerca de 500 regras em `dist/_redirects`.
+- Resta em `public/_redirects` uma regra de reserva, de `/wp-content/uploads/*` para o servidor da Dmove, só para links antigos de arquivos que o site novo não usa. Pode ser apagada.

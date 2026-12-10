@@ -1,9 +1,9 @@
 ---
+import { url } from '../data/imagens';
 // Blog: réplica da listagem do WordPress (leveleventos.com.br/blog/), todos os posts do mais novo ao mais antigo.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import TituloPagina from '../components/site/TituloPagina.astro';
 import CardPost from '../components/site/CardPost.astro';
-import { wp } from '../data/site';
 import { postsRecentes } from '../data/blog';
 
 const posts = await postsRecentes();
@@ -11,7 +11,7 @@ const posts = await postsRecentes();
 
 <SiteLayout title="Blog - Level Eventos" description="Notícias, eventos e dicas do Espaço Level, espaço para eventos em Nova Lima, perto de Belo Horizonte.">
   <main>
-    <TituloPagina titulo="Blog" imagem={wp('2025/09/blog.png')} compacto />
+    <TituloPagina titulo="Blog" imagem={await url('fundos/blog.png')} compacto />
     <section class="bl">
       <div class="bl__grid">
         {posts.map((p) => <CardPost post={p} meta />)}

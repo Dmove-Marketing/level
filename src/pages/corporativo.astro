@@ -7,10 +7,13 @@ import '../styles/level.css';
 import '../styles/level-v1.css'; // ajustes só da v1 (a v2 também usa level.css)
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/700.css';
-import config from '../../config.json';
+import { url, foto } from '../data/imagens';
 
-// Mídias no CDN (config.json > media.cdn_base). Cópia local, fora do git: _work/media/corporativo
-const M = `${config.media.cdn_base}/corporativo`;
+// Mídias em src/assets/images/corporativo (vídeo em public/videos)
+const M = 'corporativo';
+const fundoMarrom = await url('fundos/fundo-marrom.avif');
+const fundoTextura = await url('fundos/fundo-textura.avif', 1200);
+const logoLevel = await url('marca/logo-level-branca.png', 360);
 
 const tipos = [
   { titulo: 'Palestras', texto: 'Ambiente adequado para apresentações, treinamentos e encontros profissionais que exigem atenção, organização e boa experiência para os participantes.', foto: `${M}/palestras.avif`, alt: 'Palestra no Espaço Level com plateia e painel de LED' },
@@ -42,10 +45,10 @@ const icones: Record<string, string> = {
 >
   <main class="lv lv-v1">
     <!-- 1. HERO -->
-    <section class="lv-hero" style={`background-image:url(${M}/hero.avif)`}>
+    <section class="lv-hero" style={`background-image:url(${await url('espaco/bar-salao.avif')})`}>
       <div class="lv-wrap lv-hero__grid">
         <div class="lv-hero__txt">
-          <img class="lv-hero__logo" src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="180" height="61" fetchpriority="high" />
+          <img class="lv-hero__logo" src={logoLevel} alt="Level Eventos" width="180" height="61" fetchpriority="high" />
           <h1>Um espaço completo<br /> para receber seu<br /> <strong>evento corporativo</strong></h1>
           <p class="lv-lead">Estrutura completa, tecnologia integrada e um espaço moderno para encontros profissionais em Belo Horizonte.</p>
           <a href="#contato" class="lv-btn-light">Solicite um orçamento</a>
@@ -57,18 +60,18 @@ const icones: Record<string, string> = {
     </section>
 
     <!-- 2. SOBRE -->
-    <section class="lv-sobre" style={`background-image:url(${M}/fundo-marrom.avif)`}>
+    <section class="lv-sobre" style={`background-image:url(${fundoMarrom})`}>
       <div class="lv-wrap lv-sobre__grid">
         <div>
           <h2 class="lv-h2 lv-h2--light">Um novo olhar para experiências corporativas</h2>
           <p class="lv-body">O Level foi criada para receber empresas que buscam praticidade, organização e versatilidade em cada detalhe. Com infraestrutura preparada e ambientes adaptáveis, oferecemos o suporte necessário para diferentes formatos de encontros empresariais.</p>
         </div>
-        <video class="lv-sobre__video" src={`${M}/sobre.mp4`} controls preload="metadata" playsinline></video>
+        <video class="lv-sobre__video" src="/videos/corporativo-sobre.mp4" controls preload="metadata" playsinline></video>
       </div>
     </section>
 
     <!-- 3. FAIXA FIXA -->
-    <div class="lv-faixa" style={`background-image:url(${M}/faixa-fixa.avif)`} role="img" aria-label="Palco do Espaço Level com painel de LED"></div>
+    <div class="lv-faixa" style={`background-image:url(${await url(`${M}/faixa-fixa.avif`)})`} role="img" aria-label="Palco do Espaço Level com painel de LED"></div>
 
     <!-- 4. OCASIÕES -->
     <section class="lv-claro lv-center">
@@ -79,13 +82,13 @@ const icones: Record<string, string> = {
     </section>
 
     <section class="lv-tipos">
-      {tipos.map((t) => (
+      {tipos.map(async (t) => (
         <div class="lv-tipo">
-          <div class="lv-tipo__txt" style={`background-image:url(${M}/fundo-textura.avif)`}>
+          <div class="lv-tipo__txt" style={`background-image:url(${fundoTextura})`}>
             <h3>{t.titulo}</h3>
             <p class="lv-body">{t.texto}</p>
           </div>
-          <img class="lv-tipo__foto" src={t.foto} alt={t.alt} loading="lazy" decoding="async" />
+          <img class="lv-tipo__foto" {...(await foto(t.foto, [640, 960, 1280], '(max-width: 767px) 100vw, 50vw'))} alt={t.alt} loading="lazy" decoding="async" />
         </div>
       ))}
     </section>
@@ -108,7 +111,7 @@ const icones: Record<string, string> = {
     </section>
 
     <!-- 6. DEPOIMENTO -->
-    <section class="lv-depo lv-center" style={`background-image:url(${M}/fundo-marrom.avif)`}>
+    <section class="lv-depo lv-center" style={`background-image:url(${fundoMarrom})`}>
       <div class="lv-wrap">
         <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#fff" d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" /></svg>
         <blockquote>"A experiência proporcionada aos funcionários foi muito satisfatória. O espaço permitiu conduzir o evento de forma fluida e positiva, contribuindo para o engajamento dos participantes. Agradeço pela parceria e pela receptividade. O espaço contribuiu para o sucesso do evento e certamente indicaria para outras experiências corporativas."</blockquote>
@@ -117,7 +120,7 @@ const icones: Record<string, string> = {
     </section>
 
     <!-- 7. CONTATO -->
-    <section id="contato" class="lv-contato" style={`background-image:url(${M}/contato.avif)`}>
+    <section id="contato" class="lv-contato" style={`background-image:url(${await url(`${M}/contato.avif`)})`}>
       <div class="lv-wrap lv-hero__grid">
         <div>
           <h2 class="lv-h2 lv-h2--light lv-h2--big">Comece a planejar seu evento hoje!</h2>
@@ -134,9 +137,9 @@ const icones: Record<string, string> = {
   <footer class="lv-footer">
     <div class="lv-wrap lv-footer__grid">
       <span>© 2026 – Level Eventos – Todos os direitos reservados.</span>
-      <img src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="150" height="51" loading="lazy" />
+      <img src={logoLevel} alt="Level Eventos" width="150" height="51" loading="lazy" />
       <span>Desenvolvido por:</span>
-      <a href="https://dmove.com.br" target="_blank" rel="noopener"><img src={`${M}/logo-dmove.avif`} alt="Dmove" width="120" height="30" loading="lazy" /></a>
+      <a href="https://dmove.com.br" target="_blank" rel="noopener"><img src={await url('marca/logo-dmove.avif', 240)} alt="Dmove" width="120" height="30" loading="lazy" /></a>
     </div>
   </footer>
 

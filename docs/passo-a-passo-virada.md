@@ -72,7 +72,7 @@ Enviar um e-mail **de** uma conta @leveleventos.com.br para um Gmail e responder
 - [ ] **Backup do WordPress** baixado (All-in-One WP Migration). Depois da Fase B o `wp-admin` não abre mais pelo domínio.
 - [ ] Cliente aprovou o site no `level-eventos.adm-adc.workers.dev`.
 - [ ] **Lead de teste** feito no site de teste e conferido nos 3 destinos (WhatsApp, ME Eventos, aba `Leads`). Detalhes em `docs/migracao-wordpress.md`.
-- [ ] Nenhuma mídia nova no WordPress desde 08/12 (senão: `node tools/mirror-wp-media.mjs --lista …`).
+- [ ] Nenhuma mídia nova no WordPress desde 08/12 (senão, copiar o arquivo para o projeto).
 
 ### B1. Publicar a última versão [Claude]
 `npm run deploy` (conta da Level) e `npm run test:gtm` (só as 2 falhas conhecidas da v2).

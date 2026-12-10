@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node tools/redirects-midia.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "scaffold": "node scaffold-page.mjs",

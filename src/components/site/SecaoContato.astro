@@ -1,11 +1,12 @@
 ---
+import { url } from '../../data/imagens';
 // Bloco "Fale Conosco" do tema: mapa ao fundo, card branco sobreposto com contatos e formulário.
 // Usado na Home (fundo marrom atrás do card, ícones marrons) e na página Fale Conosco (fundo branco,
 // ícones no azul padrão do tema, como no WordPress).
 import Titulo from './Titulo.astro';
 import LeadFormSite from './LeadFormSite.astro';
 import icones from '../../data/icones-wp.json';
-import { wp, contato } from '../../data/site';
+import { contato } from '../../data/site';
 
 interface Props {
   formId: string;
@@ -32,7 +33,7 @@ const infos = [
   </div>
   <div class="sc__fundo">
     <div class="sc__card">
-      <img class="sc__deco" src={wp('2021/08/form-decoration.png')} alt="" width="253" height="211" loading="lazy" />
+      <img class="sc__deco" src={await url('fundos/form-decoration.png', 506)} alt="" width="253" height="211" loading="lazy" />
       <Titulo>Fale <span class="st-sublinhado">Conosco</span></Titulo>
       <div class="sc__grid">
         <div>

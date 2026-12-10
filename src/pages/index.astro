@@ -1,11 +1,11 @@
 ---
+import { url, foto } from '../data/imagens';
 // Home: réplica da página inicial do WordPress (leveleventos.com.br/).
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Titulo from '../components/site/Titulo.astro';
 import SecaoContato from '../components/site/SecaoContato.astro';
 import icones from '../data/icones-wp.json';
 import CardPost from '../components/site/CardPost.astro';
-import { wp } from '../data/site';
 import { postsAntigos } from '../data/blog';
 
 // O bloco Notícias do WordPress mostra os 3 posts mais antigos
@@ -38,14 +38,14 @@ const jsonLd = {
       '@id': 'https://leveleventos.com.br/#organization',
       name: 'Level Eventos',
       url: 'https://leveleventos.com.br/',
-      logo: { '@type': 'ImageObject', url: wp('2026/08/Level_logo-preta-scaled.avif'), width: 2560, height: 740, caption: 'Level Eventos' },
+      logo: { '@type': 'ImageObject', url: new URL(await url('marca/level-logo-preta.avif', 1200, 'png'), Astro.site).href, width: 1200, height: 347, caption: 'Level Eventos' },
       sameAs: ['https://www.facebook.com/100092428388596/about/', 'https://www.instagram.com/level.espaco/'],
     },
   ],
 };
 ---
 
-<SiteLayout title="Home - Level Eventos" description={descricao} ogImage={wp('2026/03/Level-Eventos-2-2-1-1675x2048.avif')}>
+<SiteLayout title="Home - Level Eventos" description={descricao} ogImage={await url('espaco/level-eventos-2-2-1-1675x2048.avif', 1200, 'jpg')}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
   <main class="hm">
@@ -54,7 +54,7 @@ const jsonLd = {
     <!-- SOBRE -->
     <section id="sobre" class="hm-sobre">
       <div class="st-wrap hm-sobre__grid">
-        <img class="hm-sobre__foto" src={wp('2026/03/Level-Eventos-2-2-1-1675x2048.avif')} alt="Fachada do Espaço Level ao anoitecer" width="1675" height="2048" fetchpriority="high" />
+        <img class="hm-sobre__foto" {...(await foto('espaco/level-eventos-2-2-1-1675x2048.avif', [640, 960, 1280, 1675], '(max-width: 767px) 100vw, 50vw'))} alt="Fachada do Espaço Level ao anoitecer" width="1675" height="2048" fetchpriority="high" />
         <div>
           <Titulo fantasma="Level">Sobre</Titulo>
           <div class="hm-sobre__texto">

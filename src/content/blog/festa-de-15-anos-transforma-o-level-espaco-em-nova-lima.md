@@ -5,12 +5,12 @@ atualizado: 2026-08-24
 autor: "Level Eventos"
 categorias: ["Blog","Notícias"]
 tags: []
-imagem: "https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-180-1.avif"
+imagem: "/images/blog/15-anos-renata-level-180-1.avif"
 imagemLargura: 1600
 imagemAltura: 1067
-imagemCard: "https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-180-1-600x450.avif"
-imagemMini: "https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-180-1-150x150.avif"
-imagemTopo: "https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-180-1-870x350.avif"
+imagemCard: "/images/blog/15-anos-renata-level-180-1-600x450.avif"
+imagemMini: "/images/blog/15-anos-renata-level-180-1-150x150.avif"
+imagemTopo: "/images/blog/15-anos-renata-level-180-1-870x350.avif"
 imagemAlt: ""
 resumo: "A festa de 15 anos da Renata Diniz levou uma proposta intensa, sofisticada e tecnológica para o Espaço Level, em Nova Lima. Com uma cenografia marcada pelo vermelho intenso, dourado e preto e muita tecnologia, o evento transformou completamente o salão…."
 seoTitulo: "Espaço para Festa de 15 Anos em Nova Lima | LEVEL"
@@ -22,7 +22,7 @@ seoDescricao: "Descubra o espaço para festa de 15 anos em Nova Lima que transfo
 
 <p>Cada detalhe foi pensado para refletir a personalidade da debutante e proporcionar uma noite cheia de emoção, energia e identidade.</p>
 
-<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-111-2-1024x683.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Foto:  Adriana Gonçalves </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="684" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-189-1024x684.avif" alt decoding="async"> </div></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-122-3-1024x683.avif" alt decoding="async"> </div></figure> </div>
+<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="/images/blog/15-anos-renata-level-111-2-1024x683.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Foto:  Adriana Gonçalves </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="684" src="/images/blog/15-anos-renata-level-189-1024x684.avif" alt decoding="async"> </div></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="/images/blog/15-anos-renata-level-122-3-1024x683.avif" alt decoding="async"> </div></figure> </div>
 
 <h2>Um projeto cenográfico pensado para surpreender</h2>
 
@@ -34,7 +34,7 @@ seoDescricao: "Descubra o espaço para festa de 15 anos em Nova Lima que transfo
 
 <p>Além disso, a combinação entre iluminação técnica, conteúdo visual e estruturas cenográficas valorizou diferentes pontos do salão e criou novas percepções do ambiente ao longo da festa.</p>
 
-<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-115-1024x683.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Foto: Adriana Gonçalves </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="684" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-187-1024x684.avif" alt decoding="async"> </div></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-170-1024x683.avif" alt decoding="async"> </div></figure> </div>
+<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="/images/blog/15-anos-renata-level-115-1024x683.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Foto: Adriana Gonçalves </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="684" src="/images/blog/15-anos-renata-level-187-1024x684.avif" alt decoding="async"> </div></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="/images/blog/15-anos-renata-level-170-1024x683.avif" alt decoding="async"> </div></figure> </div>
 
 <p>Entre os destaques do projeto estavam:</p>
 
@@ -54,7 +54,7 @@ seoDescricao: "Descubra o espaço para festa de 15 anos em Nova Lima que transfo
 
 <p>Além disso, o projeto evoluiu junto com os sonhos da família até chegar a uma entrega grandiosa e personalizada.</p>
 
-<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon portrait"> <img loading="lazy" width="684" height="1024" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-198-1-684x1024.avif" alt decoding="async"> </div></figure><figure class="gallery-item"> <div class="gallery-icon portrait"> <img loading="lazy" width="684" height="1024" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-101-684x1024.avif" alt decoding="async"> </div></figure><figure class="gallery-item"> <div class="gallery-icon portrait"> <img loading="lazy" width="684" height="1024" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-199-684x1024.avif" alt decoding="async"> </div></figure> </div>
+<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon portrait"> <img loading="lazy" width="684" height="1024" src="/images/blog/15-anos-renata-level-198-1-684x1024.avif" alt decoding="async"> </div></figure><figure class="gallery-item"> <div class="gallery-icon portrait"> <img loading="lazy" width="684" height="1024" src="/images/blog/15-anos-renata-level-101-684x1024.avif" alt decoding="async"> </div></figure><figure class="gallery-item"> <div class="gallery-icon portrait"> <img loading="lazy" width="684" height="1024" src="/images/blog/15-anos-renata-level-199-684x1024.avif" alt decoding="async"> </div></figure> </div>
 
 <h2>O Level Espaço para festas de 15 anos em Nova Lima</h2>
 
@@ -64,7 +64,7 @@ seoDescricao: "Descubra o espaço para festa de 15 anos em Nova Lima que transfo
 
 <p>A festa da Renata mostrou como um projeto bem executado consegue transformar o ambiente e criar experiências únicas para debutantes e convidados.</p>
 
-<p><img loading="lazy" class="alignnone" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-180-1-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
+<p><img loading="lazy" class="alignnone" src="/images/blog/15-anos-renata-level-180-1-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
 
 <h2>Ficha técnica do evento</h2>
 

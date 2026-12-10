@@ -18,7 +18,11 @@
 /careers/ / 301
 /services/ / 301
 
-# Mídias antigas do WordPress -> espelho no CDN (mesmo caminho)
+# Mídias antigas do WordPress -> arquivos do próprio site. A linha abaixo é trocada, no build, pelas regras
+# de tools/midias-antigas.json (tools/redirects-midia.mjs).
+# @midias-antigas
+# Reserva só para links antigos de arquivos que o site novo não usa (cópia no servidor da Dmove).
+# Nenhuma página do site depende disso; pode apagar quando quiser (esses links passam a dar 404).
 /wp-content/uploads/* https://media.dmove.com.br/clients/level/wp-content/uploads/:splat 301
 
 # Arquivo do blog no WordPress: categorias, tags e autores -> listagem do blog

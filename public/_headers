@@ -4,6 +4,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /images/*
   Cache-Control: public, max-age=2592000
+/videos/*
+  Cache-Control: public, max-age=2592000
 
 # Cópia de teste no workers.dev fora do Google
 https://:project.:subdomain.workers.dev/*

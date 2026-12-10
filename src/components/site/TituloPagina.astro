@@ -1,6 +1,6 @@
 ---
+import { url } from '../../data/imagens';
 // Banner de título das páginas internas do tema (foto ao fundo, título grande e trilha "Home • Página").
-import { wp } from '../../data/site';
 
 interface Props {
   titulo: string;
@@ -11,7 +11,7 @@ interface Props {
   compacto?: boolean;
 }
 
-const { titulo, trilha = [{ label: titulo }], imagem = wp('2021/09/page-title-typography.jpg'), compacto = false } = Astro.props;
+const { titulo, trilha = [{ label: titulo }], imagem = await url('fundos/page-title-typography.jpg'), compacto = false } = Astro.props;
 const itens = [{ label: 'Home', href: '/' }, ...trilha];
 ---
 

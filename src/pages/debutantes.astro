@@ -7,42 +7,43 @@ import LpGaleria from '../components/lp/LpGaleria.astro';
 import LpDetalhes from '../components/lp/LpDetalhes.astro';
 import LpFormulario from '../components/lp/LpFormulario.astro';
 import LpRodape from '../components/lp/LpRodape.astro';
-import { wp, logos } from '../data/site';
+import { logos } from '../data/site';
+import { url, foto } from '../data/imagens';
 import '../styles/level.css';
 
 const carrossel = [
-  '2026/06/Level-Eventos-70_resultado.avif',
-  '2026/06/15-anos-Renata_Level-124_resultado.avif',
-  '2026/06/15-anos-Renata_Level-187_resultado.avif',
-  '2026/03/Level-Eventos-1_resultado_resultado-scaled.avif',
-  '2026/06/15-anos-Renata_Level-102_resultado.avif',
-].map(wp);
+  'espaco/level-eventos-70-2.avif',
+  'debutantes/15-anos-renata-level-124.avif',
+  'debutantes/15-anos-renata-level-187.avif',
+  'espaco/level-eventos-1-2.avif',
+  'debutantes/15-anos-renata-level-102.avif',
+];
 
 const estrutura = [
-  '2026/03/Level-Eventos-64_resultado_resultado-scaled.avif',
-  '2026/03/Level-Eventos-31_resultado_resultado-scaled.avif',
-  '2026/03/Level-Eventos-108_resultado_resultado-scaled.avif',
-  '2026/03/Level-Eventos-91_resultado_resultado-scaled.avif',
-  '2026/03/Level-Eventos-89_resultado_resultado-scaled.avif',
-  '2026/03/Level-Eventos-86_resultado_resultado-scaled.avif',
-  '2026/03/Level-Eventos-76_resultado_resultado-scaled.avif',
-  '2026/03/Level-Eventos-75_resultado_resultado-scaled.avif',
-].map(wp);
+  'espaco/level-eventos-64.avif',
+  'espaco/level-eventos-31.avif',
+  'espaco/level-eventos-108.avif',
+  'espaco/level-eventos-91.avif',
+  'espaco/level-eventos-89.avif',
+  'espaco/level-eventos-86.avif',
+  'espaco/level-eventos-76.avif',
+  'espaco/level-eventos-75.avif',
+];
 
 const festas = [
-  '2026/06/15-anos-Renata_Level-174_resultado.avif',
-  '2026/06/15-anos-Renata_Level-181_resultado.avif',
-  '2026/06/15-anos-Renata_Level-182_resultado.avif',
-  '2026/06/15-anos-Renata_Level-198_resultado.avif',
-  '2026/06/15-anos-Renata_Level-112_resultado.avif',
-  '2026/06/15-anos-Renata_Level-123_resultado.avif',
-  '2026/06/15-anos-Renata_Level-132_resultado.avif',
-  '2026/06/15-anos-Renata_Level-134_resultado.avif',
-  '2026/06/15-anos-Renata_Level-148_resultado.avif',
-  '2026/06/15-anos-Renata_Level-172_resultado.avif',
-  '2026/06/15-anos-Renata_Level-101_resultado.avif',
-  '2026/06/15-anos-Renata_Level-109_resultado.avif',
-].map(wp);
+  'debutantes/15-anos-renata-level-174.avif',
+  'debutantes/15-anos-renata-level-181.avif',
+  'debutantes/15-anos-renata-level-182.avif',
+  'debutantes/15-anos-renata-level-198.avif',
+  'debutantes/15-anos-renata-level-112.avif',
+  'debutantes/15-anos-renata-level-123.avif',
+  'debutantes/15-anos-renata-level-132.avif',
+  'debutantes/15-anos-renata-level-134.avif',
+  'debutantes/15-anos-renata-level-148.avif',
+  'debutantes/15-anos-renata-level-172.avif',
+  'debutantes/15-anos-renata-level-101.avif',
+  'debutantes/15-anos-renata-level-109.avif',
+];
 
 const detalhes = [
   { icone: 'som', titulo: 'Som e Iluminação', texto: 'Luzes e efeitos especiais que deixam cada momento ainda mais emocionante.' },
@@ -51,13 +52,15 @@ const detalhes = [
   { icone: 'pessoas', titulo: 'Suporte técnico especializado', texto: 'Profissionais preparados para que tudo aconteça perfeitamente enquanto você aproveita.' },
 ] as const;
 
-const textura = wp('2026/03/fundo-lp.avif');
+const textura = await url('fundos/fundo-marrom.avif');
+const destaque = await url('fundos/fundo-textura.avif');
+const capa = await url('debutantes/15-anos-renata-level-179.avif');
 ---
 
 <Base
   title="Debutantes - Level Eventos"
   description="Debutante: uma festa além das suas expectativas. Sinta-se como uma princesa no espaço mais moderno de Nova Lima."
-  ogImage={wp('2026/06/15-anos-Renata_Level-179.avif')}
+  ogImage={await url('debutantes/15-anos-renata-level-179.avif', 1200, 'jpg')}
 >
   <style is:global>
     @font-face {
@@ -67,9 +70,9 @@ const textura = wp('2026/03/fundo-lp.avif');
     }
   </style>
 
-  <main class="lv db" style={`--lp-cor:#7c1450;--lp-cor-titulo-item:#181818;--textura:url(${textura});--textura-destaque:url(${wp('2026/03/fundo-capa-destaque.avif')})`}>
+  <main class="lv db" style={`--lp-cor:#7c1450;--lp-cor-titulo-item:#181818;--textura:url(${textura});--textura-destaque:url(${destaque})`}>
     <!-- 1. CAPA -->
-    <section class="db-capa" style={`background-image:url(${wp('2026/06/15-anos-Renata_Level-179.avif')})`}>
+    <section class="db-capa" style={`background-image:url(${capa})`}>
       <div class="db-capa__txt">
         <img src={logos.branco} alt="Level Eventos" width="136" height="46" />
         <h1 class="db-capa__script">Debutante</h1>
@@ -88,7 +91,7 @@ const textura = wp('2026/03/fundo-lp.avif');
         <h2 class="db-h2 db-h2--branco">A experiência Level</h2>
         <p class="db-p db-p--branco">Criado para quem quer viver uma noite única, o Level combina tecnologia, estrutura e liberdade para montar uma festa com a sua personalidade. Tudo se adapta ao seu estilo, criando momentos que surpreendem do começo ao fim.</p>
       </div>
-      <video class="db-exp__video" src={wp('2026/06/level-debutantes.reduzido.mp4')} poster={wp('2026/05/15-anos-Renata_Level-180.avif')} controls preload="metadata" playsinline width="324" height="576"></video>
+      <video class="db-exp__video" src="/videos/debutantes-experiencia.mp4" poster={await url('debutantes/15-anos-renata-level-180.avif', 720)} controls preload="metadata" playsinline width="324" height="576"></video>
     </section>
 
     <!-- 4. SEUS 15 ANOS -->
@@ -104,7 +107,7 @@ const textura = wp('2026/03/fundo-lp.avif');
         <h2 class="db-h2 db-h2--branco">Luz, som e energia<br />que te fazem brilhar</h2>
         <p class="db-p db-p--branco">Contamos com equipamentos modernos de som e iluminação para transformar sua celebração em um espetáculo.</p>
       </div>
-      <img class="db-dividido__foto" src={wp('2026/06/15-anos-Renata_Level-180_resultado.avif')} alt="Salão do Level iluminado para festa de 15 anos" width="1080" height="720" loading="lazy" decoding="async" />
+      <img class="db-dividido__foto" {...(await foto('debutantes/15-anos-renata-level-180-2.avif', [640, 1080], '(max-width: 767px) 100vw, 50vw'))} alt="Salão do Level iluminado para festa de 15 anos" width="1080" height="720" loading="lazy" decoding="async" />
     </section>
 
     <!-- 6. EXCLUSIVIDADES -->
@@ -128,7 +131,7 @@ const textura = wp('2026/03/fundo-lp.avif');
     </section>
 
     <!-- 9. FORMULÁRIO -->
-    <LpFormulario formId="lead-form-debutantes" fundo={wp('2026/06/15-anos-Renata_Level-134-1.avif')} corCamada="#7c1450" corCard="#7c1450">
+    <LpFormulario formId="lead-form-debutantes" fundo={await url('debutantes/15-anos-renata-level-134-1.avif')} corCamada="#7c1450" corCard="#7c1450">
       <h2>Vamos planejar seus 15 anos!</h2>
       <p>Preencha o formulário para receber nosso contato</p>
     </LpFormulario>

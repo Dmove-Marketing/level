@@ -1,10 +1,10 @@
 ---
+import { url } from '../data/imagens';
 // Fale Conosco: réplica da página do WordPress (leveleventos.com.br/fale-conosco/).
 // Ícones no azul padrão do tema (#005aac), como no original.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import TituloPagina from '../components/site/TituloPagina.astro';
 import SecaoContato from '../components/site/SecaoContato.astro';
-import { wp } from '../data/site';
 
 const mapa =
   'https://maps.google.com/maps?q=R.%20Vancouver%2C%20100%20-%20Jardim%20Canada%2C%20Nova%20Lima%20-%20MG%2C%2034007-722&t=m&z=14&output=embed&iwloc=near';
@@ -13,7 +13,7 @@ const mapa =
 <SiteLayout
   title="Fale Conosco - Level Eventos"
   description="Para saber mais detalhes sobre o Espaço Level, envie o formulário e nossa equipe entrará em contato com você:"
-  ogImage={wp('2021/08/form-decoration.png')}
+  ogImage={await url('fundos/form-decoration.png', 506, 'png')}
 >
   <main>
     <TituloPagina titulo="Fale Conosco" />

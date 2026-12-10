@@ -33,7 +33,7 @@ const jsonLd = {
   '@type': 'BlogPosting',
   headline: d.titulo,
   description: d.seoDescricao || d.resumo,
-  image: d.imagem,
+  image: new URL(d.imagem, Astro.site).href,
   datePublished: d.data.toISOString(),
   dateModified: (d.atualizado ?? d.data).toISOString(),
   author: { '@type': 'Organization', name: d.autor },

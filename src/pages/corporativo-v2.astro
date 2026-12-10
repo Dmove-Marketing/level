@@ -5,10 +5,13 @@ import Base from '../layouts/Base.astro';
 import LeadFormQualificacao from '../components/LeadFormQualificacao.astro';
 import '../styles/level.css';
 import '../styles/level-v2.css';
-import config from '../../config.json';
+import { url, foto } from '../data/imagens';
 
-// Mídias no CDN (config.json > media.cdn_base). Cópia local, fora do git: _work/media/corporativo-v2n
-const M = `${config.media.cdn_base}/corporativo-v2n`;
+// Mídias em src/assets/images/corporativo-v2 (vídeo em public/videos)
+const M = 'corporativo-v2';
+const hero = await url(`${M}/hero.avif`, 1536);
+const heroMobile = await url(`${M}/hero-mobile.avif`, 900);
+const logoLevel = await url('marca/logo-level-branca.png', 260);
 
 const provas = [
   { n: '400', t: 'convidados de capacidade' },
@@ -101,21 +104,21 @@ const jsonLd = {
 <Base
   title="Espaço para eventos corporativos em Nova Lima | Level"
   description="Estrutura, tecnologia e versatilidade para receber o seu encontro empresarial em Nova Lima, perto de BH. Até 400 convidados. Solicite um orçamento."
-  ogImage={`${M}/hero.avif`}
+  ogImage={await url(`${M}/hero.avif`, 1200, 'jpg')}
   whatsAppShowEmpresaField={true}
   noIndex={true}
   jsonLd={jsonLd}
 >
   <link slot="head" rel="preload" as="image" type="image/avif"
-    href={`${M}/hero.avif`}
-    imagesrcset={`${M}/hero-mobile.avif 900w, ${M}/hero.avif 1536w`}
+    href={hero}
+    imagesrcset={`${heroMobile} 900w, ${hero} 1536w`}
     imagesizes="100vw" fetchpriority="high" />
 
   <main class="lv lv2">
     <!-- TOPO -->
     <header class="v2-top">
       <div class="lv-wrap v2-top__in">
-        <img src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="120" height="41" />
+        <img src={logoLevel} alt="Level Eventos" width="120" height="41" />
         <a href="#orcamento" class="v2-top__cta">Solicite um orçamento</a>
       </div>
     </header>
@@ -123,8 +126,8 @@ const jsonLd = {
     <!-- 1. HERO -->
     <section class="v2-hero">
       <picture>
-        <source media="(max-width: 700px)" srcset={`${M}/hero-mobile.avif`} />
-        <img class="v2-hero__bg" src={`${M}/hero.avif`} alt="Salão do Level montado para evento corporativo, com painel de LED" width="1536" height="1024" fetchpriority="high" decoding="async" />
+        <source media="(max-width: 700px)" srcset={heroMobile} />
+        <img class="v2-hero__bg" src={hero} alt="Salão do Level montado para evento corporativo, com painel de LED" width="1536" height="1024" fetchpriority="high" decoding="async" />
       </picture>
       <div class="lv-wrap v2-hero__grid">
         <div class="v2-hero__txt">
@@ -157,7 +160,7 @@ const jsonLd = {
           <p class="v2-intro">Localizado no Jardim Canadá, em Nova Lima, o Level reúne arquitetura contemporânea, tecnologia e infraestrutura para diferentes formatos corporativos.</p>
           <p class="v2-intro">Criado para facilitar a organização de eventos empresariais, o espaço também conta com fornecedores parceiros que ajudam a tornar cada etapa mais prática e eficiente.</p>
         </div>
-        <video class="v2-sobre__video" src={`${M}/sobre.mp4`} poster={`${M}/sobre-capa.avif`} controls preload="none" playsinline muted aria-label="Vídeo do Espaço Level"></video>
+        <video class="v2-sobre__video" src="/videos/corporativo-v2-sobre.mp4" poster={await url(`${M}/sobre-capa.avif`, 960)} controls preload="none" playsinline muted aria-label="Vídeo do Espaço Level"></video>
       </div>
     </section>
 
@@ -169,8 +172,8 @@ const jsonLd = {
       </div>
       <div class="v2-marquee" aria-label="Logos de empresas clientes">
         <ul class="v2-marquee__trilho">
-          {[...logos, ...logos].map((l, i) => (
-            <li aria-hidden={i >= logos.length ? 'true' : undefined}><img src={l.src} alt={i >= logos.length ? '' : l.alt} loading="lazy" decoding="async" /></li>
+          {[...logos, ...logos].map(async (l, i) => (
+            <li aria-hidden={i >= logos.length ? 'true' : undefined}><img src={await url(l.src, 320)} alt={i >= logos.length ? '' : l.alt} loading="lazy" decoding="async" /></li>
           ))}
         </ul>
       </div>
@@ -184,9 +187,9 @@ const jsonLd = {
           <p class="v2-intro v2-intro--centro">Encontre o ambiente adequado para cada objetivo</p>
         </div>
         <div class="v2-tipos">
-          {tipos.map((t) => (
+          {tipos.map(async (t) => (
             <article class="v2-tipo">
-              <img src={t.foto} alt={t.alt} width="1200" height="800" loading="lazy" decoding="async" />
+              <img {...(await foto(t.foto, [480, 800, 1200], '(max-width: 767px) 85vw, 33vw'))} alt={t.alt} width="1200" height="800" loading="lazy" decoding="async" />
               <div class="v2-tipo__txt">
                 <h3>{t.titulo}</h3>
                 <p>{t.texto}</p>
@@ -216,8 +219,8 @@ const jsonLd = {
         </div>
         <div class="v2-carrossel" data-carrossel>
           <div class="v2-carrossel__trilho" data-trilho>
-            {infraFotos.map((f) => (
-              <img src={f.src} alt={f.alt} width="1400" height="933" loading="lazy" decoding="async" />
+            {infraFotos.map(async (f) => (
+              <img {...(await foto(f.src, [640, 960, 1400], '(max-width: 767px) 90vw, 60vw'))} alt={f.alt} width="1400" height="933" loading="lazy" decoding="async" />
             ))}
           </div>
           <div class="v2-carrossel__setas v2-carrossel__setas--centro">
@@ -233,9 +236,9 @@ const jsonLd = {
       <div class="lv-wrap">
         <h2 class="v2-h2 v2-h2--centro v2-center">Conheça os espaços do Level</h2>
         <div class="v2-ambientes" data-ambientes>
-          {ambientes.map((a, i) => (
+          {ambientes.map(async (a, i) => (
             <button type="button" class:list={['v2-amb', { 'is-ativo': i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ampliar foto: ${a.nome}`}>
-              <img src={a.foto} alt={a.alt} width="1400" height="934" loading="lazy" decoding="async" />
+              <img {...(await foto(a.foto, [480, 800, 1200], '(max-width: 767px) 90vw, 45vw'))} alt={a.alt} width="1400" height="934" loading="lazy" decoding="async" />
               <span class="v2-amb__nome">{a.nome}</span>
             </button>
           ))}
@@ -259,7 +262,7 @@ const jsonLd = {
     </section>
 
     <!-- 9. PARALAX -->
-    <div class="v2-paralax" style={`background-image:url(${M}/paralax.avif)`} role="img" aria-label="Plateia em evento no salão do Level, com painel de LED"></div>
+    <div class="v2-paralax" style={`background-image:url(${await url(`${M}/paralax.avif`)})`} role="img" aria-label="Plateia em evento no salão do Level, com painel de LED"></div>
 
     <!-- 10. LOCALIZAÇÃO -->
     <section class="v2-sec v2-claro">
@@ -288,7 +291,7 @@ const jsonLd = {
       <div class="lv-wrap v2-faq">
         <div>
           <h2 class="v2-h2">Ainda restou alguma<br /> dúvida? Conte com<br /> o Level para ajudar!</h2>
-          <img class="v2-faq__foto" src={`${M}/faq.avif`} alt="Show no palco do Level com painel de LED" width="1200" height="801" loading="lazy" decoding="async" />
+          <img class="v2-faq__foto" {...(await foto(`${M}/faq.avif`, [640, 960, 1200], '(max-width: 767px) 100vw, 50vw'))} alt="Show no palco do Level com painel de LED" width="1200" height="801" loading="lazy" decoding="async" />
         </div>
         <div class="v2-faq__lista">
           {faq.map((f, i) => (
@@ -309,9 +312,9 @@ const jsonLd = {
           <p class="v2-intro v2-intro--centro">Veja os ambientes, a tecnologia e os detalhes da infraestrutura disponíveis</p>
         </div>
         <div class="v2-mosaico" data-galeria>
-          {galeria.map((src, i) => (
+          {galeria.map(async (src, i) => (
             <button type="button" class="v2-mosaico__item" data-indice={i} aria-label={`Ampliar foto ${i + 1} da galeria`}>
-              <img src={src} alt={`Evento no Espaço Level, foto ${i + 1}`} loading="lazy" decoding="async" />
+              <img {...(await foto(src, [320, 480, 800], '(max-width: 767px) 50vw, 25vw'))} data-grande={await url(src, 1920)} alt={`Evento no Espaço Level, foto ${i + 1}`} loading="lazy" decoding="async" />
             </button>
           ))}
         </div>
@@ -327,7 +330,7 @@ const jsonLd = {
 
     <!-- 13. CONTATO -->
     <section class="v2-final" id="contato">
-      <img class="v2-final__bg" src={`${M}/contato.avif`} alt="" width="1920" height="1280" loading="lazy" decoding="async" />
+      <img class="v2-final__bg" {...(await foto(`${M}/contato.avif`, [768, 1280, 1920]))} alt="" width="1920" height="1280" loading="lazy" decoding="async" />
       <div class="lv-wrap v2-hero__grid">
         <div class="v2-hero__txt">
           <h2 class="v2-h2 v2-h2--light v2-h2--big">Seu próximo evento começa aqui!</h2>
@@ -344,12 +347,12 @@ const jsonLd = {
   <!-- RODAPÉ -->
   <footer class="lv-footer v2-footer">
     <div class="lv-wrap v2-footer__grid">
-      <img src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="130" height="44" loading="lazy" />
+      <img src={logoLevel} alt="Level Eventos" width="130" height="44" loading="lazy" />
       <div>
         <p>Copyright © 2026 Level Eventos - Todos os direitos reservados</p>
         <p>R. Vancouver, 100, Jardim Canadá, Nova Lima (MG) · (31) 97256-7159 · contato@leveleventos.com.br</p>
       </div>
-      <a href="https://dmove.com.br" target="_blank" rel="noopener" class="v2-footer__dmove">Desenvolvido por <img src={`${M}/logo-dmove.avif`} alt="Dmove" width="90" height="23" loading="lazy" /></a>
+      <a href="https://dmove.com.br" target="_blank" rel="noopener" class="v2-footer__dmove">Desenvolvido por <img src={await url('marca/logo-dmove.avif', 180)} alt="Dmove" width="90" height="23" loading="lazy" /></a>
     </div>
   </footer>
 
@@ -450,7 +453,7 @@ const jsonLd = {
       const mostrar = (i: number) => {
         atual = (i + fotos.length) % fotos.length;
         const f = fotos[atual].querySelector('img')!;
-        img.src = f.currentSrc || f.src; img.alt = f.alt;
+        img.src = f.dataset.grande || f.currentSrc || f.src; img.alt = f.alt;
         cont.textContent = `${atual + 1} / ${fotos.length}`;
       };
       fotos.forEach((b, i) => b.addEventListener('click', () => { mostrar(i); lb.showModal(); }));

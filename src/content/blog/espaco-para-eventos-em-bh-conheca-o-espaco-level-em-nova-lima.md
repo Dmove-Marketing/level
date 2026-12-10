@@ -5,12 +5,12 @@ atualizado: 2026-04-06
 autor: "Level Eventos"
 categorias: ["Blog"]
 tags: ["Espaço Level","Grande BH","MG","Minas Gerais","Nova Lima"]
-imagem: "https://media.dmove.com.br/clients/level/wp-content/uploads/2025/09/WhatsApp-Image-2026-03-09-at-11.36.22.jpeg"
+imagem: "/images/blog/whatsapp-image-2026-03-09-at-11-36-22.jpg"
 imagemLargura: 1600
 imagemAltura: 1066
-imagemCard: "https://media.dmove.com.br/clients/level/wp-content/uploads/2025/09/WhatsApp-Image-2026-03-09-at-11.36.22-600x450.jpeg"
-imagemMini: "https://media.dmove.com.br/clients/level/wp-content/uploads/2025/09/WhatsApp-Image-2026-03-09-at-11.36.22-150x150.jpeg"
-imagemTopo: "https://media.dmove.com.br/clients/level/wp-content/uploads/2025/09/WhatsApp-Image-2026-03-09-at-11.36.22-870x350.jpeg"
+imagemCard: "/images/blog/whatsapp-image-2026-03-09-at-11-36-22-600x450.jpg"
+imagemMini: "/images/blog/whatsapp-image-2026-03-09-at-11-36-22-150x150.jpg"
+imagemTopo: "/images/blog/whatsapp-image-2026-03-09-at-11-36-22-870x350.jpg"
 imagemAlt: "Level Eventos"
 resumo: "Escolher o espaço ideal para realizar um evento pode ser um desafio. A localização, a estrutura e os diferenciais tecnológicos fazem toda a diferença na experiência dos convidados e no sucesso da celebração. Se você busca um espaço para eventos em…"
 seoTitulo: "Espaço para eventos em BH: conheça o Espaço Level em Nova Lima - Level Eventos"
@@ -26,7 +26,7 @@ seoDescricao: "Escolher o espaço ideal para realizar um evento pode ser um desa
 
 <p>&nbsp;</p>
 
-<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/09/MG_6921-2-1024x683.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Espaço multiuso </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/09/MG_7009-1024x683.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Mezanino </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/02/MG_6982-1024x683.jpg" alt="Varanda com teto retrátil" decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Varanda com teto retrátil </figcaption></figure> </div>
+<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="/images/blog/mg-6921-2-1024x683.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Espaço multiuso </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="/images/blog/mg-7009-1024x683.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Mezanino </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="/images/blog/mg-6982-1024x683.jpg" alt="Varanda com teto retrátil" decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Varanda com teto retrátil </figcaption></figure> </div>
 
 <p>&nbsp;</p>
 
@@ -40,7 +40,7 @@ seoDescricao: "Escolher o espaço ideal para realizar um evento pode ser um desa
 
 <p>O grande destaque são os painéis de LED que permitem personalização de conteúdos, cenários dinâmicos e experiências visuais inesquecíveis para os convidados.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6952-2-1024x683.jpg" alt="Espaço Multiuso" width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Espaço Multiuso</figcaption></figure>
+<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/mg-6952-2-1024x683.jpg" alt="Espaço Multiuso" width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Espaço Multiuso</figcaption></figure>
 
 <h2>Localização privilegiada</h2>
 

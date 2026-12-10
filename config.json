@@ -24,9 +24,6 @@
       ]
     }
   },
-  "media": {
-    "cdn_base": "https://media.dmove.com.br/clients/level"
-  },
   "deploy": {
     "user": "root",
     "server": "157.173.197.116",

@@ -5,12 +5,12 @@ atualizado: 2026-08-24
 autor: "Level Eventos"
 categorias: ["Blog","Notícias"]
 tags: ["Espaço Level"]
-imagem: "https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-137-1.avif"
+imagem: "/images/blog/15-anos-renata-level-137-1.avif"
 imagemLargura: 1067
 imagemAltura: 1600
-imagemCard: "https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-137-1-600x450.avif"
-imagemMini: "https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-137-1-150x150.avif"
-imagemTopo: "https://media.dmove.com.br/clients/level/wp-content/uploads/2026/05/15-anos-Renata_Level-137-1-870x350.avif"
+imagemCard: "/images/blog/15-anos-renata-level-137-1-600x450.avif"
+imagemMini: "/images/blog/15-anos-renata-level-137-1-150x150.avif"
+imagemTopo: "/images/blog/15-anos-renata-level-137-1-870x350.avif"
 imagemAlt: ""
 resumo: "Escolher um espaço para festa de 15 anos impacta todo o projeto da celebração. Afinal, layout, circulação, conforto, estética e operação precisam funcionar juntos para que o evento aconteça com fluidez. Localizado em Nova Lima, próximo a Belo Horizonte, o LEVEL…"
 seoTitulo: "Espaço para Festa de 15 Anos em Nova Lima | LEVEL"
@@ -20,7 +20,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>Localizado em Nova Lima, próximo a Belo Horizonte, o LEVEL foi concebido com essa lógica. Por isso, oferece uma estrutura contemporânea e versátil para receber festas de 15 anos com diferentes propostas e estilos.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/01/Level-Eventos-72-1-1024x684.avif" alt width="1024" height="684" decoding="async"><figcaption class="wp-caption-text">Leonardo Pedone Fotografia</figcaption></figure>
+<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/level-eventos-72-1-1024x684.avif" alt width="1024" height="684" decoding="async"><figcaption class="wp-caption-text">Leonardo Pedone Fotografia</figcaption></figure>
 
 <h2>Arquitetura que valoriza cada projeto</h2>
 
@@ -36,7 +36,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>Esse fator torna o espaço ainda mais eficiente para quem busca um <strong>espaço de eventos para 15 anos em Belo Horizonte</strong> que una praticidade, organização e boa experiência desde a chegada.</p>
 
-<p><img loading="lazy" class="alignnone" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/06/15-anos-Renata_Level-180_resultado-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
+<p><img loading="lazy" class="alignnone" src="/images/blog/15-anos-renata-level-180-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
 
 <h2>Espaço para festa de 15 anos em Nova Lima, próximo a BH</h2>
 
@@ -48,7 +48,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>&nbsp;</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/01/Level-Eventos-1-scaled-e1787624156485-1024x604.avif" alt width="1024" height="604" decoding="async"><figcaption class="wp-caption-text">Leonardo Pedone Fotografia</figcaption></figure>
+<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/level-eventos-1x604.avif" alt width="1024" height="604" decoding="async"><figcaption class="wp-caption-text">Leonardo Pedone Fotografia</figcaption></figure>
 
 <p>&nbsp;</p>
 
@@ -62,7 +62,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>Essa estrutura traz mais organização para fornecedores e, ao mesmo tempo, mais conforto para os convidados.</p>
 
-<p><img loading="lazy" class="alignnone" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/06/15-anos-Renata_Level-174_resultado-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
+<p><img loading="lazy" class="alignnone" src="/images/blog/15-anos-renata-level-174-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
 
 <h2>Tecnologia integrada ao espaço</h2>
 
@@ -74,7 +74,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>Além disso, os conteúdos exibidos no painel de LED podem acompanhar a identidade visual da festa. Dessa maneira, tecnologia e cenografia se conectam de forma mais natural.</p>
 
-<p><img loading="lazy" class="alignnone" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2026/06/15-anos-Renata_Level-148_resultado-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
+<p><img loading="lazy" class="alignnone" src="/images/blog/15-anos-renata-level-148-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
 
 <p>&nbsp;</p>
 

@@ -1,8 +1,6 @@
 // Dados compartilhados do site da Level (réplica do tema do WordPress): contatos, menus e mídias.
-import config from '../../config.json';
-
-/** Arquivo da biblioteca do WordPress espelhado no CDN, no mesmo caminho (tools/mirror-wp-media.mjs). */
-export const wp = (caminho: string) => `${config.media.cdn_base}/wp-content/uploads/${caminho}`;
+import logoEscuro from '../assets/images/marca/log.png';
+import logoBranco from '../assets/images/marca/logo-branca.png';
 
 export const contato = {
   email: 'contato@leveleventos.com.br',
@@ -16,8 +14,8 @@ export const contato = {
 };
 
 export const logos = {
-  escuro: wp('2025/09/log.png'),
-  branco: wp('2025/09/logo-branca.png'),
+  escuro: logoEscuro.src,
+  branco: logoBranco.src,
 };
 
 // Menu principal (cabeçalho e rodapé). BLOG apontava para /#blog, âncora que não existe: vai para /blog/.

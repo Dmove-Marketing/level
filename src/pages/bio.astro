@@ -2,7 +2,8 @@
 // BIO: réplica da página de link da bio do Instagram (leveleventos.com.br/bio/): uma tela com o formulário.
 import Base from '../layouts/Base.astro';
 import LeadFormLevel from '../components/LeadFormLevel.astro';
-import { wp, logos } from '../data/site';
+import { logos } from '../data/site';
+import { url } from '../data/imagens';
 import '../styles/level.css';
 
 const ano = new Date().getFullYear();
@@ -11,9 +12,9 @@ const ano = new Date().getFullYear();
 <Base
   title="BIO - Level Eventos"
   description="O espaço mais completo de Belo Horizonte para a sua celebração. Conheça nosso espaço e comece a planejar seu evento."
-  ogImage={wp('2026/03/MG_6918-1-scaled.avif')}
+  ogImage={await url('espaco/bar-salao.avif', 1200, 'jpg')}
 >
-  <main class="lv bio" style={`background-image:url(${wp('2026/03/MG_6918-1-scaled.avif')})`}>
+  <main class="lv bio" style={`background-image:url(${await url('espaco/bar-salao.avif')})`}>
     <div class="bio__conteudo">
       <img class="bio__logo" src={logos.branco} alt="Level Eventos" width="216" height="73" />
       <h1>O espaço mais completo de Belo Horizonte para a sua celebração.</h1>
@@ -30,7 +31,7 @@ const ano = new Date().getFullYear();
     <img src={logos.branco} alt="Level Eventos" width="175" height="59" loading="lazy" />
     <p class="bio-rodape__dmove">
       Desenvolvido por:
-      <a href="https://dmove.com.br" target="_blank" rel="noopener"><img src={wp('2026/03/Versao-Principal-Negativo-scaled-e1750426923582-1.avif')} alt="Dmove" width="100" height="25" loading="lazy" /></a>
+      <a href="https://dmove.com.br" target="_blank" rel="noopener"><img src={await url('marca/logo-dmove.avif', 200)} alt="Dmove" width="100" height="25" loading="lazy" /></a>
     </p>
   </footer>
 

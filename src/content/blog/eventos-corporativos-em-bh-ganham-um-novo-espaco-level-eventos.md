@@ -5,12 +5,12 @@ atualizado: 2026-04-06
 autor: "Level Eventos"
 categorias: ["Blog"]
 tags: []
-imagem: "https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6952-2-scaled.jpg"
-imagemLargura: 2560
-imagemAltura: 1707
-imagemCard: "https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6952-2-600x450.jpg"
-imagemMini: "https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6952-2-150x150.jpg"
-imagemTopo: "https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6952-2-870x350.jpg"
+imagem: "/images/blog/mg-6952-2.jpg"
+imagemLargura: 1600
+imagemAltura: 1067
+imagemCard: "/images/blog/mg-6952-2-600x450.jpg"
+imagemMini: "/images/blog/mg-6952-2-150x150.jpg"
+imagemTopo: "/images/blog/mg-6952-2-870x350.jpg"
 imagemAlt: "Espaço Multiuso"
 resumo: "O Espaço Level é o novo endereço para eventos corporativos em BH e Nova Lima. Estrutura moderna, tecnologia de ponta e localização estratégica para convenções, workshops e confraternizações empresariais. O novo conceito de espaço para eventos empresariais em Belo Horizonte Planejar…"
 seoTitulo: "Eventos corporativos em BH ganham um novo espaço: Level Eventos - Level Eventos"
@@ -36,7 +36,7 @@ seoDescricao: "O Espaço Level é o novo endereço para eventos corporativos em 
 
 <p>Com essa estrutura, as empresas podem <strong>reduzir custos de produção</strong>, <strong>ganhar agilidade na montagem</strong> e garantir uma <strong>experiência visual e técnica impecável</strong>.</p>
 
-<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6924-2-1-1024x683.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Mezanino </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="768" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/IMG_E0934-1024x768.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Espaço multiuso </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="768" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/IMG_0945-1024x768.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Varanda </figcaption></figure> </div>
+<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="683" src="/images/blog/mg-6924-2-1-1024x683.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Mezanino </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="768" src="/images/blog/img-e0934-1024x768.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Espaço multiuso </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="1024" height="768" src="/images/blog/img-0945-1024x768.jpg" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Varanda </figcaption></figure> </div>
 
 <h2><strong>Tecnologia a serviço da comunicação corporativa</strong></h2>
 
@@ -58,7 +58,7 @@ seoDescricao: "O Espaço Level é o novo endereço para eventos corporativos em 
 
 <p>Com a expertise de mais de <strong>25 anos no mercado de tecnologia para eventos</strong>, o grupo por trás do Level também assina projetos de <strong>LED, iluminação e experiências visuais</strong> reconhecidos em todo o Brasil.<br>Esse know-how garante <strong>qualidade técnica, inovação e credibilidade</strong> em cada detalhe.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/09/WhatsApp-Image-2025-12-22-at-17.44.02-3-1024x576.jpeg" alt="Espaço Level" width="1024" height="576" decoding="async"><figcaption class="wp-caption-text">Projeto para montagem layout arena</figcaption></figure>
+<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/whatsapp-image-2025-12-22-at-17-44-02-3-1024x576.jpg" alt="Espaço Level" width="1024" height="576" decoding="async"><figcaption class="wp-caption-text">Projeto para montagem layout arena</figcaption></figure>
 
 <h2><strong>Perguntas frequentes sobre o Espaço Level</strong></h2>
 
@@ -70,13 +70,13 @@ seoDescricao: "O Espaço Level é o novo endereço para eventos corporativos em 
 
 <p><strong>Onde fica o Espaço Level?</strong><br>Localizado no <strong>Jardim Canadá, Nova Lima</strong>, a apenas 10 minutos do BH Shopping, com acesso fácil pela BR-040.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6972-1024x683.jpg" alt="Espaço para evento Corporativo em Belo Horizonte" width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Espaço para evento Corporativo em Belo Horizonte</figcaption></figure>
+<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/mg-6972-1024x683.jpg" alt="Espaço para evento Corporativo em Belo Horizonte" width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Espaço para evento Corporativo em Belo Horizonte</figcaption></figure>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6924-2-1-1024x683.jpg" alt width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Mezanino</figcaption></figure>
+<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/mg-6924-2-1-1024x683.jpg" alt width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Mezanino</figcaption></figure>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/IMG_0945-1024x768.jpg" alt width="1024" height="768" decoding="async"><figcaption class="wp-caption-text">Varanda</figcaption></figure>
+<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/img-0945-1024x768.jpg" alt width="1024" height="768" decoding="async"><figcaption class="wp-caption-text">Varanda</figcaption></figure>
 
-<p><img loading="lazy" class="alignnone" src="https://media.dmove.com.br/clients/level/wp-content/uploads/2025/11/MG_6952-2-1024x683.jpg" alt width="1024" height="683" decoding="async"></p>
+<p><img loading="lazy" class="alignnone" src="/images/blog/mg-6952-2-1024x683.jpg" alt width="1024" height="683" decoding="async"></p>
 
 <h2><strong>Agende sua visita</strong></h2>
 

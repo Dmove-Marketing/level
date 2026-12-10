@@ -1,4 +1,4 @@
-// Coleção do blog: posts importados do WordPress por tools/import-wp-posts.mjs.
+// Coleção do blog (posts importados do WordPress na migração).
 // Novos posts: criar src/content/blog/<slug>.md com o mesmo frontmatter (o corpo pode ser Markdown comum).
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
