@@ -1,12 +1,16 @@
 {
-  // Site estático (Astro): a Cloudflare serve o conteúdo de ./dist, sem código de Worker.
+  // Site estático (Astro): a Cloudflare serve o conteúdo de ./dist. O único código de Worker atende
+  // /videos/*, para responder pedidos parciais (Range), exigidos pelo Safari.
   // O "name" é o nome do Worker.
   "name": "level-eventos",
   // Conta Cloudflare da Level (do cliente): o deploy nunca cai em outra conta.
   "account_id": "adce56cc9272f0a24a12f83cf46d9ec1",
   "compatibility_date": "2026-09-17",
+  "main": "worker/videos.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/videos/*"],
     // /aniversarios -> /aniversarios/ (mesmo formato de URL do WordPress)
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
