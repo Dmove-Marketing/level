@@ -23,7 +23,7 @@ _work/
 # Mídias baixadas do site WordPress (ficam no Drive / CDN, não no git)
 midias-site-atual/
 
-# Mídias locais da réplica (vão para o CDN media.dmove.com.br; não versionar)
+# Cópias locais de mídias da réplica (as usadas no site ficam em src/assets e public/videos)
 public/media/
 
 # Fotos originais do Drive do cliente, só local

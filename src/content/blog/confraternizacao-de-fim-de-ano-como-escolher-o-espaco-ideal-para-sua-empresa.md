@@ -8,9 +8,9 @@ tags: []
 imagem: "/images/blog/level-eventos-72-1.avif"
 imagemLargura: 1600
 imagemAltura: 1068
-imagemCard: "/images/blog/level-eventos-72-1-600x450.avif"
-imagemMini: "/images/blog/level-eventos-72-1-150x150.avif"
-imagemTopo: "/images/blog/level-eventos-72-1-870x350.avif"
+imagemCard: "/images/blog/level-eventos-72-1-card.avif"
+imagemMini: "/images/blog/level-eventos-72-1-mini.avif"
+imagemTopo: "/images/blog/level-eventos-72-1-capa.avif"
 imagemAlt: ""
 resumo: "O fim do ano se aproxima e, com ele, começa o planejamento das confraternizações de empresas. Mais do que reunir a equipe para uma festa, esse é um momento para celebrar resultados, reconhecer pessoas e encerrar mais um ciclo de trabalho…."
 seoTitulo: "Espaço para confraternização de empresa em BH | LEVEL"
@@ -24,7 +24,7 @@ seoDescricao: "Procura espaço para confraternização de empresa em BH? Conheç
 
 <p>Para empresas de Belo Horizonte e região que procuram um <strong>espaço para confraternização de fim de ano</strong>, o LEVEL Eventos, em Nova Lima, oferece uma estrutura completa e versátil para diferentes formatos de celebração.</p>
 
-<p><img class="alignnone" src="/images/blog/level-eventos-300-1024x684.avif" alt width="1024" height="684" loading="lazy" decoding="async"></p>
+<p><img src="/images/blog/level-eventos-300-texto.avif" alt width="1024" height="684" loading="lazy" decoding="async"></p>
 
 <h2>Um espaço que acompanha o formato da sua confraternização</h2>
 
@@ -50,7 +50,7 @@ seoDescricao: "Procura espaço para confraternização de empresa em BH? Conheç
 
 <p>Assim, a tecnologia pode acompanhar diferentes momentos da confraternização e também receber conteúdos alinhados à identidade visual da empresa.</p>
 
-<figure class="wp-caption alignnone"><img src="/images/blog/level-eventos-83-1-1024x684.avif" alt width="1024" height="684" loading="lazy" decoding="async"><figcaption class="wp-caption-text">Leonardo Pedone Fotografia</figcaption></figure>
+<figure class="figura-legendada"><img src="/images/blog/level-eventos-83-1.avif" alt width="1024" height="684" loading="lazy" decoding="async"><figcaption class="legenda">Leonardo Pedone Fotografia</figcaption></figure>
 
 <h2>Conforto para receber a equipe</h2>
 
@@ -80,7 +80,7 @@ seoDescricao: "Procura espaço para confraternização de empresa em BH? Conheç
 
 <p>Por isso, vale avaliar esse ponto ainda nas primeiras etapas do planejamento.</p>
 
-<p><img class="alignnone" src="/images/blog/level-eventos-70-1024x684.avif" alt width="1024" height="684" loading="lazy" decoding="async"></p>
+<p><img src="/images/blog/level-eventos-70.avif" alt width="1024" height="684" loading="lazy" decoding="async"></p>
 
 <h2>Quando começar a organizar a confraternização de fim de ano?</h2>
 
@@ -90,7 +90,7 @@ seoDescricao: "Procura espaço para confraternização de empresa em BH? Conheç
 
 <p>Começar o planejamento com antecedência permite avaliar datas, fornecedores e formatos com mais tranquilidade. Além disso, a empresa ganha mais tempo para desenvolver decoração, conteúdo audiovisual, gastronomia e experiências para os convidados.</p>
 
-<p><img loading="lazy" class="alignnone" src="/images/blog/15-anos-renata-level-187-1024x684.avif" alt width="1024" height="684" decoding="async"></p>
+<p><img loading="lazy"  src="/images/blog/15-anos-renata-level-187.avif" alt width="1024" height="684" decoding="async"></p>
 
 <h2>Sua confraternização de fim de ano no LEVEL</h2>
 

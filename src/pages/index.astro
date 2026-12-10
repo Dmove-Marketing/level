@@ -45,7 +45,7 @@ const jsonLd = {
 };
 ---
 
-<SiteLayout title="Home - Level Eventos" description={descricao} ogImage={await url('espaco/level-eventos-2-2-1-1675x2048.avif', 1200, 'jpg')}>
+<SiteLayout title="Home - Level Eventos" description={descricao} ogImage={await url('espaco/fachada-vertical.avif', 1200, 'jpg')}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
   <main class="hm">
@@ -54,7 +54,7 @@ const jsonLd = {
     <!-- SOBRE -->
     <section id="sobre" class="hm-sobre">
       <div class="st-wrap hm-sobre__grid">
-        <img class="hm-sobre__foto" {...(await foto('espaco/level-eventos-2-2-1-1675x2048.avif', [640, 960, 1280, 1675], '(max-width: 767px) 100vw, 50vw'))} alt="Fachada do Espaço Level ao anoitecer" width="1675" height="2048" fetchpriority="high" />
+        <img class="hm-sobre__foto" {...(await foto('espaco/fachada-vertical.avif', [640, 960, 1280, 1675], '(max-width: 767px) 100vw, 50vw'))} alt="Fachada do Espaço Level ao anoitecer" width="1675" height="2048" fetchpriority="high" />
         <div>
           <Titulo fantasma="Level">Sobre</Titulo>
           <div class="hm-sobre__texto">

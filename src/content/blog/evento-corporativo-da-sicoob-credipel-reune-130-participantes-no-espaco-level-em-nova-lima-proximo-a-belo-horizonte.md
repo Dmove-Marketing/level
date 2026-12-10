@@ -5,12 +5,12 @@ atualizado: 2026-08-24
 autor: "Level Eventos"
 categorias: ["Blog","Notícias"]
 tags: ["espaçoparaeventosbh","eventocorporativobh"]
-imagem: "/images/blog/whatsapp-image-2026-03-09-at-08-17-26-1.jpg"
+imagem: "/images/blog/foto-2026-03-09-a.jpg"
 imagemLargura: 900
 imagemAltura: 547
-imagemCard: "/images/blog/whatsapp-image-2026-03-09-at-08-17-26-1x450.jpg"
-imagemMini: "/images/blog/whatsapp-image-2026-03-09-at-08-17-26-1x150.jpg"
-imagemTopo: "/images/blog/whatsapp-image-2026-03-09-at-08-17-26-1x350.jpg"
+imagemCard: "/images/blog/foto-2026-03-09-a-card.jpg"
+imagemMini: "/images/blog/foto-2026-03-09-a-mini.jpg"
+imagemTopo: "/images/blog/foto-2026-03-09-a-capa.jpg"
 imagemAlt: "Evento corporativo em Belo Horizonte"
 resumo: "O Espaço LEVEL, em Nova Lima, próximo a Belo Horizonte, recebeu o evento corporativo da Sicoob Credipel, reunindo cerca de 130 participantes para um dia inteiro de conteúdo, integração e reconhecimento. A programação teve início às 8h da manhã, com café…"
 seoTitulo: "Evento corporativo em Nova Lima: Sicoob no LEVEL"

@@ -5,12 +5,12 @@ atualizado: 2026-08-24
 autor: "Level Eventos"
 categorias: ["Blog","Notícias"]
 tags: ["Espaço Level"]
-imagem: "/images/blog/15-anos-renata-level-137-1.avif"
+imagem: "/images/blog/15-anos-renata-level-137.avif"
 imagemLargura: 1067
 imagemAltura: 1600
-imagemCard: "/images/blog/15-anos-renata-level-137-1-600x450.avif"
-imagemMini: "/images/blog/15-anos-renata-level-137-1-150x150.avif"
-imagemTopo: "/images/blog/15-anos-renata-level-137-1-870x350.avif"
+imagemCard: "/images/blog/15-anos-renata-level-137-card.avif"
+imagemMini: "/images/blog/15-anos-renata-level-137-mini.avif"
+imagemTopo: "/images/blog/15-anos-renata-level-137-capa.avif"
 imagemAlt: ""
 resumo: "Escolher um espaço para festa de 15 anos impacta todo o projeto da celebração. Afinal, layout, circulação, conforto, estética e operação precisam funcionar juntos para que o evento aconteça com fluidez. Localizado em Nova Lima, próximo a Belo Horizonte, o LEVEL…"
 seoTitulo: "Espaço para Festa de 15 Anos em Nova Lima | LEVEL"
@@ -20,7 +20,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>Localizado em Nova Lima, próximo a Belo Horizonte, o LEVEL foi concebido com essa lógica. Por isso, oferece uma estrutura contemporânea e versátil para receber festas de 15 anos com diferentes propostas e estilos.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/level-eventos-72-1-1024x684.avif" alt width="1024" height="684" decoding="async"><figcaption class="wp-caption-text">Leonardo Pedone Fotografia</figcaption></figure>
+<figure class="figura-legendada"><img loading="lazy" src="/images/blog/level-eventos-72-1-texto.avif" alt width="1024" height="684" decoding="async"><figcaption class="legenda">Leonardo Pedone Fotografia</figcaption></figure>
 
 <h2>Arquitetura que valoriza cada projeto</h2>
 
@@ -36,7 +36,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>Esse fator torna o espaço ainda mais eficiente para quem busca um <strong>espaço de eventos para 15 anos em Belo Horizonte</strong> que una praticidade, organização e boa experiência desde a chegada.</p>
 
-<p><img loading="lazy" class="alignnone" src="/images/blog/15-anos-renata-level-180-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
+<p><img loading="lazy"  src="/images/blog/15-anos-renata-level-180.avif" alt width="1024" height="683" decoding="async"></p>
 
 <h2>Espaço para festa de 15 anos em Nova Lima, próximo a BH</h2>
 
@@ -48,7 +48,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>&nbsp;</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/level-eventos-1x604.avif" alt width="1024" height="604" decoding="async"><figcaption class="wp-caption-text">Leonardo Pedone Fotografia</figcaption></figure>
+<figure class="figura-legendada"><img loading="lazy" src="/images/blog/fachada-recorte.avif" alt width="1024" height="604" decoding="async"><figcaption class="legenda">Leonardo Pedone Fotografia</figcaption></figure>
 
 <p>&nbsp;</p>
 
@@ -62,7 +62,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>Essa estrutura traz mais organização para fornecedores e, ao mesmo tempo, mais conforto para os convidados.</p>
 
-<p><img loading="lazy" class="alignnone" src="/images/blog/15-anos-renata-level-174-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
+<p><img loading="lazy"  src="/images/blog/15-anos-renata-level-174.avif" alt width="1024" height="683" decoding="async"></p>
 
 <h2>Tecnologia integrada ao espaço</h2>
 
@@ -74,7 +74,7 @@ seoDescricao: "Descubra o melhor espaço para festa de 15 anos em Nova Lima e fa
 
 <p>Além disso, os conteúdos exibidos no painel de LED podem acompanhar a identidade visual da festa. Dessa maneira, tecnologia e cenografia se conectam de forma mais natural.</p>
 
-<p><img loading="lazy" class="alignnone" src="/images/blog/15-anos-renata-level-148-1024x683.avif" alt width="1024" height="683" decoding="async"></p>
+<p><img loading="lazy"  src="/images/blog/15-anos-renata-level-148.avif" alt width="1024" height="683" decoding="async"></p>
 
 <p>&nbsp;</p>
 
