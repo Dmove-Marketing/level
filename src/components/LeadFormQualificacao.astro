@@ -3,9 +3,11 @@
 // Perguntas: Cérebro da Dmove, Clientes/Level eventos/Criação/LP Corporativo/
 // O envio usa o motor padrão (forms.ts): data-form-id, webhook, honeypot, GTM.
 // Os nomes nome/telefone/email/empresa/tipo_evento/data_evento/convidados/detalhes_adicionais
-// são os canônicos da Dmove. Os demais (investimento, fase_planejamento etc.) são novos:
-// o time de Performance precisa mapear no n8n/CRM antes de ir ao ar.
+// são os canônicos da Dmove e chegam ao n8n com as mesmas chaves dos outros formulários.
+// Os demais (flexibilidade, montagem, horários, investimento, fase, perfil, LGPD) não têm campo no CRM:
+// levam data-detalhe="Rótulo" e o forms.ts os junta ao fim de "Mensagem" (detalhes do evento).
 import config from '../../config.json';
+import { tipoEventoOptions } from '../scripts/lead-payload';
 
 interface Props {
   formId: string;
@@ -17,8 +19,18 @@ const id = (n: string) => `form-field-${n}${idSuffix}`;
 const gridId = `${formId}-grid`;
 const successId = `${formId}-success`;
 
-const tipos = ['Convenção ou kickoff', 'Congresso, palestra ou seminário', 'Treinamento ou workshop', 'Confraternização empresarial', 'Premiação ou celebração', 'Lançamento de produto', 'Outro'];
-const participantes = ['Até 50 pessoas', '51 a 100 pessoas', '101 a 200 pessoas', '201 a 300 pessoas', '301 a 400 pessoas', 'Acima de 400 pessoas'];
+// Tipos de evento: a mesma lista (e a mesma grafia) dos demais formulários do site; o n8n compara esse texto.
+const tipos = tipoEventoOptions;
+// "convidados" vai ao CRM como NÚMERO (o n8n o põe sem aspas no JSON). Cada faixa envia o limite superior
+// (e 401 para "Acima de 400"); a faixa em texto segue junto, em "Detalhes do evento" (campo faixa_participantes).
+const participantes: { valor: string; texto: string }[] = [
+  { valor: '50', texto: 'Até 50 pessoas' },
+  { valor: '100', texto: '51 a 100 pessoas' },
+  { valor: '200', texto: '101 a 200 pessoas' },
+  { valor: '300', texto: '201 a 300 pessoas' },
+  { valor: '400', texto: '301 a 400 pessoas' },
+  { valor: '401', texto: 'Acima de 400 pessoas' },
+];
 const montagens = ['Auditório', 'Auditório com mesas (formato escolar)', 'Coquetel', 'Formato misto', 'Ainda não definido'];
 const investimentos = ['Até R$ 10.000', 'De R$ 10.000 a R$ 15.000', 'De R$ 15.000 a R$ 20.000', 'De R$ 20.000 a R$ 30.000', 'Acima de R$ 30.000', 'Ainda não tenho um orçamento definido'];
 const fases = ['Estamos pesquisando espaços', 'Estamos comparando propostas', 'O evento já está aprovado e buscamos o local', 'Precisamos fechar o espaço com urgência'];
@@ -35,7 +47,6 @@ const perfis = ['Empresa contratante', 'Agência de eventos', 'Organizador ou pr
     data-redirect={lead.redirect_on_success || undefined}
     data-grid-id={gridId}
     data-success-id={successId}
-    data-fonte="Landing page/corporativo"
     novalidate
   >
     <div class="lfq-passos" aria-hidden="true">
@@ -50,15 +61,16 @@ const perfis = ['Empresa contratante', 'Agência de eventos', 'Organizador ou pr
         <label for={id('tipo_evento')}>Tipo de evento</label>
         <select id={id('tipo_evento')} name="tipo_evento" required>
           <option value="" disabled selected>Selecione</option>
-          {tipos.map((t) => <option value={t}>{t}</option>)}
+          {tipos.map((t) => <option value={t.value}>{t.label}</option>)}
         </select>
       </div>
       <div class="lfq-campo">
         <label for={id('convidados')}>Participantes</label>
-        <select id={id('convidados')} name="convidados" required>
+        <select id={id('convidados')} name="convidados" required data-faixa-para={`faixa_participantes${idSuffix}`}>
           <option value="" disabled selected>Selecione</option>
-          {participantes.map((t) => <option value={t}>{t}</option>)}
+          {participantes.map((p) => <option value={p.valor} data-texto={p.texto}>{p.texto}</option>)}
         </select>
+        <input type="hidden" id={`faixa_participantes${idSuffix}`} name="faixa_participantes" data-detalhe="Faixa de participantes" />
       </div>
       <div class="lfq-campo">
         <label for={id('data_evento')}>Data prevista</label>
@@ -66,7 +78,7 @@ const perfis = ['Empresa contratante', 'Agência de eventos', 'Organizador ou pr
       </div>
       <div class="lfq-campo">
         <label for={id('flexibilidade_data')}>Tem flexibilidade de data?</label>
-        <select id={id('flexibilidade_data')} name="flexibilidade_data" required>
+        <select id={id('flexibilidade_data')} name="flexibilidade_data" data-detalhe="Flexibilidade de data" required>
           <option value="" disabled selected>Selecione</option>
           <option value="Sim">Sim</option>
           <option value="Não">Não</option>
@@ -74,29 +86,29 @@ const perfis = ['Empresa contratante', 'Agência de eventos', 'Organizador ou pr
       </div>
       <div class="lfq-campo">
         <label for={id('formato_montagem')}>Formato de montagem</label>
-        <select id={id('formato_montagem')} name="formato_montagem" required>
+        <select id={id('formato_montagem')} name="formato_montagem" data-detalhe="Formato de montagem" required>
           <option value="" disabled selected>Selecione</option>
           {montagens.map((t) => <option value={t}>{t}</option>)}
         </select>
       </div>
       <div class="lfq-campo">
         <label for={id('horario_inicio')}>Início <small>(se souber)</small></label>
-        <input id={id('horario_inicio')} name="horario_inicio" type="time" />
+        <input id={id('horario_inicio')} name="horario_inicio" type="time" data-detalhe="Horário de início" />
       </div>
       <div class="lfq-campo">
         <label for={id('horario_termino')}>Término <small>(se souber)</small></label>
-        <input id={id('horario_termino')} name="horario_termino" type="time" />
+        <input id={id('horario_termino')} name="horario_termino" type="time" data-detalhe="Horário de término" />
       </div>
       <div class="lfq-campo lfq-full">
         <label for={id('investimento')}>Investimento previsto na locação <small>(só o espaço, sem buffet e serviços)</small></label>
-        <select id={id('investimento')} name="investimento" required>
+        <select id={id('investimento')} name="investimento" data-detalhe="Investimento previsto na locação" required>
           <option value="" disabled selected>Selecione</option>
           {investimentos.map((t) => <option value={t}>{t}</option>)}
         </select>
       </div>
       <div class="lfq-campo lfq-full">
         <label for={id('fase_planejamento')}>Fase do planejamento</label>
-        <select id={id('fase_planejamento')} name="fase_planejamento" required>
+        <select id={id('fase_planejamento')} name="fase_planejamento" data-detalhe="Fase do planejamento" required>
           <option value="" disabled selected>Selecione</option>
           {fases.map((t) => <option value={t}>{t}</option>)}
         </select>
@@ -117,7 +129,7 @@ const perfis = ['Empresa contratante', 'Agência de eventos', 'Organizador ou pr
       </div>
       <div class="lfq-campo">
         <label for={id('perfil_organizador')}>Você organiza como</label>
-        <select id={id('perfil_organizador')} name="perfil_organizador" required>
+        <select id={id('perfil_organizador')} name="perfil_organizador" data-detalhe="Perfil do organizador" required>
           <option value="" disabled selected>Selecione</option>
           {perfis.map((t) => <option value={t}>{t}</option>)}
         </select>
@@ -135,7 +147,7 @@ const perfis = ['Empresa contratante', 'Agência de eventos', 'Organizador ou pr
         <textarea id={id('detalhes_adicionais')} name="detalhes_adicionais" rows="2"></textarea>
       </div>
       <label class="lfq-aceite lfq-full">
-        <input type="checkbox" name="consentimento_lgpd" value="Sim" required />
+        <input type="checkbox" name="consentimento_lgpd" value="Sim" data-detalhe="Consentimento LGPD" required />
         <span>Li e concordo com o tratamento dos meus dados para atendimento à solicitação, conforme a Política de Privacidade do Level.</span>
       </label>
 
@@ -161,6 +173,14 @@ const perfis = ['Empresa contratante', 'Agência de eventos', 'Organizador ou pr
 <script>
   // Navegação entre as etapas. Fica fora do forms.ts para não mexer no motor padrão.
   document.querySelectorAll<HTMLFormElement>('.lfq-form').forEach((form) => {
+    // A faixa de participantes em texto acompanha o número enviado em "convidados"
+    form.querySelectorAll<HTMLSelectElement>('select[data-faixa-para]').forEach((sel) => {
+      sel.addEventListener('change', () => {
+        const alvo = form.querySelector<HTMLInputElement>('#' + sel.dataset.faixaPara);
+        if (alvo) alvo.value = sel.selectedOptions[0]?.dataset.texto || '';
+      });
+    });
+
     const etapa = (n: number) => form.querySelector<HTMLElement>(`[data-etapa="${n}"]`)!;
     const marcar = (n: number) =>
       form.querySelectorAll<HTMLElement>('[data-passo-indicador]').forEach((el) =>

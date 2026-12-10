@@ -1,0 +1,75 @@
+---
+// Galeria em grade (Elementor gallery: 4:3, espaço de 5px) com ampliação em tela cheia ao clicar.
+import { foto, url } from '../../data/imagens';
+
+interface Props {
+  /** chaves em src/assets/images */
+  imagens: string[];
+  colunas?: number;
+  /** no celular: 'lista' (1 coluna, como o Elementor) ou 'rolagem' (fotos lado a lado, como o carrossel mobile) */
+  mobile?: 'lista' | 'rolagem';
+}
+const { imagens, colunas = 3, mobile = 'lista' } = Astro.props;
+const tamanhos = `(max-width: 767px) 90vw, ${Math.ceil(100 / colunas)}vw`;
+// miniatura responsiva na grade; versão de até 1920px só quando a foto é ampliada
+const fotos = await Promise.all(imagens.map(async (n) => ({ mini: await foto(n, [400, 640, 900], tamanhos), grande: await url(n, 1920) })));
+---
+
+<div class:list={['lpg', `lpg--${mobile}`]} style={`--lpg-colunas:${colunas}`} data-lp-galeria>
+  {fotos.map((f, i) => (
+    <button type="button" class="lpg__item" data-indice={i} aria-label={`Ampliar foto ${i + 1}`}>
+      <img {...f.mini} data-grande={f.grande} alt="" width="800" height="600" loading="lazy" decoding="async" />
+    </button>
+  ))}
+</div>
+
+<dialog class="lpg__dialogo" data-lp-dialogo aria-label="Foto ampliada">
+  <img alt="" data-lp-dialogo-img />
+  <button type="button" class="lpg__fechar" data-lp-fechar aria-label="Fechar">&times;</button>
+  <button type="button" class="lpg__seta lpg__seta--ant" data-lp-ant aria-label="Foto anterior">&#8249;</button>
+  <button type="button" class="lpg__seta lpg__seta--prox" data-lp-prox aria-label="Próxima foto">&#8250;</button>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lp-galeria]').forEach((galeria) => {
+    const dialogo = galeria.nextElementSibling as HTMLDialogElement;
+    const img = dialogo.querySelector<HTMLImageElement>('[data-lp-dialogo-img]')!;
+    const fotos = [...galeria.querySelectorAll('img')].map((i) => i.dataset.grande || i.currentSrc || i.src);
+    let atual = 0;
+    const mostra = (i: number) => { atual = (i + fotos.length) % fotos.length; img.src = fotos[atual]; };
+    galeria.querySelectorAll<HTMLButtonElement>('[data-indice]').forEach((b) =>
+      b.addEventListener('click', () => { mostra(Number(b.dataset.indice)); dialogo.showModal(); }));
+    dialogo.querySelector('[data-lp-fechar]')!.addEventListener('click', () => dialogo.close());
+    dialogo.querySelector('[data-lp-ant]')!.addEventListener('click', () => mostra(atual - 1));
+    dialogo.querySelector('[data-lp-prox]')!.addEventListener('click', () => mostra(atual + 1));
+    dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
+    dialogo.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mostra(atual - 1);
+      if (e.key === 'ArrowRight') mostra(atual + 1);
+    });
+  });
+</script>
+
+<style>
+  .lpg { display: grid; grid-template-columns: repeat(var(--lpg-colunas), 1fr); gap: 5px; }
+  .lpg__item { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
+  .lpg__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.4s; }
+  .lpg__item:hover img { transform: scale(1.04); }
+
+  .lpg__dialogo { max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; padding: 0; border: 0; background: rgba(0, 0, 0, 0.92); }
+  .lpg__dialogo::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .lpg__dialogo img { position: absolute; inset: 0; margin: auto; max-width: calc(100% - 120px); max-height: calc(100% - 80px); object-fit: contain; }
+  .lpg__fechar, .lpg__seta { position: absolute; color: #fff; background: none; border: 0; font-size: 44px; line-height: 1; cursor: pointer; padding: 10px 16px; }
+  .lpg__fechar { top: 10px; right: 14px; }
+  .lpg__seta { top: 50%; transform: translateY(-50%); font-size: 64px; }
+  .lpg__seta--ant { left: 6px; }
+  .lpg__seta--prox { right: 6px; }
+
+  @media (max-width: 1024px) { .lpg { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+  @media (max-width: 767px) {
+    .lpg--lista { grid-template-columns: 1fr; gap: 0; }
+    .lpg--rolagem { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .lpg--rolagem .lpg__item { flex: 0 0 85%; scroll-snap-align: center; }
+    .lpg__dialogo img { max-width: 100%; }
+  }
+</style>

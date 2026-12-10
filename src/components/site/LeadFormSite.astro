@@ -1,0 +1,92 @@
+---
+// Formulário de lead no visual do tema do WordPress (campos cinza-azulados, botão "Enviar").
+// O motor é o padrão Dmove: campos e nomes do preset, envio pelo forms.ts (data-*), honeypot,
+// Flatpickr na data. A página escolhe o preset (social | corporativo).
+import config from '../../../config.json';
+import { getPreset, type PresetField } from '../../scripts/form-presets';
+
+interface Props {
+  /** id único por formulário na página (o GTM lê a PII por form[data-form-id]) */
+  formId: string;
+  preset?: 'social' | 'corporativo';
+  submitText?: string;
+}
+
+const { formId, preset = 'social', submitText = 'Enviar' } = Astro.props;
+const lead = config.forms['lead-form'];
+
+// Ordem e textos do formulário original (Contact Form 7 da Home)
+const ordem = ['empresa', 'nome', 'email', 'telefone', 'data_evento', 'convidados', 'tipo_evento', 'detalhes_adicionais'];
+const placeholders: Record<string, string> = {
+  empresa: 'Nome da empresa',
+  nome: 'Nome',
+  email: 'E-mail',
+  telefone: 'Telefone',
+  data_evento: 'Data do evento',
+  convidados: 'Número de convidados',
+  tipo_evento: 'Tipo do evento',
+  detalhes_adicionais: 'Escreva a sua mensagem',
+};
+const fields = [...getPreset(preset)].sort((a, b) => ordem.indexOf(a.name) - ordem.indexOf(b.name));
+
+const fid = (f: PresetField) => `${formId}-${f.name}`;
+const gridId = `${formId}-grid`;
+const successId = `${formId}-success`;
+---
+
+<div>
+  <!-- O forms.ts esconde o elemento de id gridId e mostra o de successId: o id fica no próprio form -->
+  <form
+    id={gridId}
+    class="st-form"
+    data-form-id={formId}
+    data-project={config.project_slug}
+    data-submit-url={lead.webhooks[0]}
+    data-redirect={lead.redirect_on_success || undefined}
+    data-grid-id={gridId}
+    data-success-id={successId}
+    novalidate
+  >
+    {fields.map((f) => (
+      <div>
+        <label class="sr-only" for={fid(f)}>{f.label}{f.hint ? ` (${f.hint})` : ''}</label>
+        {f.type === 'select' ? (
+          <select id={fid(f)} name={f.name} required={f.required}>
+            {f.options?.map((o, i) => (
+              <option value={o.value} disabled={o.disabled} selected={o.selected}>
+                {i === 0 && !o.value ? placeholders[f.name] : o.label}
+              </option>
+            ))}
+          </select>
+        ) : f.type === 'textarea' ? (
+          <textarea id={fid(f)} name={f.name} required={f.required} placeholder={placeholders[f.name] ?? f.label} />
+        ) : (
+          <input
+            id={fid(f)}
+            name={f.name}
+            type={f.type}
+            required={f.required}
+            placeholder={placeholders[f.name] ?? f.label}
+            autocomplete={f.name === 'nome' ? 'name' : f.name === 'email' ? 'email' : f.name === 'telefone' ? 'tel' : 'off'}
+            inputmode={f.name === 'telefone' ? 'tel' : f.name === 'convidados' ? 'numeric' : undefined}
+            min={f.type === 'number' ? '1' : undefined}
+            data-datepicker={f.datepicker ? 'true' : undefined}
+          />
+        )}
+      </div>
+    ))}
+
+    <input type="text" name="website" class="st-form__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <p class="st-form__msg" id={`${formId}FormMsg`} role="alert"></p>
+
+    <button type="submit" class="st-btn form-submit">
+      <span class="btn-text">{submitText}</span>
+      <span class="btn-loading" style="display:none">Enviando...</span>
+    </button>
+  </form>
+
+  <div class="st-form-ok" id={successId} role="status">
+    <strong>Recebemos sua mensagem!</strong>
+    <p>Em breve nossa equipe entra em contato.</p>
+  </div>
+</div>

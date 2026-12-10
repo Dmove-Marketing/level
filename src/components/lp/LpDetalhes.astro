@@ -1,0 +1,43 @@
+---
+// Bloco "detalhes/exclusividades": título na cor da página e 4 ícones com título e texto (2x2).
+interface Item { icone: 'som' | 'tv' | 'coracao' | 'pessoas'; titulo: string; texto: string }
+interface Props { itens: Item[] }
+const { itens } = Astro.props;
+
+// Ícones do Font Awesome usados no Elementor (volume-up, tv, heart, user-friends), redesenhados em SVG
+const icones: Record<Item['icone'], string> = {
+  som: 'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
+  tv: 'M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z',
+  coracao: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+  pessoas: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+};
+---
+
+<section class="lpd">
+  <div class="lpd__topo"><slot /></div>
+  <ul class="lpd__itens">
+    {itens.map((i) => (
+      <li>
+        <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true"><path fill="currentColor" d={icones[i.icone]} /></svg>
+        <strong>{i.titulo}</strong>
+        <span>{i.texto}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .lpd { background: #ece9e9; padding: 50px 20px 60px; text-align: center; }
+  .lpd__topo { margin-bottom: 40px; }
+  .lpd__itens { display: grid; grid-template-columns: repeat(2, minmax(0, 470px)); justify-content: center; gap: 50px 42px; list-style: none; margin: 0 auto; padding: 0; }
+  .lpd li { display: flex; flex-direction: column; align-items: center; }
+  .lpd svg { color: var(--lp-cor); margin-bottom: 20px; width: 50px; height: 50px; }
+  .lpd strong { font: 500 19px/22px var(--font-display); letter-spacing: 0.1em; color: var(--lp-cor-titulo-item, var(--lp-cor)); }
+  .lpd span { font: 300 19px/26px var(--font-display); letter-spacing: 2.6px; color: var(--lv-texto); }
+  @media (max-width: 767px) {
+    .lpd__itens { grid-template-columns: 1fr; gap: 36px; }
+    .lpd svg { width: 40px; height: 40px; }
+    .lpd strong { font-size: 16px; }
+    .lpd span { font-size: 15px; line-height: 17px; }
+  }
+</style>

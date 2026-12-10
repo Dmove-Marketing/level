@@ -1,0 +1,117 @@
+---
+import { url } from '../../data/imagens';
+// Bloco "Fale Conosco" do tema: mapa ao fundo, card branco sobreposto com contatos e formulário.
+// Usado na Home (fundo marrom atrás do card, ícones marrons) e na página Fale Conosco (fundo branco,
+// ícones no azul padrão do tema, como no WordPress).
+import Titulo from './Titulo.astro';
+import LeadFormSite from './LeadFormSite.astro';
+import icones from '../../data/icones-wp.json';
+import { contato } from '../../data/site';
+
+interface Props {
+  formId: string;
+  mapa?: string;
+  /** cor do círculo dos ícones */
+  corIcone?: string;
+  /** 'marrom': o rodapé marrom começa atrás do card (Home); 'branco': card sobre fundo branco */
+  fundo?: 'marrom' | 'branco';
+  preset?: 'social' | 'corporativo';
+}
+
+const { formId, mapa = contato.mapaEmbed, corIcone = 'var(--st-marrom)', fundo = 'marrom', preset = 'social' } = Astro.props;
+
+const infos = [
+  { titulo: 'Endereço', texto: contato.enderecoCompleto, icone: icones.endereco },
+  { titulo: 'E-mail', texto: contato.email, href: `mailto:${contato.email}`, icone: icones.email },
+  { titulo: 'Telefone', texto: contato.telefone, href: contato.telefoneLink, icone: icones.telefone },
+];
+---
+
+<section id="contato" class:list={['sc', `sc--${fundo}`]} style={`--sc-icone:${corIcone}`}>
+  <div class="sc__mapa">
+    <iframe src={mapa} title="Mapa: R. Vancouver, 100 - Jardim Canada, Nova Lima - MG" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <div class="sc__fundo">
+    <div class="sc__card">
+      <img class="sc__deco" src={await url('fundos/form-decoration.png', 506)} alt="" width="253" height="211" loading="lazy" />
+      <Titulo>Fale <span class="st-sublinhado">Conosco</span></Titulo>
+      <div class="sc__grid">
+        <div>
+          <p class="sc__intro">Para saber mais detalhes sobre o <strong>Espaço Level</strong>, envie o formulário e nossa equipe entrará em contato com você:</p>
+          <ul class="sc__infos">
+            {infos.map((i) => (
+              <li>
+                <span class="sc__icone" set:html={i.icone} />
+                <div>
+                  <h5>{i.titulo}</h5>
+                  {i.href ? <a href={i.href}>{i.texto}</a> : <p>{i.texto}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <LeadFormSite formId={formId} preset={preset} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initForms } from '../../scripts/forms';
+  import flatpickr from 'flatpickr';
+  import { Portuguese } from 'flatpickr/dist/l10n/pt.js';
+  import 'flatpickr/dist/flatpickr.min.css';
+
+  document.querySelectorAll<HTMLInputElement>('[data-datepicker]').forEach((el) => {
+    flatpickr(el, { locale: Portuguese, dateFormat: 'd/m/Y', minDate: 'today', disableMobile: true, allowInput: false });
+  });
+  initForms();
+</script>
+
+<style>
+  .sc__mapa { height: 747px; background: var(--st-escuro); }
+  .sc__mapa iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(1); }
+  /* O card sobe 240px sobre o mapa (a margem negativa arrasta o fundo junto): os primeiros 240px do fundo
+     ficam transparentes; na Home, depois de 330px brancos, o marrom do rodapé aparece atrás do card. */
+  .sc--marrom .sc__fundo {
+    background: linear-gradient(to bottom, transparent 0, transparent 240px, #fff 240px, #fff 570px, var(--st-rodape) 570px);
+    padding-bottom: 50px;
+  }
+  .sc--branco .sc__fundo {
+    background: linear-gradient(to bottom, transparent 0, transparent 240px, #fff 240px);
+    padding-bottom: 150px;
+  }
+  .sc__card {
+    position: relative; width: min(1170px, 100% - 30px); margin: -240px auto 0;
+    background: #fff; border-radius: 5px; box-shadow: 0 8px 57px rgba(0, 0, 0, 0.05);
+    padding: 81px 140px 92px;
+  }
+  .sc__card > :global(.st-titulo) { margin-top: 20px; }
+  .sc__deco { position: absolute; top: 40px; right: 120px; width: 253px; height: auto; pointer-events: none; }
+  .sc__grid { display: grid; grid-template-columns: 375px 375px; justify-content: start; column-gap: 90px; margin-top: 50px; }
+  .sc__grid :global(.st-form) { gap: 29px; }
+  .sc__intro { margin: 0 0 30px; padding-left: 30px; }
+  .sc__intro strong { color: var(--st-escuro); font-weight: 700; }
+  .sc__infos { list-style: none; margin: 0; padding: 0 0 0 30px; display: grid; gap: 30px; }
+  .sc__infos li { display: flex; gap: 25px; align-items: center; }
+  .sc__icone { flex: 0 0 60px; width: 60px; height: 60px; border-radius: 50%; background: var(--sc-icone); display: flex; align-items: center; justify-content: center; }
+  .sc__icone :global(svg) { width: 30px; height: 30px; fill: #fff; }
+  .sc__icone :global(svg path) { fill: #fff; }
+  .sc__infos h5 { font: 600 16px/28px var(--st-inter); margin: 0; }
+  .sc__infos p, .sc__infos a { margin: 0; color: var(--st-texto); line-height: 30px; }
+
+  @media (max-width: 1200px) {
+    .sc__card { padding: 70px 60px; }
+    .sc__grid { grid-template-columns: 1fr 1fr; column-gap: 50px; }
+  }
+  @media (max-width: 767px) {
+    .sc__mapa { height: 500px; }
+    .sc--marrom .sc__fundo { background: linear-gradient(to bottom, transparent 0, transparent 60px, #fff 60px, #fff 1100px, var(--st-rodape) 1100px); }
+    .sc--branco .sc__fundo { background: linear-gradient(to bottom, transparent 0, transparent 60px, #fff 60px); padding-bottom: 80px; }
+    .sc__card { width: calc(100% - 28px); padding: 60px 25px; margin-top: -60px; }
+    .sc__deco { display: none; }
+    .sc__grid { grid-template-columns: 1fr; gap: 40px; }
+    .sc__intro, .sc__infos { padding-left: 25px; }
+    .sc__grid :global(.st-form) { padding: 0 25px; }
+  }
+</style>

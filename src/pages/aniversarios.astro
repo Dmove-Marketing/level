@@ -1,0 +1,167 @@
+---
+// Aniversários: réplica da landing page do WordPress/Elementor (leveleventos.com.br/aniversarios/).
+// O título "O dia mais importante… com estilo" faz parte da imagem de capa (desktop e mobile), como no original.
+import Base from '../layouts/Base.astro';
+import LpCarrossel from '../components/lp/LpCarrossel.astro';
+import LpGaleria from '../components/lp/LpGaleria.astro';
+import LpDetalhes from '../components/lp/LpDetalhes.astro';
+import LpFormulario from '../components/lp/LpFormulario.astro';
+import LpRodape from '../components/lp/LpRodape.astro';
+import { url, foto } from '../data/imagens';
+import '../styles/level.css';
+
+const fundoTexto = await url('fundos/fundo-amarelo-aniversario1.avif');
+const capa = await url('aniversarios/aniversario-desktop-capa-level.avif');
+const capaMobile = await url('aniversarios/aniversario-mobile-capa-level1.avif', 900);
+
+const carrossel = [
+  'espaco/level-eventos-84.avif',
+  'espaco/level-eventos-79.avif',
+  'espaco/level-eventos-70.avif',
+  'espaco/level-eventos-1-2.avif',
+  'espaco/level-eventos-88.avif',
+];
+
+const estrutura = [
+  'espaco/level-eventos-64.avif',
+  'espaco/level-eventos-31.avif',
+  'espaco/level-eventos-108.avif',
+  'espaco/level-eventos-91.avif',
+  'espaco/level-eventos-89.avif',
+  'espaco/level-eventos-86.avif',
+  'espaco/level-eventos-76.avif',
+  'espaco/level-eventos-75.avif',
+  'espaco/level-eventos-76-2.avif',
+];
+
+const momentos = [
+  'espaco/level-eventos-210.avif',
+  'espaco/level-eventos-416-2.avif',
+  'espaco/level-eventos-447.avif',
+  'espaco/level-eventos-436.avif',
+  'espaco/level-eventos-67.avif',
+  'espaco/level-eventos-376.avif',
+  'espaco/level-eventos-331.avif',
+  'espaco/level-eventos-300.avif',
+  'espaco/level-eventos-353.avif',
+  'espaco/level-eventos-359.avif',
+  'espaco/level-eventos-289.avif',
+  'espaco/level-eventos-266.avif',
+];
+
+const detalhes = [
+  { icone: 'som', titulo: 'Som e Iluminação', texto: 'Som e iluminação: Efeitos visuais que acompanham o ritmo da música.' },
+  { icone: 'tv', titulo: 'Painel de LED integrado', texto: 'Painel de LED integrado: Ideal para exibir vídeos, fotos e retrospectivas.' },
+  { icone: 'coracao', titulo: 'Conforto e ambientação', texto: 'Conforto e ambientação: Um lugar agradável e bem pensado para receber todos com cuidado' },
+  { icone: 'pessoas', titulo: 'Suporte técnico especializado', texto: 'Suporte técnico: Equipe preparada para garantir que tudo funcione com fluidez enquanto você aproveita.' },
+] as const;
+---
+
+<Base
+  title="Aniversários - Level Eventos"
+  description="Seu aniversário em uma experiência memorável. Do primeiro ao último brinde, o Level permite criar uma comemoração com a sua personalidade, no espaço mais moderno de Nova Lima."
+  ogImage={await url('espaco/level-eventos-1-2.avif', 1200, 'jpg')}
+>
+  <main class="lv an" style="--lp-cor:#ed9449">
+    <!-- 1. CAPA (título na própria imagem) -->
+    <section class="an-capa" style={`--capa:url(${capa});--capa-mobile:url(${capaMobile})`}>
+      <h1 class="sr-only">O dia mais importante do ano merece ser celebrado com estilo: aniversário no Level Eventos</h1>
+      <p class="sr-only">Viva seu aniversário do seu jeito no espaço mais moderno de Nova Lima.</p>
+      <a class="an-btn" href="#contato">Quero planejar!</a>
+    </section>
+
+    <!-- 2. FAIXA DE FOTOS -->
+    <LpCarrossel imagens={carrossel} />
+
+    <!-- 3. EXPERIÊNCIA -->
+    <section class="an-texto" style={`background-image:url(${fundoTexto})`}>
+      <h2 class="an-h2 an-h2--branco">Seu aniversário<br /><span>em uma experiência memorável</span></h2>
+      <p class="an-p an-p--branco">Do primeiro ao último brinde, o Level permite criar uma comemoração com a sua personalidade. Tudo se adapta para que a sua festa aconteça como você imaginou, para iniciar essa nova fase com muito alto astral!</p>
+    </section>
+
+    <!-- 4. FAIXA FIXA -->
+    <div class="an-faixa" style={`background-image:url(${await url('espaco/level-eventos-78.avif')})`} role="img" aria-label="Lounge com jardim vertical iluminado no Level"></div>
+
+    <!-- 5. ESTRUTURA -->
+    <section class="an-estrutura">
+      <h2 class="an-h2">O melhor jeito<br /><span>de começar um novo ciclo</span></h2>
+      <p class="an-p">O Level conta com estrutura completa e diferentes possibilidades de montagem, com palco, pista de dança, bar central e lounges que se adaptam ao seu evento.</p>
+      <div class="an-estrutura__galeria"><LpGaleria imagens={estrutura} colunas={3} /></div>
+    </section>
+
+    <!-- 6. LUZ E SOM -->
+    <section class="an-dividido">
+      <div class="an-dividido__texto" style={`background-image:url(${fundoTexto})`}>
+        <h2 class="an-h2 an-h2--branco">Luz, som e muita energia!</h2>
+        <p class="an-p an-p--branco">Equipamentos tecnológicos criam uma atmosfera envolvente, com intensidade para curtir a noite do início ao fim.</p>
+      </div>
+      <img class="an-dividido__foto" {...(await foto('espaco/level-eventos-67.avif', [640, 1080], '(max-width: 767px) 100vw, 50vw'))} alt="Show no palco do Level com painel de LED" width="1080" height="720" loading="lazy" decoding="async" />
+    </section>
+
+    <!-- 7. DETALHES -->
+    <LpDetalhes itens={[...detalhes]}>
+      <h2 class="an-h2">Detalhes que tornam<br /><span>tudo ainda melhor</span></h2>
+    </LpDetalhes>
+
+    <!-- 8. MOMENTOS -->
+    <section class="an-momentos" style={`background-image:url(${fundoTexto})`}>
+      <h2 class="an-h2 an-h2--branco">Como é celebrar aqui?</h2>
+      <p class="an-p an-p--branco an-momentos__sub">Veja momentos que foram registrados no Level.</p>
+      <div class="an-momentos__galeria"><LpGaleria imagens={momentos} colunas={3} mobile="rolagem" /></div>
+    </section>
+
+    <!-- 9. FORMULÁRIO -->
+    <LpFormulario formId="lead-form-aniversarios" fundo={await url('espaco/level-eventos-1.avif')} corCamada="#3d2c20" corCard="#ac6932" titulo={40}>
+      <h2>VAMOS BRINDAR<br /><span class="lpf-leve">SUA NOVA FASE!</span></h2>
+      <p>Preencha o formulário para receber nosso contato</p>
+    </LpFormulario>
+  </main>
+
+  <LpRodape />
+</Base>
+
+<style>
+  .an { --lv-texto: #181818; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  .an-h2 { font: 500 40px/42px var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; text-align: center; color: var(--lp-cor); margin: 0; }
+  .an-h2 span { font-weight: 300; }
+  .an-h2--branco { color: #fff; }
+  .an-p { font: 300 19px/26px var(--font-display); letter-spacing: 0.137em; text-align: center; color: var(--lv-texto); max-width: 687px; margin: 20px auto 0; }
+  .an-p--branco { color: #fff; }
+
+  .an-capa {
+    height: 900px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 180px;
+    background: var(--capa) center / cover;
+  }
+  .an-btn {
+    display: inline-block; background: var(--lp-cor); color: #fff; border-radius: 40px; padding: 12px 24px;
+    font: 300 14px/14px var(--font-display); letter-spacing: 0.086em; text-transform: uppercase; transition: filter 0.2s;
+  }
+  .an-btn:hover { filter: brightness(0.92); }
+
+  .an-texto { background-size: cover; background-position: center; padding: 60px 20px; }
+  .an-faixa { height: 400px; background-size: cover; background-position: center; background-attachment: fixed; }
+  .an-estrutura { background: #ece9e9; padding: 80px 0; }
+  .an-estrutura__galeria { width: min(1296px, 100% - 40px); margin: 20px auto 0; }
+  .an-dividido { display: grid; grid-template-columns: 1fr 1fr; height: 540px; }
+  .an-dividido__texto { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 12%; background-size: cover; background-position: center; }
+  .an-dividido__foto { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .an-momentos { background-size: cover; background-position: center; padding: 40px 0 60px; }
+  .an-momentos__sub { max-width: 1000px; margin-top: 6px; }
+  .an-momentos__galeria { width: min(1190px, 100% - 40px); margin: 20px auto 0; }
+
+  @media (max-width: 767px) {
+    .an-h2 { font-size: 30px; line-height: 31px; letter-spacing: 1.6px; }
+    .an-p { font-size: 15px; line-height: 17px; letter-spacing: 2.6px; }
+    /* capa mobile 1080x1920: a seção segue a proporção da imagem para o título (que está na foto) não ser cortado */
+    .an-capa { background-image: var(--capa-mobile); height: auto; aspect-ratio: 1080 / 1920; padding-bottom: 22%; }
+    .an-faixa { height: 260px; background-attachment: scroll; }
+    .an-estrutura { padding: 60px 0; }
+    .an-estrutura__galeria { width: 100%; }
+    .an-dividido { grid-template-columns: 1fr; height: auto; }
+    .an-dividido__texto { padding: 60px 24px; }
+    .an-dividido__foto { height: 300px; }
+    .an-momentos__galeria { width: calc(100% - 20px); }
+  }
+</style>

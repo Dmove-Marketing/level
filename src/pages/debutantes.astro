@@ -1,0 +1,228 @@
+---
+// Debutantes: réplica da landing page do WordPress/Elementor (leveleventos.com.br/debutantes/).
+// Cor da página #7c1450; as faixas vinho levam a textura fundo-lp em "screen" por cima, como no original.
+import Base from '../layouts/Base.astro';
+import LpCarrossel from '../components/lp/LpCarrossel.astro';
+import LpGaleria from '../components/lp/LpGaleria.astro';
+import LpDetalhes from '../components/lp/LpDetalhes.astro';
+import LpFormulario from '../components/lp/LpFormulario.astro';
+import LpRodape from '../components/lp/LpRodape.astro';
+import { logos } from '../data/site';
+import { url, foto } from '../data/imagens';
+import '../styles/level.css';
+
+const carrossel = [
+  'espaco/level-eventos-70-2.avif',
+  'debutantes/15-anos-renata-level-124.avif',
+  'debutantes/15-anos-renata-level-187.avif',
+  'espaco/level-eventos-1-2.avif',
+  'debutantes/15-anos-renata-level-102.avif',
+];
+
+const estrutura = [
+  'espaco/level-eventos-64.avif',
+  'espaco/level-eventos-31.avif',
+  'espaco/level-eventos-108.avif',
+  'espaco/level-eventos-91.avif',
+  'espaco/level-eventos-89.avif',
+  'espaco/level-eventos-86.avif',
+  'espaco/level-eventos-76.avif',
+  'espaco/level-eventos-75.avif',
+];
+
+const festas = [
+  'debutantes/15-anos-renata-level-174.avif',
+  'debutantes/15-anos-renata-level-181.avif',
+  'debutantes/15-anos-renata-level-182.avif',
+  'debutantes/15-anos-renata-level-198.avif',
+  'debutantes/15-anos-renata-level-112.avif',
+  'debutantes/15-anos-renata-level-123.avif',
+  'debutantes/15-anos-renata-level-132.avif',
+  'debutantes/15-anos-renata-level-134.avif',
+  'debutantes/15-anos-renata-level-148.avif',
+  'debutantes/15-anos-renata-level-172.avif',
+  'debutantes/15-anos-renata-level-101.avif',
+  'debutantes/15-anos-renata-level-109.avif',
+];
+
+const detalhes = [
+  { icone: 'som', titulo: 'Som e Iluminação', texto: 'Luzes e efeitos especiais que deixam cada momento ainda mais emocionante.' },
+  { icone: 'tv', titulo: 'Painel de LED integrado', texto: 'Ideal para exibir vídeos, fotos e retrospectivas' },
+  { icone: 'coracao', titulo: 'Conforto e ambientação', texto: 'Um ambiente elegante e acolhedor para todos curtirem cada momento.' },
+  { icone: 'pessoas', titulo: 'Suporte técnico especializado', texto: 'Profissionais preparados para que tudo aconteça perfeitamente enquanto você aproveita.' },
+] as const;
+
+const textura = await url('fundos/fundo-marrom.avif');
+const destaque = await url('fundos/fundo-textura.avif');
+const capa = await url('debutantes/15-anos-renata-level-179.avif');
+---
+
+<Base
+  title="Debutantes - Level Eventos"
+  description="Debutante: uma festa além das suas expectativas. Sinta-se como uma princesa no espaço mais moderno de Nova Lima."
+  ogImage={await url('debutantes/15-anos-renata-level-179.avif', 1200, 'jpg')}
+>
+  <style is:global>
+    @font-face {
+      font-family: 'Amalfi Coast';
+      src: url('/fonts/AmalfiCoast.ttf') format('truetype');
+      font-display: swap;
+    }
+  </style>
+
+  <main class="lv db" style={`--lp-cor:#7c1450;--lp-cor-titulo-item:#181818;--textura:url(${textura});--textura-destaque:url(${destaque})`}>
+    <!-- 1. CAPA -->
+    <section class="db-capa" style={`background-image:url(${capa})`}>
+      <div class="db-capa__txt">
+        <img src={logos.branco} alt="Level Eventos" width="136" height="46" />
+        <h1 class="db-capa__script">Debutante</h1>
+        <p class="db-capa__sub">uma festa além<br /><strong>das suas expectativas</strong></p>
+        <p class="db-capa__lead">Sinta-se como uma princesa no espaço<br class="db-br-d" /> mais moderno de Nova Lima.</p>
+        <a class="db-btn" href="#contato">Vamos planejar!</a>
+      </div>
+    </section>
+
+    <!-- 2. FAIXA DE FOTOS -->
+    <LpCarrossel imagens={carrossel} />
+
+    <!-- 3. A EXPERIÊNCIA LEVEL -->
+    <section class="db-vinho db-exp">
+      <div class="db-exp__txt">
+        <h2 class="db-h2 db-h2--branco">A experiência Level</h2>
+        <p class="db-p db-p--branco">Criado para quem quer viver uma noite única, o Level combina tecnologia, estrutura e liberdade para montar uma festa com a sua personalidade. Tudo se adapta ao seu estilo, criando momentos que surpreendem do começo ao fim.</p>
+      </div>
+      <video class="db-exp__video" src="/videos/debutantes-experiencia.mp4" poster={await url('debutantes/15-anos-renata-level-180.avif', 720)} controls preload="metadata" playsinline width="324" height="576"></video>
+    </section>
+
+    <!-- 4. SEUS 15 ANOS -->
+    <section class="db-claro">
+      <h2 class="db-h2">Seus 15 anos<br />do seu jeito</h2>
+      <p class="db-p">O Level permite criar uma comemoração exclusiva, com diferentes possibilidades para deixar tudo com o seu estilo.</p>
+      <div class="db-galeria db-galeria--larga"><LpGaleria imagens={estrutura} colunas={4} /></div>
+    </section>
+
+    <!-- 5. LUZ E SOM -->
+    <section class="db-dividido">
+      <div class="db-dividido__txt">
+        <h2 class="db-h2 db-h2--branco">Luz, som e energia<br />que te fazem brilhar</h2>
+        <p class="db-p db-p--branco">Contamos com equipamentos modernos de som e iluminação para transformar sua celebração em um espetáculo.</p>
+      </div>
+      <img class="db-dividido__foto" {...(await foto('debutantes/15-anos-renata-level-180-2.avif', [640, 1080], '(max-width: 767px) 100vw, 50vw'))} alt="Salão do Level iluminado para festa de 15 anos" width="1080" height="720" loading="lazy" decoding="async" />
+    </section>
+
+    <!-- 6. EXCLUSIVIDADES -->
+    <LpDetalhes itens={[...detalhes]}>
+      <h2 class="db-h2 db-h2--estreito">Exclusividades que tornam seus 15 anos ainda melhor</h2>
+      <p class="db-p db-p--pequeno">Ambientes equipados e suporte técnico completo.</p>
+    </LpDetalhes>
+
+    <!-- 7. DEPOIMENTO -->
+    <section class="db-vinho db-depo">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" /></svg>
+      <blockquote>"O Level é PERFEITO. Todos os convidados ficaram encantados. O espaço é super diferente, espaçoso e ao mesmo tempo permite dividir quem quer curtir a festa e quem prefere um ambiente mais tranquilo no mezanino."</blockquote>
+      <cite>Karla Regia, mãe da debutante Renata Diniz</cite>
+    </section>
+
+    <!-- 8. FESTAS QUE ACONTECERAM -->
+    <section class="db-festas">
+      <h2 class="db-h2 db-h2--estreito2">Pelos olhos de quem já viveu essa experiência</h2>
+      <p class="db-p db-p--cor">Encante-se com registros reais de festas que já aconteceram no Level.</p>
+      <div class="db-galeria"><LpGaleria imagens={festas} colunas={3} /></div>
+    </section>
+
+    <!-- 9. FORMULÁRIO -->
+    <LpFormulario formId="lead-form-debutantes" fundo={await url('debutantes/15-anos-renata-level-134-1.avif')} corCamada="#7c1450" corCard="#7c1450">
+      <h2>Vamos planejar seus 15 anos!</h2>
+      <p>Preencha o formulário para receber nosso contato</p>
+    </LpFormulario>
+  </main>
+
+  <LpRodape />
+</Base>
+
+<style>
+  .db { --lv-texto: #181818; }
+
+  .db-h2 { font: 500 40px/42px var(--font-display); letter-spacing: 0.04em; text-align: center; color: var(--lp-cor); margin: 0; }
+  .db-h2--branco { color: #fff; }
+  .db-h2--estreito { max-width: 400px; margin-inline: auto; }
+  .db-h2--estreito2 { max-width: 780px; margin-inline: auto; }
+  .db-p { font: 300 19px/26px var(--font-display); letter-spacing: 0.137em; text-align: center; color: var(--lv-texto); max-width: 687px; margin: 18px auto 0; }
+  .db-p--branco { color: #fff; }
+  .db-p--pequeno { max-width: 702px; }
+  .db-p--cor { color: var(--lp-cor); font-size: 20px; max-width: 878px; }
+
+  /* Faixas vinho: cor de base + textura em "screen" (67%) */
+  .db-vinho { position: relative; background: var(--lp-cor); isolation: isolate; }
+  .db-vinho::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: var(--textura) 50% 100% / cover; mix-blend-mode: screen; opacity: 0.67;
+  }
+
+  .db-capa { position: relative; min-height: 900px; display: flex; align-items: center; padding: 50px 40px; background-size: cover; background-position: center; isolation: isolate; }
+  .db-capa::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #000; mix-blend-mode: multiply; opacity: 0.3; }
+  .db-capa__txt { color: #fff; max-width: min(570px, 100%); }
+  .db-capa__txt img { width: 136px; height: auto; margin-bottom: 120px; }
+  .db-capa__script { font: 300 100px/125px 'Amalfi Coast', cursive; color: #fff; margin: 0 0 30px; }
+  .db-capa__sub { font: 300 45px/35px var(--font-display); letter-spacing: 0.078em; margin: 0; }
+  .db-capa__sub strong { font-weight: 300; -webkit-text-stroke: 0.025em currentColor; }
+  .db-capa__lead { font: 300 25px/31.25px var(--font-display); letter-spacing: 1.8px; margin: 26px 0 0; }
+
+  .db-btn {
+    display: inline-block; margin-top: 70px; background: #fff; color: #1c2529; border: 1px solid #fff; border-radius: 40px;
+    padding: 12px 24px; font: 300 14px/14px var(--font-display); letter-spacing: 0.086em; text-transform: uppercase; transition: background 0.2s;
+  }
+  .db-btn:hover { background: #ece9e9; }
+
+  .db-exp { display: grid; grid-template-columns: 402px 324px; justify-content: center; gap: 74px; align-items: center; padding: 40px 20px; min-height: 656px; }
+  .db-exp__txt .db-h2, .db-exp__txt .db-p { text-align: left; }
+  .db-exp__txt .db-p { max-width: 318px; margin-left: 0; }
+  .db-exp__video { width: 324px; height: 576px; object-fit: cover; background: #000; border-radius: 15px; }
+
+  .db-claro { background: #ece9e9; padding: 80px 0; }
+  .db-galeria { width: min(1190px, 100% - 40px); margin: 20px auto 0; }
+  .db-galeria--larga { width: min(1296px, 100% - 40px); }
+
+  /* a textura cobre a seção inteira (a foto fica por cima), como no Elementor */
+  .db-dividido { position: relative; isolation: isolate; background: var(--lp-cor); display: grid; grid-template-columns: 1fr 1fr; height: 540px; }
+  .db-dividido::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: var(--textura-destaque) 0 0 / 53% auto no-repeat; mix-blend-mode: screen; opacity: 0.49;
+  }
+  .db-dividido__txt { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 12%; }
+  .db-dividido__foto { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .db-depo { text-align: center; color: #fff; padding: 50px 20px 60px; }
+  .db-depo svg { margin: 0 auto 20px; display: block; }
+  .db-depo blockquote { font: 500 30px/42px var(--font-display); letter-spacing: -0.012em; max-width: 960px; margin: 0 auto 28px; }
+  .db-depo cite { font: 500 19px/26px var(--font-display); letter-spacing: 2.6px; font-style: normal; }
+
+  .db-festas { background: #fff; padding: 40px 0 60px; }
+
+  @media (min-width: 768px) { .db-br-d { display: inline; } }
+  @media (max-width: 900px) {
+    .db-exp { grid-template-columns: 1fr; justify-items: center; gap: 30px; }
+    .db-exp__txt .db-h2, .db-exp__txt .db-p { text-align: center; margin-inline: auto; }
+  }
+  @media (max-width: 767px) {
+    .db-br-d { display: none; }
+    .db-h2 { font-size: 30px; line-height: 31px; letter-spacing: 1.6px; }
+    .db-p { font-size: 15px; line-height: 17px; letter-spacing: 2.6px; padding: 0 16px; }
+    .db-depo cite { font-size: 15px; line-height: 17px; }
+    /* No celular o texto fica embaixo, com a foto aparecendo entre o logo e o título */
+    .db-capa { min-height: 850px; padding: 40px 20px 50px; align-items: stretch; background-position: 40% center; }
+    .db-capa__txt { text-align: center; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .db-capa__txt img { margin-bottom: auto; }
+    .db-capa__script { font-size: 50px; line-height: 74px; margin-bottom: 8px; }
+    .db-capa__sub { font-size: 20px; line-height: 20px; letter-spacing: 3px; }
+    .db-capa__lead { font-size: 14px; line-height: 17px; margin-top: 14px; }
+    .db-btn { margin-top: 50px; }
+    .db-exp__video { width: min(324px, 80vw); height: auto; aspect-ratio: 324 / 576; }
+    .db-claro { padding: 50px 0; }
+    .db-galeria, .db-galeria--larga { width: calc(100% - 60px); }
+    .db-dividido { grid-template-columns: 1fr; height: auto; }
+    .db-dividido__txt { padding: 40px 20px; }
+    .db-dividido__foto { height: 300px; }
+    .db-depo blockquote { font-size: 20px; line-height: 30px; }
+  }
+</style>

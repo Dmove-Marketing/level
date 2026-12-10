@@ -1,0 +1,52 @@
+---
+import { url } from '../../data/imagens';
+// Banner de título das páginas internas do tema (foto ao fundo, título grande e trilha "Home • Página").
+
+interface Props {
+  titulo: string;
+  /** trilha depois de "Home"; o último item é a página atual (sem link) */
+  trilha?: { label: string; href?: string }[];
+  imagem?: string;
+  /** banner baixo (300px), sem trilha: o da listagem do blog */
+  compacto?: boolean;
+}
+
+const { titulo, trilha = [{ label: titulo }], imagem = await url('fundos/page-title-typography.jpg'), compacto = false } = Astro.props;
+const itens = [{ label: 'Home', href: '/' }, ...trilha];
+---
+
+<section class:list={["tp", { "tp--compacto": compacto }]} style={`--tp-img:url(${imagem})`}>
+  <div class="tp__caixa">
+    <h1>{titulo}</h1>
+    {!compacto && <nav class="tp__trilha" aria-label="Trilha de navegação">
+      {itens.map((i, n) => (
+        <>
+          {n > 0 && <span class="tp__ponto" aria-hidden="true" />}
+          {i.href ? <a href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}
+        </>
+      ))}
+    </nav>}
+  </div>
+</section>
+
+<style>
+  .tp { display: flex; align-items: flex-start; height: 500px; padding: 50px 0; background-color: #2f5aa8; position: relative; isolation: isolate; }
+  /* foto multiplicada pelo azul do tema, como no original */
+  .tp::before { content: ''; position: absolute; inset: 0; z-index: -1; background-color: rgba(0, 90, 172, 0.5); background-image: var(--tp-img); background-size: cover; background-position: center; background-blend-mode: multiply; }
+  .tp__caixa { width: min(1170px, 100% - 30px); margin: 131px auto 0; }
+  .tp h1 { font: 700 80px/96px var(--st-inter); letter-spacing: -0.02em; color: #fff; margin: 0 0 12px; }
+  .tp__trilha { font: 400 16px/30px var(--st-nunito); color: #fff; }
+  .tp__trilha a, .tp__trilha span { color: #fff; }
+  .tp--compacto { height: 300px; }
+  .tp--compacto .tp__caixa { margin-top: 46px; }
+  .tp__ponto { display: inline-block; width: 3px; height: 3px; margin: 0 6px 0 7px; border-radius: 50%; background: #fff; position: relative; top: -4px; }
+
+  @media (max-width: 767px) {
+    .tp { height: 180px; padding: 50px 0; }
+    .tp__caixa { width: calc(100% - 30px); margin-top: 0; }
+    .tp h1 { font-size: 34px; line-height: 40px; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .tp__trilha { font-size: 14px; }
+    .tp--compacto { height: 160px; }
+    .tp--compacto .tp__caixa { margin-top: 10px; }
+  }
+</style>
