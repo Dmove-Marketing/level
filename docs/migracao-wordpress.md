@@ -131,6 +131,6 @@ O site não depende mais do `media.dmove.com.br`.
 
 - Páginas: `src/assets/images/{espaco,debutantes,aniversarios,corporativo,corporativo-v2,marca,fundos}`; o build gera AVIF nos tamanhos de cada uso (`src/data/imagens.ts`). O build completo, sem cache, leva cerca de 2 minutos.
 - Blog: `public/images/blog/` (o corpo dos posts tem HTML puro, que o Astro não processa).
-- Vídeos: `public/videos/`, todos abaixo de 10 MB (o limite do Worker é 25 MB por arquivo). O da v2 saiu do original de 239 MB (960x540).
+- Vídeos: `public/videos/`, todos abaixo de 10 MB (o limite do Worker é 25 MB por arquivo). O da v2 saiu do original de 239 MB (960x540). Os arquivos estáticos do Worker ignoram o cabeçalho `Range` (o Safari precisa dele); por isso `worker/videos.js` atende `/videos/*`.
 - 301 das mídias antigas: `tools/midias-antigas.json` + `tools/redirects-midia.mjs`, que roda no fim do `npm run build` e escreve cerca de 500 regras em `dist/_redirects`.
 - Resta em `public/_redirects` uma regra de reserva, de `/wp-content/uploads/*` para o servidor da Dmove, só para links antigos de arquivos que o site novo não usa. Pode ser apagada.
