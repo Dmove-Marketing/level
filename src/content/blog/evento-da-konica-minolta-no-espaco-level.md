@@ -5,12 +5,12 @@ atualizado: 2026-08-24
 autor: "Level Eventos"
 categorias: ["Blog","Notícias"]
 tags: ["espaçoparaeventosbh","eventocorporativobh"]
-imagem: "/images/blog/mg-6989-2.jpg"
+imagem: "/images/blog/mg-6989.jpg"
 imagemLargura: 1600
 imagemAltura: 1067
-imagemCard: "/images/blog/mg-6989-2-600x450.jpg"
-imagemMini: "/images/blog/mg-6989-2-150x150.jpg"
-imagemTopo: "/images/blog/mg-6989-2-870x350.jpg"
+imagemCard: "/images/blog/mg-6989-card.jpg"
+imagemMini: "/images/blog/mg-6989-mini.jpg"
+imagemTopo: "/images/blog/mg-6989-capa.jpg"
 imagemAlt: "Salão multiuso Level Eventos"
 resumo: "O Espaço LEVEL sediou a Convenção de Vendas da Konica Minolta, multinacional japonesa líder em tecnologia de imagem. O evento teve duração de três dias e reuniu aproximadamente 120 participantes por dia, provenientes de diferentes estados brasileiros, em uma programação focada…"
 seoTitulo: "Espaço para Convenção em Nova Lima: Konica Minolta no LEVEL"
@@ -20,7 +20,7 @@ seoDescricao: "Conheça o LEVEL, espaço para convenção em Nova Lima, e veja c
 
 <p>O evento teve duração de três dias e reuniu aproximadamente 120 participantes por dia, provenientes de diferentes estados brasileiros, em uma programação focada em conteúdo corporativo, alinhamento estratégico e integração das equipes. As atividades ocorreram de forma contínua ao longo do período, demandando estrutura adequada para a realização de eventos corporativos.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/mg-6990-1024x683.jpg" alt="Espaço Level em formato auditório " width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Espaço Level em formato auditório</figcaption></figure>
+<figure class="figura-legendada"><img loading="lazy" src="/images/blog/mg-6990.jpg" alt="Espaço Level em formato auditório " width="1024" height="683" decoding="async"><figcaption class="legenda">Espaço Level em formato auditório</figcaption></figure>
 
 <h3>Estrutura para eventos corporativos empresariais</h3>
 
@@ -38,7 +38,7 @@ seoDescricao: "Conheça o LEVEL, espaço para convenção em Nova Lima, e veja c
 
 <p>A realização desse evento reforça o <strong>Espaço LEVEL</strong> como uma opção estruturada para empresas que buscam <strong>espaço para eventos corporativos em BH</strong> e <strong>espaço para eventos corporativos em Nova Lima</strong>, especialmente para projetos de múltiplos dias e diferentes demandas operacionais.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/mg-6911-2-1024x683.jpg" alt="Recepção Espaço Level " width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Recepção Espaço Level</figcaption></figure>
+<figure class="figura-legendada"><img loading="lazy" src="/images/blog/mg-6911.jpg" alt="Recepção Espaço Level " width="1024" height="683" decoding="async"><figcaption class="legenda">Recepção Espaço Level</figcaption></figure>
 
 <h3>Espaço para eventos corporativos em Nova Lima com acesso a BH</h3>
 
@@ -46,7 +46,7 @@ seoDescricao: "Conheça o LEVEL, espaço para convenção em Nova Lima, e veja c
 
 <p>A localização e a infraestrutura permitem a realização de <strong>eventos corporativos na região metropolitana de Belo Horizonte</strong>, com capacidade operacional para eventos presenciais contínuos.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/mg-6989-2-1024x683.jpg" alt="Salão multiuso Level Eventos " width="1024" height="683" decoding="async"><figcaption class="wp-caption-text">Salão multiuso Level Eventos</figcaption></figure>
+<figure class="figura-legendada"><img loading="lazy" src="/images/blog/mg-6989-texto.jpg" alt="Salão multiuso Level Eventos " width="1024" height="683" decoding="async"><figcaption class="legenda">Salão multiuso Level Eventos</figcaption></figure>
 
 <h2><strong>Agende sua visita</strong></h2>
 

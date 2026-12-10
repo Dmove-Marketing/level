@@ -8,9 +8,9 @@ tags: ["Espaço Level","level lab"]
 imagem: "/images/blog/level-lab-40-2.avif"
 imagemLargura: 1600
 imagemAltura: 1068
-imagemCard: "/images/blog/level-lab-40-2-600x450.avif"
-imagemMini: "/images/blog/level-lab-40-2-150x150.avif"
-imagemTopo: "/images/blog/level-lab-40-2-870x350.avif"
+imagemCard: "/images/blog/level-lab-40-2-card.avif"
+imagemMini: "/images/blog/level-lab-40-2-mini.avif"
+imagemTopo: "/images/blog/level-lab-40-2-capa.avif"
 imagemAlt: ""
 resumo: "A primeira edição do LEVEL Lab reuniu mais de 100 profissionais do mercado de eventos em Nova Lima (MG), em um encontro voltado para conteúdo técnico e troca de experiências entre quem atua diretamente na operação do setor. O evento aconteceu…"
 seoTitulo: "Eventos corporativos em Nova Lima: conheça o LEVEL Lab"
@@ -20,7 +20,7 @@ seoDescricao: "Eventos corporativos em Nova Lima ganharam destaque no LEVEL Lab.
 
 <p>O evento aconteceu no espaço LEVEL e foi estruturado para promover discussões práticas, com foco em temas recorrentes na produção de eventos corporativos.</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/level-lab-24.avif" alt width="2560" height="1709" decoding="async"><figcaption class="wp-caption-text">Leonardo Pedone Fotografia</figcaption></figure>
+<figure class="figura-legendada"><img loading="lazy" src="/images/blog/level-lab-24.avif" alt width="2560" height="1709" decoding="async"><figcaption class="legenda">Leonardo Pedone Fotografia</figcaption></figure>
 
 <h2>Programação abordou temas técnicos da operação</h2>
 
@@ -32,7 +32,7 @@ seoDescricao: "Eventos corporativos em Nova Lima ganharam destaque no LEVEL Lab.
 
 <p>O formato permitiu a participação ativa do público, com espaço para perguntas e troca direta com os palestrantes.</p>
 
-<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-97-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-232-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-215-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-171-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-94-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-114-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure> </div>
+<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-97.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-232.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-215.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-171.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-94.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-114.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure> </div>
 
 <h2>Participantes destacam aplicação prática do conteúdo</h2>
 
@@ -48,7 +48,7 @@ seoDescricao: "Eventos corporativos em Nova Lima ganharam destaque no LEVEL Lab.
 
 <p>A estrutura técnica e a integração dos ambientes contribuíram para a fluidez da operação ao longo do encontro.</p>
 
-<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-35-1-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-40-1-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-14-1-300x200.avif" alt decoding="async"> </div> <figcaption class="wp-caption-text gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure> </div>
+<div class="gallery gallery-columns-3"><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-35.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-40-1.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure><figure class="gallery-item"> <div class="gallery-icon landscape"> <img loading="lazy" width="300" height="200" src="/images/blog/level-lab-14.avif" alt decoding="async"> </div> <figcaption class="legenda gallery-caption"> Leonardo Pedone Fotografia </figcaption></figure> </div>
 
 <h2>Produção e parceiros envolvidos</h2>
 
@@ -58,7 +58,7 @@ seoDescricao: "Eventos corporativos em Nova Lima ganharam destaque no LEVEL Lab.
 
 <p>BEST Produtora<br>Cristiano Lopes<br>Danilo Manzi<br>Dimensão Eventos<br>Dione Peterson Filmes<br>DJ Vinicius Amaral<br>Dr. Frederico Arantes<br>Gold Vision<br>HBA Tecnologia<br>Leo Pedone Fotografia<br>Marlene Doces Finos<br>Master Geradores<br>MeEventos<br>Mobius Studio<br>Play Som e Luz<br>Reginaldo Gomes<br>Romero Drinks e Coquetéis<br>RPB Rufino<br>Soluto Buffet<br>Studio Telles<br>Usina 360<br>Usina Talks<br>V2 Eventos</p>
 
-<figure class="wp-caption alignnone"><img loading="lazy" src="/images/blog/level-lab-266-1024x684.avif" alt width="1024" height="684" decoding="async"><figcaption class="wp-caption-text">Equipe de Fornecedores Level Lab &#8211; Leonardo Pedone Fotografia</figcaption></figure>
+<figure class="figura-legendada"><img loading="lazy" src="/images/blog/level-lab-266.avif" alt width="1024" height="684" decoding="async"><figcaption class="legenda">Equipe de Fornecedores Level Lab &#8211; Leonardo Pedone Fotografia</figcaption></figure>
 
 <h2>Evento aponta demanda por conteúdo técnico no setor</h2>
 

@@ -2,10 +2,9 @@
 
 Site da Level Eventos (https://leveleventos.com.br) em Astro, criado a partir do `dmove-astro-template`.
 
-- **Agora:** nova versão da página Corporativo (Tamires).
-- **Depois:** migração do site WordPress inteiro (Rodrigo).
-- **Páginas:** `/corporativo` (v1, réplica do site WordPress atual) e `/corporativo-v2` (nova LP corporativa, em revisão).
-- **Mídias:** servidas pelo CDN `media.dmove.com.br/clients/level/` (`corporativo/` e `corporativo-v2n/`), base em `config.json > media.cdn_base`. Cópia local fora do git em `_work/media/` (não pode ficar em `public/`: entraria no build e o vídeo passa do limite de 25 MB por arquivo do Worker); originais da v2 no Drive (pasta da Natalia), baixados em `_work/drive/`.
+- **No ar:** o site inteiro, migrado do WordPress, num Worker da Cloudflare (`level-eventos`, conta da Level). Histórico em `docs/migracao-wordpress.md`.
+- **Páginas:** `/corporativo` (v1) e `/corporativo-v2` (nova LP corporativa, em revisão, `noindex`), além de aniversários, debutantes, blog e institucionais.
+- **Mídias:** no próprio projeto, sem CDN externo. Páginas em `src/assets/images/` (use `url()` ou `foto()` de `src/data/imagens.ts`); blog em `public/images/blog/`; vídeos em `public/videos/` (limite de 25 MB por arquivo; mantenha abaixo de 10 MB). Originais da v2 no Drive (pasta da Natalia).
 - **Anotações internas** (briefing, copy, formulário da cliente, decisões): no Cérebro da Dmove, em `Clientes/Level eventos/Criação/LP Corporativo/`.
 
 ---
@@ -30,17 +29,17 @@ Preencha o `config.json` (dominio, GTM, webhook, WhatsApp, preset do formulario)
 
 ## Como publicar
 
-**Push na main salva no GitHub mas NAO publica o site.**
-
-Para colocar no ar, crie uma **Release** no GitHub (ou pelo terminal):
+**Parta sempre da `main` atualizada.** Push na `main` salva no GitHub, mas não publica o site.
 
 ```bash
-git tag v1.0.1
-git push origin v1.0.1
-gh release create v1.0.1 --title "v1.0.1" --notes "descricao do que mudou"
+git pull
+npm install
+npx wrangler login          # só na primeira vez, com acesso à conta Cloudflare da Level
+npm run test:gtm
+npm run deploy              # build + wrangler deploy
 ```
 
-O GitHub Actions builda e envia automaticamente para a VPS. Acompanhe na aba **Actions** do repositorio.
+O build completo leva cerca de 2 minutos na primeira vez (geração das imagens). Não há publicação pela VPS nem por Release.
 
 ---
 
@@ -84,14 +83,6 @@ Toda pagina usa o `Base.astro` que monta o `<head>` completo: SEO, Open Graph, c
 
 Quando o cliente tem mais de um funil (ex: casamentos + corporativo + debutantes), a raiz `/` vira uma home leve que pergunta o tipo de evento e direciona para a LP certa. Documentacao em `docs/home-triagem.md`.
 
-### Deploy automatico (GitHub Actions)
-
-O arquivo `.github/workflows/deploy.yml` dispara quando voce cria uma Release. Ele builda o projeto e envia o `dist/` para a VPS via rsync. Os secrets (`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`) estao configurados na org Dmove-Marketing — nenhum repo individual precisa de configuracao.
-
-O `deploy.mjs` ainda existe como fallback para deploy manual (`npm run deploy`).
-
----
-
 ## Estrutura do projeto
 
 ```
@@ -117,13 +108,18 @@ src/
     smooth-scroll.ts          <- scroll suave (Lenis)
   styles/
     global.css               <- design system base (CSS vars)
-  assets/images/             <- imagens processadas no build
+  assets/images/             <- imagens das paginas, processadas no build
+  data/imagens.ts            <- url() e foto(): geram as versoes responsivas
 public/
   fonts/                     <- fontes self-hosted (.woff2/.ttf)
-  images/                    <- favicon, OG image, avatar WhatsApp
+  images/                    <- favicon, OG image, avatar WhatsApp, fotos do blog
+  videos/                    <- videos do site
+worker/
+  videos.js                  <- responde Range em /videos/* (Safari)
 tools/
   extract-preview.mjs        <- separa base64 do HTML do Claude Design
   shot.mjs                   <- screenshots de QA (Playwright)
+  redirects-midia.mjs        <- 301 das midias antigas do WordPress (roda no build)
 scripts/
   compare.mjs                <- VRT (visual regression test, 3 viewports)
   run-lighthouse.mjs          <- auditoria de performance
