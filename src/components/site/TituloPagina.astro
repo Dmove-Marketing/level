@@ -15,7 +15,7 @@ const { titulo, trilha = [{ label: titulo }], imagem = wp('2021/09/page-title-ty
 const itens = [{ label: 'Home', href: '/' }, ...trilha];
 ---
 
-<section class:list={["tp", { "tp--compacto": compacto }]} style={`background-image:url(${imagem})`}>
+<section class:list={["tp", { "tp--compacto": compacto }]} style={`--tp-img:url(${imagem})`}>
   <div class="tp__caixa">
     <h1>{titulo}</h1>
     {!compacto && <nav class="tp__trilha" aria-label="Trilha de navegação">
@@ -30,7 +30,9 @@ const itens = [{ label: 'Home', href: '/' }, ...trilha];
 </section>
 
 <style>
-  .tp { display: flex; align-items: flex-start; height: 500px; padding: 50px 0; background-color: #2f5aa8; background-size: cover; background-position: center; }
+  .tp { display: flex; align-items: flex-start; height: 500px; padding: 50px 0; background-color: #2f5aa8; position: relative; isolation: isolate; }
+  /* foto multiplicada pelo azul do tema, como no original */
+  .tp::before { content: ''; position: absolute; inset: 0; z-index: -1; background-color: rgba(0, 90, 172, 0.5); background-image: var(--tp-img); background-size: cover; background-position: center; background-blend-mode: multiply; }
   .tp__caixa { width: min(1170px, 100% - 30px); margin: 131px auto 0; }
   .tp h1 { font: 700 80px/96px var(--st-inter); letter-spacing: -0.02em; color: #fff; margin: 0 0 12px; }
   .tp__trilha { font: 400 16px/30px var(--st-nunito); color: #fff; }

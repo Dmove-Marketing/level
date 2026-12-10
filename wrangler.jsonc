@@ -1,7 +1,9 @@
 {
   // Site estático (Astro): a Cloudflare serve o conteúdo de ./dist, sem código de Worker.
-  // O "name" é o nome do Worker na conta Cloudflare da Dmove.
+  // O "name" é o nome do Worker.
   "name": "level-eventos",
+  // Conta Cloudflare da Level (do cliente): o deploy nunca cai em outra conta.
+  "account_id": "adce56cc9272f0a24a12f83cf46d9ec1",
   "compatibility_date": "2026-09-17",
   "assets": {
     "directory": "./dist",

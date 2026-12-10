@@ -4,6 +4,9 @@
 import Base from '../layouts/Base.astro';
 import LeadFormLevel from '../components/LeadFormLevel.astro';
 import '../styles/level.css';
+import '../styles/level-v1.css'; // ajustes só da v1 (a v2 também usa level.css)
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/700.css';
 import config from '../../config.json';
 
 // Mídias no CDN (config.json > media.cdn_base). Cópia local, fora do git: _work/media/corporativo
@@ -37,13 +40,13 @@ const icones: Record<string, string> = {
   description="Estrutura completa, tecnologia integrada e um espaço moderno para encontros profissionais em Belo Horizonte."
   whatsAppShowEmpresaField={true}
 >
-  <main class="lv">
+  <main class="lv lv-v1">
     <!-- 1. HERO -->
     <section class="lv-hero" style={`background-image:url(${M}/hero.avif)`}>
       <div class="lv-wrap lv-hero__grid">
         <div class="lv-hero__txt">
           <img class="lv-hero__logo" src={`${M}/logo-level-branca.png`} alt="Level Eventos" width="180" height="61" fetchpriority="high" />
-          <h1>Um espaço completo para receber seu evento corporativo</h1>
+          <h1>Um espaço completo<br /> para receber seu<br /> <strong>evento corporativo</strong></h1>
           <p class="lv-lead">Estrutura completa, tecnologia integrada e um espaço moderno para encontros profissionais em Belo Horizonte.</p>
           <a href="#contato" class="lv-btn-light">Solicite um orçamento</a>
         </div>

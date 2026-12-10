@@ -18,6 +18,9 @@
 /careers/ / 301
 /services/ / 301
 
+# Mídias antigas do WordPress -> espelho no CDN (mesmo caminho)
+/wp-content/uploads/* https://media.dmove.com.br/clients/level/wp-content/uploads/:splat 301
+
 # Arquivo do blog no WordPress: categorias, tags e autores -> listagem do blog
 /category/* /blog/ 301
 /tag/* /blog/ 301

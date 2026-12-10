@@ -109,7 +109,7 @@ const detalhes = [
     </section>
 
     <!-- 9. FORMULÁRIO -->
-    <LpFormulario formId="lead-form-aniversarios" fundo={wp('2026/01/Level-Eventos-1-scaled-e1787624156485.avif')} corCamada="#3d2c20" corCard="#ac6932">
+    <LpFormulario formId="lead-form-aniversarios" fundo={wp('2026/01/Level-Eventos-1-scaled-e1787624156485.avif')} corCamada="#3d2c20" corCard="#ac6932" titulo={40}>
       <h2>VAMOS BRINDAR<br /><span class="lpf-leve">SUA NOVA FASE!</span></h2>
       <p>Preencha o formulário para receber nosso contato</p>
     </LpFormulario>
@@ -146,12 +146,12 @@ const detalhes = [
   .an-dividido__texto { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 12%; background-size: cover; background-position: center; }
   .an-dividido__foto { width: 100%; height: 100%; object-fit: cover; display: block; }
   .an-momentos { background-size: cover; background-position: center; padding: 40px 0 60px; }
-  .an-momentos__sub { font-size: 14px; line-height: 20px; margin-top: 6px; }
+  .an-momentos__sub { max-width: 1000px; margin-top: 6px; }
   .an-momentos__galeria { width: min(1190px, 100% - 40px); margin: 20px auto 0; }
 
   @media (max-width: 767px) {
-    .an-h2 { font-size: 28px; line-height: 32px; }
-    .an-p { font-size: 15px; line-height: 22px; letter-spacing: 0.08em; }
+    .an-h2 { font-size: 30px; line-height: 31px; letter-spacing: 1.6px; }
+    .an-p { font-size: 15px; line-height: 17px; letter-spacing: 2.6px; }
     /* capa mobile 1080x1920: a seção segue a proporção da imagem para o título (que está na foto) não ser cortado */
     .an-capa { background-image: var(--capa-mobile); height: auto; aspect-ratio: 1080 / 1920; padding-bottom: 22%; }
     .an-faixa { height: 260px; background-attachment: scroll; }

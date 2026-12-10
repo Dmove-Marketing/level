@@ -22,20 +22,23 @@ export const keyMap: Record<string, string> = {
 // Opções de "Tipo de evento" — fonte única compartilhada entre os formulários
 // normais (formulário da página) e o popup de WhatsApp, para que todos ofereçam
 // exatamente a mesma lista. Não inclui o placeholder "Selecione...".
+// LEVEL: o `value` leva a mesma grafia, com acento, do formulário antigo do WordPress. O fluxo do n8n
+// (Switch Tipo Evento e o mapa tipo_evento_id do CRM ME Eventos) compara com esses textos exatos:
+// sem o acento, o lead não cai em nenhuma fila e o CRM recebe o tipo de evento vazio.
 export const tipoEventoOptions: { value: string; label: string }[] = [
-  { value: 'Aniversario',                          label: 'Aniversário' },
-  { value: 'Aniversario debutante',                label: 'Aniversário debutante' },
+  { value: 'Aniversário',                          label: 'Aniversário' },
+  { value: 'Aniversário debutante',                label: 'Aniversário debutante' },
   { value: 'Bodas',                                label: 'Bodas' },
   { value: 'Casamento',                            label: 'Casamento' },
-  { value: 'Confraternizacao corporativa',         label: 'Confraternização corporativa' },
-  { value: 'Confraternizacao social',              label: 'Confraternização social' },
+  { value: 'Confraternização corporativa',         label: 'Confraternização corporativa' },
+  { value: 'Confraternização social',              label: 'Confraternização social' },
   { value: 'Corporativo',                          label: 'Corporativo' },
-  { value: 'Feiras e Exposicoes',                  label: 'Feiras e Exposições' },
+  { value: 'Feiras e Exposições',                  label: 'Feiras e Exposições' },
   { value: 'Masterclass e Palestras',              label: 'Masterclass e Palestras' },
   { value: 'Mentorias e Treinamentos',             label: 'Mentorias e Treinamentos' },
   { value: 'Offsite corporativo',                  label: 'Offsite corporativo' },
-  { value: 'Reunioes de Networking',               label: 'Reuniões de Networking' },
-  { value: 'Workshops, Conferencias e Seminarios', label: 'Workshops, Conferências e Seminários' },
+  { value: 'Reuniões de Networking',               label: 'Reuniões de Networking' },
+  { value: 'Workshops, Conferências e Seminários', label: 'Workshops, Conferências e Seminários' },
   { value: 'Outros',                               label: 'Outros' },
 ];
 

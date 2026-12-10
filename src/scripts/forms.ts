@@ -203,11 +203,23 @@ export function initForms() {
       const formData = new FormData(form);
       const rawData: Record<string, string> = {};
       // serializa campos; nomes repetidos (ex.: checkboxes) viram lista separada por vírgula
+      // Campos sem coluna própria no CRM: marcados com data-detalhe="Rótulo", não viram chave do payload;
+      // entram no fim de "detalhes_adicionais" (→ Mensagem) como "Rótulo: valor."
+      const detalhes: string[] = [];
+      form.querySelectorAll<HTMLInputElement>('[data-detalhe]').forEach((el) => {
+        if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+        const valor = (el.value || '').trim();
+        if (valor) detalhes.push(`${el.dataset.detalhe}: ${valor}.`);
+      });
       formData.forEach((v, k) => {
         if (k === 'website') return;
+        if (form.querySelector(`[name="${k}"][data-detalhe]`)) return;
         const val = v.toString();
         rawData[k] = rawData[k] ? `${rawData[k]}, ${val}` : val;
       });
+      if (detalhes.length) {
+        rawData['detalhes_adicionais'] = [rawData['detalhes_adicionais'], detalhes.join('\n')].filter(Boolean).join('\n\n');
+      }
 
       const trackingRaw = sessionStorage.getItem('dmove_tracking');
       const tracking: Record<string, string> = trackingRaw ? JSON.parse(trackingRaw) : {};
@@ -249,6 +261,8 @@ export function initForms() {
         'Horário': timeStr,
         'URL da página': window.location.href,
         'IP do usuário': clientIp,
+        // O fluxo do n8n (Localização IP) lê "IP remoto"; manter as duas chaves.
+        'IP remoto': clientIp,
         'Agente de usuário': navigator.userAgent,
         'Desenvolvido por': 'Dmove',
         form_id: formId,

@@ -88,7 +88,7 @@ const textura = wp('2026/03/fundo-lp.avif');
         <h2 class="db-h2 db-h2--branco">A experiência Level</h2>
         <p class="db-p db-p--branco">Criado para quem quer viver uma noite única, o Level combina tecnologia, estrutura e liberdade para montar uma festa com a sua personalidade. Tudo se adapta ao seu estilo, criando momentos que surpreendem do começo ao fim.</p>
       </div>
-      <video class="db-exp__video" src={wp('2026/06/level-debutantes.reduzido.mp4')} controls preload="metadata" playsinline width="324" height="576"></video>
+      <video class="db-exp__video" src={wp('2026/06/level-debutantes.reduzido.mp4')} poster={wp('2026/05/15-anos-Renata_Level-180.avif')} controls preload="metadata" playsinline width="324" height="576"></video>
     </section>
 
     <!-- 4. SEUS 15 ANOS -->
@@ -146,8 +146,8 @@ const textura = wp('2026/03/fundo-lp.avif');
   .db-h2--estreito2 { max-width: 780px; margin-inline: auto; }
   .db-p { font: 300 19px/26px var(--font-display); letter-spacing: 0.137em; text-align: center; color: var(--lv-texto); max-width: 687px; margin: 18px auto 0; }
   .db-p--branco { color: #fff; }
-  .db-p--pequeno { font-size: 16px; }
-  .db-p--cor { color: var(--lp-cor); font-size: 16px; }
+  .db-p--pequeno { max-width: 702px; }
+  .db-p--cor { color: var(--lp-cor); font-size: 20px; max-width: 878px; }
 
   /* Faixas vinho: cor de base + textura em "screen" (67%) */
   .db-vinho { position: relative; background: var(--lp-cor); isolation: isolate; }
@@ -162,8 +162,9 @@ const textura = wp('2026/03/fundo-lp.avif');
   .db-capa__txt img { width: 136px; height: auto; margin-bottom: 120px; }
   .db-capa__script { font: 300 100px/125px 'Amalfi Coast', cursive; color: #fff; margin: 0 0 30px; }
   .db-capa__sub { font: 300 45px/35px var(--font-display); letter-spacing: 0.078em; margin: 0; }
-  .db-capa__sub strong { font-weight: 500; }
-  .db-capa__lead { font: 300 22px/28px var(--font-display); letter-spacing: 0.06em; margin: 26px 0 0; }
+  .db-capa__sub strong { font-weight: 300; -webkit-text-stroke: 0.025em currentColor; }
+  .db-capa__lead { font: 300 25px/31.25px var(--font-display); letter-spacing: 1.8px; margin: 26px 0 0; }
+
   .db-btn {
     display: inline-block; margin-top: 70px; background: #fff; color: #1c2529; border: 1px solid #fff; border-radius: 40px;
     padding: 12px 24px; font: 300 14px/14px var(--font-display); letter-spacing: 0.086em; text-transform: uppercase; transition: background 0.2s;
@@ -172,25 +173,26 @@ const textura = wp('2026/03/fundo-lp.avif');
 
   .db-exp { display: grid; grid-template-columns: 402px 324px; justify-content: center; gap: 74px; align-items: center; padding: 40px 20px; min-height: 656px; }
   .db-exp__txt .db-h2, .db-exp__txt .db-p { text-align: left; }
-  .db-exp__txt .db-p { font-size: 16px; line-height: 22px; letter-spacing: 0.12em; max-width: 300px; margin-left: 0; }
+  .db-exp__txt .db-p { max-width: 318px; margin-left: 0; }
   .db-exp__video { width: 324px; height: 576px; object-fit: cover; background: #000; border-radius: 15px; }
 
   .db-claro { background: #ece9e9; padding: 80px 0; }
   .db-galeria { width: min(1190px, 100% - 40px); margin: 20px auto 0; }
   .db-galeria--larga { width: min(1296px, 100% - 40px); }
 
-  .db-dividido { display: grid; grid-template-columns: 1fr 1fr; height: 540px; }
-  .db-dividido__txt { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 12%; background: var(--lp-cor); }
-  .db-dividido__txt::before {
+  /* a textura cobre a seção inteira (a foto fica por cima), como no Elementor */
+  .db-dividido { position: relative; isolation: isolate; background: var(--lp-cor); display: grid; grid-template-columns: 1fr 1fr; height: 540px; }
+  .db-dividido::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
     background: var(--textura-destaque) 0 0 / 53% auto no-repeat; mix-blend-mode: screen; opacity: 0.49;
   }
+  .db-dividido__txt { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 12%; }
   .db-dividido__foto { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .db-depo { text-align: center; color: #fff; padding: 50px 20px 60px; }
   .db-depo svg { margin: 0 auto 20px; display: block; }
   .db-depo blockquote { font: 500 30px/42px var(--font-display); letter-spacing: -0.012em; max-width: 960px; margin: 0 auto 28px; }
-  .db-depo cite { font: 500 14px/20px var(--font-display); letter-spacing: 0.1em; font-style: normal; }
+  .db-depo cite { font: 500 19px/26px var(--font-display); letter-spacing: 2.6px; font-style: normal; }
 
   .db-festas { background: #fff; padding: 40px 0 60px; }
 
@@ -201,15 +203,16 @@ const textura = wp('2026/03/fundo-lp.avif');
   }
   @media (max-width: 767px) {
     .db-br-d { display: none; }
-    .db-h2 { font-size: 28px; line-height: 32px; }
-    .db-p { font-size: 15px; line-height: 20px; letter-spacing: 0.08em; padding: 0 16px; }
+    .db-h2 { font-size: 30px; line-height: 31px; letter-spacing: 1.6px; }
+    .db-p { font-size: 15px; line-height: 17px; letter-spacing: 2.6px; padding: 0 16px; }
+    .db-depo cite { font-size: 15px; line-height: 17px; }
     /* No celular o texto fica embaixo, com a foto aparecendo entre o logo e o título */
     .db-capa { min-height: 850px; padding: 40px 20px 50px; align-items: stretch; background-position: 40% center; }
     .db-capa__txt { text-align: center; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
     .db-capa__txt img { margin-bottom: auto; }
-    .db-capa__script { font-size: 60px; line-height: 76px; margin-bottom: 8px; }
-    .db-capa__sub { font-size: 20px; line-height: 22px; letter-spacing: 0.06em; }
-    .db-capa__lead { font-size: 14px; line-height: 18px; margin-top: 14px; }
+    .db-capa__script { font-size: 50px; line-height: 74px; margin-bottom: 8px; }
+    .db-capa__sub { font-size: 20px; line-height: 20px; letter-spacing: 3px; }
+    .db-capa__lead { font-size: 14px; line-height: 17px; margin-top: 14px; }
     .db-btn { margin-top: 50px; }
     .db-exp__video { width: min(324px, 80vw); height: auto; aspect-ratio: 324 / 576; }
     .db-claro { padding: 50px 0; }

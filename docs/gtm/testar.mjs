@@ -101,14 +101,22 @@ async function formulario(url, formId, rotulo) {
   const { ctx, page, hooks, av } = await abrir(`${url}?utm_source=google&utm_campaign=teste-gtm&gclid=TESTE`);
   const f = `form[data-form-id="${formId}"]`;
   const tem = async (n) => (await page.locator(`${f} [name="${n}"]`).count()) > 0;
+  // formulário em duas etapas (botão "Continuar"): preenche a 1ª e avança
+  const duasEtapas = (await page.locator(`${f} [data-avancar]`).count()) > 0;
+  if (duasEtapas) {
+    for (const s of await page.$$(`${f} [data-etapa="1"] select[required]`)) await s.selectOption({ index: 1 });
+    await page.$eval(`${f} [name="data_evento"]`, (el) => { el.value = '20/12/2026'; });
+    await page.click(`${f} [data-avancar]`);
+  }
   if (await tem('empresa')) await page.fill(`${f} [name="empresa"]`, 'Agro Teste');
   await page.fill(`${f} [name="nome"]`, ' Ana  Maria Souza ');
   await page.fill(`${f} [name="telefone"]`, '(17) 99754-6177');
   await page.fill(`${f} [name="email"]`, 'Ana.Souza@Teste.com');
-  if (await tem('tipo_evento')) await page.selectOption(`${f} [name="tipo_evento"]`, 'Corporativo');
-  if (await tem('data_evento')) await page.$eval(`${f} [name="data_evento"]`, (el) => { el.value = '20/12/2026'; });
-  if (await tem('convidados')) await page.fill(`${f} [name="convidados"]`, '150');
+  if (!duasEtapas && await tem('tipo_evento')) await page.selectOption(`${f} [name="tipo_evento"]`, 'Corporativo');
+  if (!duasEtapas && await tem('data_evento')) await page.$eval(`${f} [name="data_evento"]`, (el) => { el.value = '20/12/2026'; });
+  if (!duasEtapas && await tem('convidados')) await page.fill(`${f} [name="convidados"]`, '150');
   for (const s of await page.$$(`${f} select[required]`)) if (!(await s.inputValue())) await s.selectOption({ index: 1 });
+  for (const c of await page.$$(`${f} input[type="checkbox"][required]`)) await c.check();
   // o Pixel cria o _fbp depois do carregamento: o site tem de ler no envio
   await page.evaluate(() => { document.cookie = '_fbp=fb.1.1700000000000.123456789;path=/'; });
   // clica no botão como o usuário (o template escuta o clique; sites mais antigos, o evento submit)

@@ -1,0 +1,28 @@
+/* Ajustes só da /corporativo/ (v1, réplica do WordPress). Valores medidos no original. */
+.lv-v1 .lv-lead,
+.lv-v1 .lv-body { font-size: 19px; line-height: 26px; letter-spacing: 2.6px; }
+.lv-v1 .lv-hero h1 { font-size: 52px; line-height: 54px; letter-spacing: 1.6px; }
+/* o original engrossa a fonte Light (negrito sintético), mais fino que a Medium */
+.lv-v1 .lv-hero h1 strong { font-weight: 300; -webkit-text-stroke: 0.025em currentColor; }
+.lv-v1 .lv-h2 { font-size: 40px; line-height: 42px; letter-spacing: 1.6px; }
+.lv-v1 .lv-h2--narrow { max-width: 370px; }
+.lv-v1 .lv-h2--big { font-size: 52px; line-height: 54px; }
+.lv-v1 .lv-difs span { font-size: 19px; line-height: 26px; letter-spacing: 2.6px; }
+.lv-v1 .lv-depo blockquote { font-size: clamp(20px, 2.1vw, 30px); }
+.lv-v1 .lv-depo cite { font-size: 19px; line-height: 26px; letter-spacing: 2.6px; }
+.lv-v1 .lf-form .lf-field input,
+.lv-v1 .lf-form .lf-field select,
+.lv-v1 .lf-form .lf-field textarea { font: 400 16px/1.3 'Poppins', sans-serif; letter-spacing: normal; }
+.lv-v1 .lf-submit { font: 700 18px/1.2 'Poppins', sans-serif; letter-spacing: normal; }
+
+@media (max-width: 900px) {
+  .lv-v1 .lv-hero h1,
+  .lv-v1 .lv-h2,
+  .lv-v1 .lv-h2--big { font-size: 30px; line-height: 31px; }
+  .lv-v1 .lv-lead,
+  .lv-v1 .lv-body,
+  .lv-v1 .lv-hero .lv-lead,
+  .lv-v1 .lv-difs span,
+  .lv-v1 .lv-depo cite { font-size: 15px; line-height: 17px; }
+  .lv-v1 .lv-difs strong { font-size: 15px; }
+}
