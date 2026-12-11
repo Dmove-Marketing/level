@@ -473,7 +473,6 @@
 .v2-amb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease, filter 0.5s ease; }
 .v2-amb:not(.is-ativo) img { filter: brightness(0.72); }
 .v2-amb:not(.is-ativo):hover img { filter: brightness(0.9); transform: scale(1.04); }
-.v2-amb__nome { position: absolute; left: 16px; bottom: 16px; background: rgba(36, 26, 19, 0.85); color: #fff; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; padding: 8px 14px; border-radius: 8px; white-space: nowrap; }
 .v2-amb:focus-visible { outline: 3px solid var(--v2-ouro); outline-offset: 3px; }
 
 /* Feedbacks: título na fonte dos títulos */
@@ -523,7 +522,6 @@
   .v2-carrossel__setas { justify-content: center; }
 
   /* Ambientes: nome da foto no centro */
-  .v2-amb__nome { left: 50%; transform: translateX(-50%); }
 
   /* Depoimentos */
   .v2-depos figure { align-items: center; text-align: center; }

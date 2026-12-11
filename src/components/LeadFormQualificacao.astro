@@ -22,14 +22,12 @@ const successId = `${formId}-success`;
 // Tipos de evento: a mesma lista (e a mesma grafia) dos demais formulários do site; o n8n compara esse texto.
 const tipos = tipoEventoOptions;
 // "convidados" vai ao CRM como NÚMERO (o n8n o põe sem aspas no JSON). Cada faixa envia o limite superior
-// (e 401 para "Acima de 400"); a faixa em texto segue junto, em "Detalhes do evento" (campo faixa_participantes).
+// (e 201 para "Acima de 200"); a faixa em texto segue junto, em "Detalhes do evento" (campo faixa_participantes).
 const participantes: { valor: string; texto: string }[] = [
   { valor: '50', texto: 'Até 50 pessoas' },
   { valor: '100', texto: '51 a 100 pessoas' },
   { valor: '200', texto: '101 a 200 pessoas' },
-  { valor: '300', texto: '201 a 300 pessoas' },
-  { valor: '400', texto: '301 a 400 pessoas' },
-  { valor: '401', texto: 'Acima de 400 pessoas' },
+  { valor: '201', texto: 'Acima de 200 pessoas' },
 ];
 const montagens = ['Auditório', 'Auditório com mesas (formato escolar)', 'Coquetel', 'Formato misto', 'Ainda não definido'];
 const investimentos = ['Até R$ 10.000', 'De R$ 10.000 a R$ 15.000', 'De R$ 15.000 a R$ 20.000', 'De R$ 20.000 a R$ 30.000', 'Acima de R$ 30.000', 'Ainda não tenho um orçamento definido'];

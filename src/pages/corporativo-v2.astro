@@ -14,8 +14,8 @@ const heroMobile = await url(`${M}/hero-mobile.avif`, 900);
 const logoLevel = await url('marca/logo-level-branca.png', 260);
 
 const provas = [
-  { n: '400', t: 'convidados de capacidade' },
-  { n: '10 min', t: 'do BH Shopping, pela BR-040' },
+  { n: '200', t: 'convidados de capacidade' },
+  { n: '15 min', t: 'do BH Shopping, pela BR-040' },
   { n: 'Incluso', t: 'som, luz e painel de LED' },
 ];
 
@@ -42,9 +42,8 @@ const infra = [
   { icone: 'camarim', titulo: 'Camarim' },
 ];
 const infraFotos = [
-  { src: `${M}/infra-salao-led.avif`, alt: 'Salão do Level com painel de LED e mezanino' },
+  { src: `${M}/infra-salao-evento.avif`, alt: 'Evento no salão do Level, com apresentação no palco e plateia' },
   { src: `${M}/infra-auditorio.avif`, alt: 'Auditório montado com painel de LED aceso' },
-  { src: `${M}/infra-camarim.avif`, alt: 'Camarim com espelho, bancada e sofá' },
   { src: `${M}/infra-lounge-jardim.avif`, alt: 'Lounge com jardim vertical iluminado' },
   { src: `${M}/infra-bar.avif`, alt: 'Área de bar com mesas altas e parede de tijolos' },
 ];
@@ -70,7 +69,7 @@ const feedbacks = [
 ];
 
 const faq = [
-  { p: 'Qual é a capacidade máxima do Level?', r: 'O espaço comporta até 400 convidados, dependendo do formato e da configuração do evento.' },
+  { p: 'Qual é a capacidade máxima do Level?', r: 'O espaço comporta até 200 convidados, dependendo do formato e da configuração do evento.' },
   { p: 'Quais tipos de eventos corporativos podem ser realizados?', r: 'O Level recebe treinamentos, capacitações, workshops, reuniões empresariais, convenções, planejamentos estratégicos e outros encontros profissionais.' },
   { p: 'O espaço oferece equipamentos de som e iluminação?', r: 'Sim. O Level conta com equipamentos de som e iluminação integrados à sua infraestrutura.' },
   { p: 'O painel de LED está incluso na locação?', r: 'Sim. O espaço dispõe de painel de LED para apresentações, conteúdos institucionais e outras aplicações audiovisuais.' },
@@ -80,6 +79,10 @@ const faq = [
 ];
 
 const galeria = Array.from({ length: 16 }, (_, i) => `${M}/galeria-${String(i + 1).padStart(2, '0')}.avif`);
+// A grade corta em 4:3. A foto 5 é uma montagem (a grade mostra só a parte de cima; ampliada, aparece inteira);
+// na 9, em pé, o corte sobe para não pegar o rosto.
+const miniaturas: Record<string, string> = { [`${M}/galeria-05.avif`]: `${M}/galeria-05-mini.avif` };
+const foco: Record<string, string> = { [`${M}/galeria-09.avif`]: 'object-position: center 25%' };
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -87,10 +90,10 @@ const jsonLd = {
     {
       '@type': 'EventVenue',
       name: 'Level Eventos',
-      description: 'Espaço para eventos corporativos em Nova Lima, perto de Belo Horizonte, para até 400 convidados, com painel de LED, som e iluminação.',
+      description: 'Espaço para eventos corporativos em Nova Lima, perto de Belo Horizonte, para até 200 convidados, com painel de LED, som e iluminação.',
       telephone: '+55 31 97256-7159',
       email: 'contato@leveleventos.com.br',
-      maximumAttendeeCapacity: 400,
+      maximumAttendeeCapacity: 200,
       address: { '@type': 'PostalAddress', streetAddress: 'R. Vancouver, 100', addressLocality: 'Nova Lima', addressRegion: 'MG', addressCountry: 'BR' },
     },
     {
@@ -103,7 +106,7 @@ const jsonLd = {
 
 <Base
   title="Espaço para eventos corporativos em Nova Lima | Level"
-  description="Estrutura, tecnologia e versatilidade para receber o seu encontro empresarial em Nova Lima, perto de BH. Até 400 convidados. Solicite um orçamento."
+  description="Estrutura, tecnologia e versatilidade para receber o seu encontro empresarial em Nova Lima, perto de BH. Até 200 convidados. Solicite um orçamento."
   ogImage={await url(`${M}/hero.avif`, 1200, 'jpg')}
   whatsAppShowEmpresaField={true}
   noIndex={true}
@@ -239,7 +242,6 @@ const jsonLd = {
           {ambientes.map(async (a, i) => (
             <button type="button" class:list={['v2-amb', { 'is-ativo': i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ampliar foto: ${a.nome}`}>
               <img {...(await foto(a.foto, [480, 800, 1200], '(max-width: 767px) 90vw, 45vw'))} alt={a.alt} width="1400" height="934" loading="lazy" decoding="async" />
-              <span class="v2-amb__nome">{a.nome}</span>
             </button>
           ))}
         </div>
@@ -271,7 +273,7 @@ const jsonLd = {
           <h2 class="v2-h2">No Jardim Canadá,<br /> em Nova Lima, com<br /> acesso rápido a BH</h2>
           <ul class="v2-local__lista">
             <li><strong>Endereço</strong>R. Vancouver, 100, Jardim Canadá, Nova Lima (MG)</li>
-            <li><strong>Acesso</strong>Pela BR-040, a cerca de 10 minutos do BH Shopping</li>
+            <li><strong>Acesso</strong>Pela BR-040, a cerca de 15 minutos do BH Shopping</li>
           </ul>
         </div>
         <div class="v2-mapa">
@@ -291,7 +293,7 @@ const jsonLd = {
       <div class="lv-wrap v2-faq">
         <div>
           <h2 class="v2-h2">Ainda restou alguma<br /> dúvida? Conte com<br /> o Level para ajudar!</h2>
-          <img class="v2-faq__foto" {...(await foto(`${M}/faq.avif`, [640, 960, 1200], '(max-width: 767px) 100vw, 50vw'))} alt="Show no palco do Level com painel de LED" width="1200" height="801" loading="lazy" decoding="async" />
+          <img class="v2-faq__foto" {...(await foto(`${M}/faq.avif`, [640, 960, 1200], '(max-width: 767px) 100vw, 50vw'))} alt="Salão do Level montado para evento, com palco, painel de LED e iluminação azul" width="1200" height="801" loading="lazy" decoding="async" />
         </div>
         <div class="v2-faq__lista">
           {faq.map((f, i) => (
@@ -314,7 +316,7 @@ const jsonLd = {
         <div class="v2-mosaico" data-galeria>
           {galeria.map(async (src, i) => (
             <button type="button" class="v2-mosaico__item" data-indice={i} aria-label={`Ampliar foto ${i + 1} da galeria`}>
-              <img {...(await foto(src, [320, 480, 800], '(max-width: 767px) 50vw, 25vw'))} data-grande={await url(src, 1920)} alt={`Evento no Espaço Level, foto ${i + 1}`} loading="lazy" decoding="async" />
+              <img style={foco[src]} {...(await foto(miniaturas[src] ?? src, [320, 480, 800], '(max-width: 767px) 50vw, 25vw'))} data-grande={await url(src, 1920)} alt={`Evento no Espaço Level, foto ${i + 1}`} loading="lazy" decoding="async" />
             </button>
           ))}
         </div>
