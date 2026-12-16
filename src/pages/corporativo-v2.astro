@@ -14,7 +14,7 @@ const heroMobile = await url(`${M}/hero-mobile.avif`, 900);
 const logoLevel = await url('marca/logo-level-branca.png', 260);
 
 const provas = [
-  { n: '200', t: 'convidados de capacidade' },
+  { n: '400', t: 'convidados de capacidade' },
   { n: '15 min', t: 'do BH Shopping, pela BR-040' },
   { n: 'Incluso', t: 'som, luz e painel de LED' },
 ];
@@ -69,7 +69,7 @@ const feedbacks = [
 ];
 
 const faq = [
-  { p: 'Qual é a capacidade máxima do Level?', r: 'O espaço comporta até 200 convidados, dependendo do formato e da configuração do evento.' },
+  { p: 'Qual é a capacidade máxima do Level?', r: 'O espaço comporta até 400 convidados, dependendo do formato e da configuração do evento.' },
   { p: 'Quais tipos de eventos corporativos podem ser realizados?', r: 'O Level recebe treinamentos, capacitações, workshops, reuniões empresariais, convenções, planejamentos estratégicos e outros encontros profissionais.' },
   { p: 'O espaço oferece equipamentos de som e iluminação?', r: 'Sim. O Level conta com equipamentos de som e iluminação integrados à sua infraestrutura.' },
   { p: 'O painel de LED está incluso na locação?', r: 'Sim. O espaço dispõe de painel de LED para apresentações, conteúdos institucionais e outras aplicações audiovisuais.' },
@@ -90,10 +90,10 @@ const jsonLd = {
     {
       '@type': 'EventVenue',
       name: 'Level Eventos',
-      description: 'Espaço para eventos corporativos em Nova Lima, perto de Belo Horizonte, para até 200 convidados, com painel de LED, som e iluminação.',
+      description: 'Espaço para eventos corporativos em Nova Lima, perto de Belo Horizonte, para até 400 convidados, com painel de LED, som e iluminação.',
       telephone: '+55 31 97256-7159',
       email: 'contato@leveleventos.com.br',
-      maximumAttendeeCapacity: 200,
+      maximumAttendeeCapacity: 400,
       address: { '@type': 'PostalAddress', streetAddress: 'R. Vancouver, 100', addressLocality: 'Nova Lima', addressRegion: 'MG', addressCountry: 'BR' },
     },
     {
@@ -106,7 +106,7 @@ const jsonLd = {
 
 <Base
   title="Espaço para eventos corporativos em Nova Lima | Level"
-  description="Estrutura, tecnologia e versatilidade para receber o seu encontro empresarial em Nova Lima, perto de BH. Até 200 convidados. Solicite um orçamento."
+  description="Estrutura, tecnologia e versatilidade para receber o seu encontro empresarial em Nova Lima, perto de BH. Até 400 convidados. Solicite um orçamento."
   ogImage={await url(`${M}/hero.avif`, 1200, 'jpg')}
   whatsAppShowEmpresaField={true}
   noIndex={true}
